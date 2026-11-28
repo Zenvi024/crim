@@ -155,30 +155,79 @@ S("a15-2","Intoxication",
 
 // ═══════════════════════ 18 · ARTS. 16–20 ═══════════════════════
 CH("a16","18","Arts. 16–20 · Persons criminally liable","Principals, accomplices, accessories",
-"Who answers, and for how much. Principals take the full penalty; accomplices one degree lower; accessories two degrees lower. The line between a principal by indispensable cooperation and an accomplice is the most tested distinction.",
-["State who is liable for grave, less grave and light felonies","Distinguish the three kinds of principals, accomplices and accessories","Apply Art. 20's exemption and its one exception"],
+"Who answers, and for how much. Principals take the full penalty; accomplices one degree lower; accessories two degrees lower. The questions that decide most problems: was there a <b>conspiracy</b> (then all are principals for acts within it), was the act <b>indispensable</b> (principal by cooperation) or merely helpful (accomplice), and did the participation come <b>after</b> the crime (accessory)?",
+["State who is liable for grave, less grave and light felonies","Distinguish the three kinds of principals, accomplices and accessories","Know the limits of conspiracy liability","Apply Art. 20's exemption and its one exception"],
 [
 S("a16-1","The provisions",CO("16"),CO("17"),CO("18"),CO("19"),CO("20"),
- TB(["Participant","When they act","Penalty"],[["Principal","Before or during, with an indispensable or direct role","The penalty for the felony"],["Accomplice","Before or during, with a dispensable role","One degree lower (Art. 52)"],["Accessory","After the crime, with knowledge","Two degrees lower (Art. 53)"]]))
-],[EXAM("“X is a principal by indispensable cooperation, not an accomplice, because (1) he shared the criminal resolution … and (2) without his act … the crime would not have been accomplished.”")]);
+ TB(["Participant","When they act","Penalty"],[["Principal","Before or during, with a direct, inducing or indispensable role","The penalty for the felony"],["Accomplice","Before or during, with a dispensable role and knowledge of the design","One degree lower (Art. 52)"],["Accessory","After the crime, with knowledge, in one of three ways","Two degrees lower (Art. 53)"]]),
+ K("Light felonies","Only principals and accomplices are liable for light felonies; accessories are not (Art. 16).")),
+S("a16-2","Principals by direct participation and conspiracy",
+ RQ("Two or more principals by direct participation",[["They participated in the criminal resolution","A conspiracy or a common design."],["They carried out the plan and personally took part in its execution","By acts that directly tend to the same end."]]),
+ C("diris","Keeping the owner's deaf wife busy while the others broke into the trunk: a principal."),
+ C("delacerna","Conspirators, even late joiners, are all principals for the planned killing, but not for an unplanned one."),
+ K("Act of one, act of all","In a conspiracy, each conspirator is liable as a principal for acts done in pursuance of it, whatever his individual role, but not for acts outside its contemplation that are not its necessary and logical consequence (De la Cerna)."),
+ TR("Mere presence or approval","Presence at a meeting, knowledge, acquiescence or approval is not conspiracy without an agreement to cooperate and some act furthering it (Doble, Talingdan).")),
+S("a16-3","Principals by inducement",
+ RQ("Principal by inducement",[["The inducement is made directly with the intention of procuring the crime","Not careless words or mere advice."],["The inducement is the determining cause of the crime","Without it, the material author would not have acted."]]),
+ UL(["<b>By price, reward or promise:</b> the offer must be made before the crime and be its moving cause (Nierra).","<b>By words of command:</b> the inducer must have ascendancy or influence over the actor; the words must be uttered with intent to procure the crime, before it, and be the determining cause; the actor must have no personal reason of his own (Indanan, Kiichi Omine)."]),
+ C("indanan","The headman's order, backed by a false claim of the governor's authority, was the determining cause."),
+ C("omine","A shout in the middle of a fight, to a man who had his own reasons to strike: not inducement."),
+ C("ongchiatlay","No conviction for inducement when those supposedly induced were acquitted."),
+ DS("Inducer vs. the induced","The induced is a principal by direct participation; the inducer becomes liable only if the crime is committed, or at least attempted. If the inducement is not acted on, it may be proposal, punishable only where the law says so (Art. 8).")),
+S("a16-4","Principals by indispensable cooperation",
+ RQ("Principal by indispensable cooperation",[["Participation in the criminal resolution","Conspiracy, or unity of criminal purpose and intention immediately before the crime."],["Cooperation by another act without which the crime would not have been accomplished","An act different from the act of execution, but necessary to it."]]),
+ C("limbuanco","The clerk's false “Corriente” certification was indispensable to the estafa."),
+ TB(["","Principal by indispensable cooperation","Accomplice"],[["Knowledge of the design","Yes, and he shares in the criminal resolution","Yes, he concurs after the principals decide"],["His act","Indispensable: without it, no crime","Helpful but dispensable"],["Penalty","Same as the principal","One degree lower"]])),
+S("a16-5","Accomplices (Art. 18)",
+ RQ("Accomplice",[["Community of design","He knows the principal's criminal design and concurs in it."],["Cooperation by previous or simultaneous acts","Supplying material or moral aid, not indispensable."],["Relation between his acts and the principal's","His acts must actually relate to the crime done."]]),
+ C("nierra","The man who brought the killer and the gun, and the distant lookout: accomplices. The spouses who hired and watched: principals."),
+ C("doble","Providing the getaway banca: accomplices to robbery in band only; mere presence at the planning: acquitted."),
+ C("doctolero","Brothers standing by, ready to help, without proof of conspiracy: accomplices."),
+ TR("Doubt","When it is unclear whether one is a principal or an accomplice, impose the milder liability (Doctolero). An accomplice's liability can be for a different crime than the principal's if he knew only part of the design (Doble).")),
+S("a16-6","Accessories (Arts. 19–20)",
+ RQ("Accessory",[["Knowledge of the commission of the crime","Knowledge may be shown by circumstances."],["No participation as principal or accomplice","His acts come after the crime."],["Takes part subsequently in one of the three ways","Profiting or helping to profit; concealing or destroying the body, effects or instruments; harboring, concealing or helping the principal escape (with abuse of public functions, or if the principal committed treason, parricide, murder, an attempt on the Chief Executive's life, or is a habitual criminal)."]]),
+ C("talingdan","The wife who silenced her daughter and told the police she had no suspects: an accessory to murder."),
+ K("Art. 20","Spouses, ascendants, descendants, brothers and sisters, and relatives by affinity in the same degrees are exempt as accessories, except when they profit or help the offender profit (Art. 19(1)). Note that in Talingdan the exemption did not apply: she shielded the killers, not a relative."),
+ DS("PD 1612 and PD 1829","Fencing (PD 1612) and obstruction of justice (PD 1829) punish some accessory-type acts as principal crimes; a fence is liable as principal of fencing even if he could also be an accessory to theft or robbery."))
+],[EXAM("“X is a principal by indispensable cooperation, not an accomplice, because (1) he shared the criminal resolution … and (2) without his act … the crime would not have been accomplished.”"),EXAM("“Y is only an accomplice: he knew of the design and helped by …, but his act was not indispensable, and no conspiracy was proved.”")]);
 
 // ═══════════════════════ 19 · COMPLEX AND CONTINUED CRIMES (penalties area) ═══════════════════════
 CH("cx","19","Art. 48 · Complex and continued crimes","One penalty for several offenses",
-"Art. 48 imposes a <b>single</b> penalty, the most serious crime's in its maximum period, when one act produces several grave or less grave felonies (compound crime) or one offense is a necessary means to commit another (complex crime proper). A continued crime is a single crime made of several acts from one criminal resolution.",
-["Distinguish a compound crime, a complex crime proper, a special complex crime and a continued crime","State the requisites of each form under Art. 48"],
+"Art. 48 imposes a <b>single</b> penalty, the most serious crime's in its maximum period, when one act produces several grave or less grave felonies (compound crime) or one offense is a necessary means to commit another (complex crime proper). Several acts make several crimes, unless they spring from one criminal resolution as a continued crime. Rebellion absorbs, and cannot be complexed with, the crimes committed in its course.",
+["Distinguish a compound crime, a complex crime proper, a special complex crime and a continued crime","Count the acts: one act or several?","Apply the Hernandez absorption doctrine"],
 [
-S("cx-1","The provision",CO("48"),
+S("cx-1","The provision and the two forms",CO("48"),
  RQ("Compound crime",[["A single act","One act, not several."],["Two or more grave or less grave felonies","Light felonies are not complexed."]]),
- RQ("Complex crime proper",[["At least two offenses","Each a distinct felony."],["One is a necessary means to commit the other","Necessary, not indispensable."],["Both punished under the same statute","Only RPC felonies can be complexed."]]))
-],[]);PEN();
+ RQ("Complex crime proper",[["At least two offenses","Each a distinct felony."],["One is a necessary means to commit the other","Necessary, not indispensable."],["Both punished under the same statute","Only RPC felonies can be complexed."]]),
+ DS("Special complex crimes","Robbery with homicide, rape with homicide and similar crimes are fixed by law as single crimes with their own penalty; Art. 48 does not apply to them.")),
+S("cx-2","One act or several?",
+ C("toling","Eight passengers killed by separate stabbings: eight murders, not one complex crime."),
+ C("valdez","Several gunmen, many shots, four dead: separate murders."),
+ C("salvilla","Holding the hostages was a necessary means to the robbery: a complex crime proper, so the heavier penalty for serious illegal detention applied. “Necessary” does not mean indispensable."),
+ K("The counting rule","Art. 48's first form needs a <b>single act</b>. Several acts, even in one incident and by conspiracy, are separate crimes (Toling, Valdez, Bermas). Each burst or shot can be a separate act."),
+ C("napolis","Robbery with violence in an inhabited house entered by force: a complex crime, so the heavier penalty of Art. 299 applies in its maximum.")),
+S("cx-3","Rebellion absorbs",
+ C("enrile","Hernandez stands: rebellion cannot be complexed with murder; the information charges simple rebellion, so bail is a right."),
+ TR("Absorption, not complexing","Crimes committed in furtherance of, or on the occasion of, rebellion are absorbed in it. A crime committed for a purely private motive during a rebellion is a separate crime.")),
+S("cx-4","Continued crime",
+ P("A continued crime is a <b>single crime</b> made of a series of acts arising from <b>one criminal resolution</b>, violating one penal provision. Only one penalty is imposed."),
+ C("deleon","Two roosters of two owners, taken at the same time and place: one theft."),
+ DS("Continued crime vs. separate crimes","De León: one taking with one intent is one theft, even with several owners. Lim Buanco's companion case: each fraudulent check cashed on a different occasion is a separate estafa, even under one conspiracy."))
+],[EXAM("“There is no complex crime: the deaths resulted not from a single act but from several distinct acts, so each is a separate crime (Toling).”")]);PEN();
 
 // ═══════════════════════ 20 · APPLICATION OF PENALTIES (penalties area) ═══════════════════════
 CH("apen","20","Application of penalties","How the cases read the penalty rules",
-"The syllabus pairs the penalty articles with three cases on how courts apply them. Computation is not examined; focus on the principle each case states.",
-["State the principle of each syllabus case on the application of penalties"],
+"The syllabus pairs the penalty articles with three cases on how courts apply them. Computation is not examined; focus on the principle each case states: how the Indeterminate Sentence Law fixes the minimum, why mitigating circumstances cannot break through indivisible penalties, and how a special law that borrows RPC penalties also borrows RPC rules.",
+["State the principle of each syllabus case on the application of penalties","Explain Art. 63 vs. Art. 64","Explain when the RPC's penalty rules apply to special laws"],
 [
-S("apen-1","What this chapter covers",
- P("Penalties are graduated by degrees and periods (Arts. 61–77), and mitigating and aggravating circumstances move the penalty within that scale (Arts. 63–64, 68–69). The cases in this chapter are read for their principle, not for arithmetic."))
+S("apen-1","Three principles",
+ P("Penalties are graduated by degrees and periods (Arts. 61–77), and mitigating and aggravating circumstances move the penalty within that scale (Arts. 63–64, 68–69)."),
+ TB(["Rule","What it says"],[["Art. 63","For indivisible penalties (reclusion perpetua, death, or both), circumstances cannot lower a penalty below its lesser indivisible part, and a single indivisible penalty is imposed regardless of circumstances."],["Art. 64","For divisible penalties with three periods, circumstances move the penalty among the minimum, medium and maximum periods, and two or more mitigating with no aggravating lower it one degree."],["Indeterminate Sentence Law","The maximum is the proper RPC penalty; the minimum is anywhere within the penalty next lower, in the court's discretion."]])),
+S("apen-2","The cases",
+ C("ducosin","The first ISL case: the minimum may be set anywhere in the penalty next lower, considering the offender as an individual."),
+ C("formigones","Two mitigating circumstances, but parricide's penalty is reclusion perpetua to death, so Art. 63 keeps it at reclusion perpetua."),
+ C("simon","A special law that names RPC penalties brings in the RPC's rules and the ISL."),
+ TR("Single indivisible penalty","Compare Alfanta: nighttime and ignominy were proved, but simple rape carried only reclusion perpetua, which no circumstance can change."))
 ],[]);PEN();
 
 // ═══════════════════════ 21 · CHILDREN IN CONFLICT WITH THE LAW (penalties area) ═══════════════════════
