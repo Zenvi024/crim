@@ -27,7 +27,7 @@ Digests cover Navarro and Torrefiel (Court of Appeals, not online). Undigested, 
 
 ## Batches (each ends with build + test + commit + push)
 
-1. **Codal and structure.** Verbatim Arts. 12–20 and 89–113 from `laws/rpc_act3815.txt` into `codal.js` (cloze marks, RA 10951 amounts where they apply); requisite lists for every paragraph into `ELEMENTS`; the penalties toggle (UI + a `pen:true` flag on chapters, cases and cards); chapter shells.
+1. ✅ **Codal and structure** (done 28 Nov: `codal_finals.js`, `elements_finals.js`, `reviewer_finals.js`, toggle in header; chapter keys a12, a13, a14, a15, a16, cx, apen, cicl, death, prob, a89, a100; `pen:true` on cx, apen, cicl, death, prob). Verbatim Arts. 12–20 and 89–113 from `laws/rpc_act3815.txt` into `codal.js` (cloze marks, RA 10951 amounts where they apply); requisite lists for every paragraph into `ELEMENTS`; the penalties toggle (UI + a `pen:true` flag on chapters, cases and cards); chapter shells.
 2. **Art. 12 (19 cases) + instigation/entrapment.** Cases into `cases_finals.js` (same fields as `cases.js`), checked against originals; reviewer chapter with inline cases and visuals.
 3. **Arts. 13–15 (16 cases).** Mitigating, aggravating, alternative; reviewer chapters.
 4. **Arts. 16–19 (10 cases)**, then **complex crimes, continued crime, application of penalties (8)**; reviewer chapters.

@@ -11,13 +11,18 @@ const KIT=["Blue book or notebook inserts","1/4 index card (3 × 5 in), name wri
 let kit=store.get("kit",{});
 let buried=store.get("buried",{});
 let srs=store.get("srs",{}),fix=store.get("fix",{}),read=store.get("read2",{}),stats=store.get("stats",{rev:0,streak:0,best:0,days:{}}),sxdone=store.get("sx",{}),notes=store.get("notes",{});
+// ---------- penalties toggle: hides every penalties-area chapter with its codal, lists and cases ----------
+const HIDEPEN=store.get("hidePen",false);
+if(HIDEPEN){const pk=new Set(TOPICS.filter(t=>t.pen).map(t=>t.k));const keep=(arr,f)=>{for(let i=arr.length-1;i>=0;i--)if(!f(arr[i]))arr.splice(i,1);};
+  keep(TOPICS,t=>!t.pen);keep(CODAL,a=>!a.pen);keep(ELEMENTS,e=>!pk.has(e.t));keep(CASES,c=>!pk.has(c.t));if(window.MAXIMS)keep(MAXIMS,x=>!pk.has(x.t));if(window.ESSAYS)keep(ESSAYS,e=>!e.t.some(t=>pk.has(t)));}
 const save=()=>{store.set("srs",srs);store.set("fix",fix);store.set("stats",stats);store.set("read2",read);store.set("sx",sxdone);store.set("buried",buried);};
 
 // ---------- topics / cases ----------
 const TOPIC={},TOPIC_NAME={};TOPICS.forEach(t=>{TOPIC[t.k]=t;TOPIC_NAME[t.k]=t.n;});
 const SEC_OF={};TOPICS.forEach(t=>t.sec.forEach((s,i)=>SEC_OF[s.id]={t,s,i}));
 const chProg=t=>{const n=t.sec.length,r=t.sec.filter(s=>read[s.id]).length;return{n,r,p:n?r/n:0};};
-const ART_TOPIC={"1":"intro","2":"a2","3":"a3","4":"a4a","5":"a5","6":"a6","7":"a7","8":"a8","9":"a9","10":"a10","11":"a11"};
+const ART_TOPIC={"1":"intro","2":"a2","3":"a3","4":"a4a","5":"a5","6":"a6","7":"a7","8":"a8","9":"a9","10":"a10","11":"a11","12":"a12","13":"a13","14":"a14","15":"a15","16":"a16","17":"a16","18":"a16","19":"a16","20":"a16","48":"cx"};
+for(let i=89;i<=99;i++)ART_TOPIC[i]="a89";for(let i=100;i<=113;i++)ART_TOPIC[i]="a100";
 const CASE={};CASES.forEach(c=>CASE[c.id]=c);
 const SHORT={bull:"Bull",vanwilsem:"Van Wilsem",wongcheng:"Wong Cheng",lookchaw:"Look Chaw",ahsing:"Ah Sing",lollo:"Lol-lo",ahchong:"Ah Chong",oanis:"Oanis",magsumbol:"Magsumbol",gervero:"Gervero",iligan:"Iligan",mananquil:"Mananquil",brobst:"Brobst",garcia:"Garcia",balmores:"Balmores",intod:"Intod",domasian:"Domasian",jacinto:"Jacinto",eduave:"Eduave",orita:"Orita",campuhan:"Campuhan",adiao:"Adiao",valenzuela:"Valenzuela",lamahang:"Lamahang",salvilla:"Salvilla",borinaga:"Borinaga",sypio:"Sy Pio",ravelo:"Ravelo",kalalo:"Kalalo",boholst:"Boholst-Caballero",alconga:"Alconga",mack:"Mack",sumicad:"Sumicad",genosa:"Genosa",luague:"Luague",delacruz:"De la Cruz",jaurigue:"Jaurigue",apolinar:"Apolinar",bumanglag:"Bumanglag",narvaez:"Narvaez",chuahiong:"Chua Hiong",pelayo:"Pelayo",esmedia:"Esmedia",normahernandez:"Norma Hernandez",dudley:"Dudley",ty:"Ty",delima:"Delima",belbes:"Belbes",beronilla:"Beronilla",agao:"Agao"};
 const BY_SHORT={};Object.entries(SHORT).forEach(([id,s])=>BY_SHORT[s.toLowerCase()]=id);
@@ -61,7 +66,7 @@ function codalHTML(a,ps){
   const ar=CODAL.find(x=>x.a===a);if(!ar)return"";
   const idx=ps&&ps.length?ps:ar.p.map((_,i)=>i);
   const label=ps&&ps.length&&!(ps.length===1&&ps[0]===0)?`Art. ${a}${ps.filter(i=>i>0).length&&a!=="3"&&a!=="6"&&a!=="8"&&a!=="9"&&a!=="5"?"("+ps.filter(i=>i>0).join(", ")+")":""}`:`Art. ${a}`;
-  return `<div class="tb-codal"><div class="tb-codal-h"><span class="mono">Codal</span><span class="tb-codal-t">${label}. ${esc(ar.t)}</span></div>${idx.map(i=>`<p>${ar.p[i].replace(/\[\[(.+?)\]\]/g,'<span class="key">$1</span>')}</p>`).join("")}${ar.n&&(!ps||ps.includes(2))?`<div class="tb-codal-n">⚠ ${ar.n}</div>`:""}</div>`;
+  return `<div class="tb-codal"><div class="tb-codal-h"><span class="mono">Codal</span><span class="tb-codal-t">${label}. ${esc(ar.t)}</span></div>${idx.map(i=>`<p>${ar.p[i].replace(/\[\[(.+?)\]\]/g,'<span class="key">$1</span>')}</p>`).join("")}${ar.n&&(!ps||ps.includes(ar.np??2))?`<div class="tb-codal-n">⚠ ${ar.n}</div>`:""}</div>`;
 }
 const linkCases=html=>html.replace(/<i>([^<]+)<\/i>/g,(m,t)=>{const id=BY_SHORT[t.trim().toLowerCase()];return id?`<i class="cl" data-case="${id}">${t}</i>`:m;});
 function caseCard(id,why){
@@ -319,6 +324,7 @@ V.search=(m,q)=>{
 function theme(t){if(t)document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");store.set("theme",t||"");}
 theme(store.get("theme",""));
 $("#theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme(dark?"light":"dark");};
+{const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter")go("search",sIn.value);};
 const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);

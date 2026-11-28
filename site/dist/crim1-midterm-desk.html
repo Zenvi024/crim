@@ -232,6 +232,12 @@ body.focus .fx-bar{display:flex;justify-content:space-between;align-items:center
 .dr-ans .mx-card{box-shadow:none;max-width:560px;margin:0 auto}
 
 .bury{color:var(--mute)}.dr-note{margin-top:8px;text-align:center;font-size:.85rem;color:var(--pri);background:var(--pri-ss);border-radius:8px;padding:6px}
+
+/* penalties toggle */
+.cd-pen{font:600 .74rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer;white-space:nowrap}
+.cd-pen:hover{border-color:var(--pri)}
+.cd-pen.on{background:var(--gold-s);border-color:var(--gold);color:var(--gold)}
+@media (max-width:560px){.cd-pen{padding:5px 7px;font-size:.66rem}}
 </style>
 </head>
 <body>
@@ -240,6 +246,7 @@ body.focus .fx-bar{display:flex;justify-content:space-between;align-items:center
     <div class="cd-brand">Crim Desk<small>Arts. 1–11 · Gutierrez</small></div>
     <input id="search" class="cd-in" type="search" placeholder="Search everything…" style="max-width:260px;padding:6px 10px" aria-label="Search">
     <span class="cd-count" id="count"></span>
+    <button class="cd-pen" id="pentog" aria-pressed="false" title="Show or hide the penalties chapters (complex crimes through probation)">Penalties: shown</button>
     <button class="cd-ic" id="theme" aria-label="Toggle theme">☾</button>
   </div>
   <nav class="cd-tabs">
@@ -1434,6 +1441,376 @@ c:{q:"Was there <b>lack of sufficient provocation</b> by the defender?",y:{end:"
 };
 })();
 
+// Verbatim RPC Arts. 12–20, 48, 89–113 (Act No. 3815, LawPhil text; Arts. 94, 97–99 as amended by RA 10592).
+// [[...]] marks a cloze blank. n = amendment note, shown under paragraph np (default: under the whole article).
+// pen:true = penalties-area material hidden by the "Hide penalties" toggle.
+window.CODAL.push(
+{a:"12",t:"Circumstances which exempt from criminal liability",np:0,p:[
+"The following are [[exempt]] from criminal liability:",
+"1. An [[imbecile]] or an [[insane person]], unless the latter has acted during a [[lucid interval]].",
+"When the imbecile or an insane person has committed an act which the law defines as a felony (delito), the court shall order his [[confinement]] in one of the hospitals or asylums established for persons thus afflicted, which he shall not be permitted to leave without first obtaining the [[permission of the same court]].",
+"2. A person under [[nine]] years of age.",
+"3. A person over nine years of age and under [[fifteen]], unless he has acted with [[discernment]], in which case, such minor shall be proceeded against in accordance with the provisions of article 80 of this Code.",
+"When such minor is adjudged to be criminally irresponsible, the court, in conformity with the provisions of this and the preceding paragraph, shall commit him to the care and custody of his [[family]] who shall be charged with his surveillance and education; otherwise, he shall be committed to the care of some institution or person mentioned in said article 80.",
+"4. Any person who, while performing a [[lawful act]] with [[due care]], causes an injury by [[mere accident]] without [[fault or intention]] of causing it.",
+"5. Any person who acts under the compulsion of an [[irresistible force]].",
+"6. Any person who acts under the impulse of an [[uncontrollable fear]] of an [[equal or greater injury]].",
+"7. Any person who [[fails to perform an act]] required by law, when prevented by some [[lawful or insuperable cause]]."],
+n:"Pars. 2 and 3 are superseded by RA 9344, Sec. 6 (as amended by RA 10630): a child <b>15 years old or below</b> at the time of the offense is exempt; a child <b>above 15 but below 18</b> is exempt unless he acted with discernment. Exemption from criminal liability does not include civil liability."},
+{a:"13",t:"Mitigating circumstances",np:2,p:[
+"The following are mitigating circumstances:",
+"1. Those mentioned in the preceding chapter, when [[all the requisites]] necessary to justify the act or to exempt from criminal liability in the respective cases are [[not attendant]].",
+"2. That the offender is under [[eighteen]] years of age or over [[seventy]] years. In the case of the minor, he shall be proceeded against in accordance with the provisions of article 80.",
+"3. That the offender had [[no intention to commit so grave a wrong]] as that committed.",
+"4. That [[sufficient provocation or threat]] on the part of the [[offended party]] [[immediately preceded]] the act.",
+"5. That the act was committed in the [[immediate vindication]] of a [[grave offense]] to the one committing the felony (delito), his spouse, ascendants, descendants, legitimate, natural, or adopted brothers or sisters, or relatives by affinity within the same degrees.",
+"6. That of having acted upon an [[impulse so powerful]] as naturally to have produced [[passion or obfuscation]].",
+"7. That the offender had [[voluntarily surrendered]] himself to a [[person in authority or his agents]], or that he had voluntarily [[confessed his guilt]] before the court [[prior to the presentation of the evidence for the prosecution]].",
+"8. That the offender is [[deaf and dumb, blind]] or otherwise suffering some [[physical defect]] which thus restricts his means of [[action, defense, or communication]] with his fellow beings.",
+"9. Such [[illness]] of the offender as would [[diminish the exercise of the will-power]] of the offender without however [[depriving him of consciousness]] of his acts.",
+"10. And, finally, any other circumstance of a [[similar nature and analogous]] to those above mentioned."],
+n:"For a child above 15 and below 18 who acted with discernment, minority is a <b>privileged</b> mitigating circumstance (RA 9344, Sec. 6; Art. 68): the penalty is lowered by one degree, and sentence is automatically suspended (Sec. 38)."},
+{a:"14",t:"Aggravating circumstances",p:[
+"The following are aggravating circumstances:",
+"1. That advantage be taken by the offender of his [[public position]].",
+"2. That the crime be committed in [[contempt of or with insult]] to the [[public authorities]].",
+"3. That the act be committed with insult or in disregard of the respect due the offended party on account of his [[rank, age, or sex]], or that it be committed in the [[dwelling]] of the offended party, if the latter [[has not given provocation]].",
+"4. That the act be committed with [[abuse of confidence]] or [[obvious ungratefulness]].",
+"5. That the crime be committed in the [[palace of the Chief Executive]], or in his presence, or where [[public authorities are engaged in the discharge of their duties]], or in a place dedicated to [[religious worship]].",
+"6. That the crime be committed in the [[night time]], or in an [[uninhabited place]], or by a [[band]], whenever such circumstances may [[facilitate the commission]] of the offense.",
+"Whenever [[more than three armed malefactors]] shall have acted together in the commission of an offense it shall be deemed to have been committed by a band.",
+"7. That the crime be committed on the occasion of a [[conflagration, shipwreck, earthquake, epidemic]] or other calamity or misfortune.",
+"8. That the crime be committed with the aid of [[armed men]] or persons who [[insure or afford impunity]].",
+"9. That the accused is a [[recidivist]].",
+"A recidivist is one who, at the time of his [[trial]] for one crime, shall have been previously convicted by [[final judgment]] of another crime embraced in the [[same title]] of this Code.",
+"10. That the offender has been [[previously punished]] for an offense to which the law attaches an [[equal or greater penalty]] or for [[two or more crimes]] to which it attaches a [[lighter penalty]].",
+"11. That the crime be committed in consideration of a [[price, reward, or promise]].",
+"12. That the crime be committed by means of [[inundation, fire, poison, explosion]], stranding of a vessel or intentional damage thereto, derailment of a locomotive, or by the use of any other artifice involving [[great waste and ruin]].",
+"13. That the act be committed with [[evident premeditation]].",
+"14. That [[craft, fraud, or disguise]] be employed.",
+"15. That advantage be taken of [[superior strength]], or means be employed to [[weaken the defense]].",
+"16. That the act be committed with [[treachery (alevosia)]].",
+"There is treachery when the offender commits any of the [[crimes against the person]], employing means, methods, or forms in the execution thereof which tend [[directly and specially]] to [[insure its execution]], [[without risk to himself]] arising from the defense which the offended party might make.",
+"17. That means be employed or circumstances brought about which add [[ignominy]] to the [[natural effects]] of the act.",
+"18. That the crime be committed after an [[unlawful entry]]. There is an unlawful entry when an entrance is effected by a way [[not intended for the purpose]].",
+"19. That as a means to the commission of a crime a [[wall, roof, floor, door, or window]] be broken.",
+"20. That the crime be committed with the aid of persons [[under fifteen years of age]] or by means of [[motor vehicles]], airships, or other similar means.",
+"21. That the wrong done in the commission of the crime be [[deliberately augmented]] by causing [[other wrong not necessary]] for its commission."]},
+{a:"15",t:"Alternative circumstances: their concept",p:[
+"Alternative circumstances are those which must be taken into consideration as [[aggravating or mitigating]] according to the [[nature and effects of the crime]] and the other conditions attending its commission. They are the [[relationship]], [[intoxication]] and the [[degree of instruction and education]] of the offender.",
+"The alternative circumstance of relationship shall be taken into consideration when the offended party is the [[spouse]], [[ascendant]], [[descendant]], legitimate, natural, or adopted [[brother or sister]], or relative by [[affinity in the same degrees]] of the offender.",
+"The intoxication of the offender shall be taken into consideration as a [[mitigating]] circumstance when the offender has committed a felony in a state of intoxication, if the same is [[not habitual]] or [[subsequent to the plan]] to commit said felony; but when the intoxication is [[habitual or intentional]] it shall be considered as an [[aggravating]] circumstance."]},
+{a:"16",t:"Who are criminally liable",p:[
+"The following are criminally liable for [[grave and less grave]] felonies:",
+"1. [[Principals]]. 2. [[Accomplices]]. 3. [[Accessories]].",
+"The following are criminally liable for [[light felonies]]:",
+"1. Principals. 2. Accomplices."]},
+{a:"17",t:"Principals",p:[
+"The following are considered principals:",
+"1. Those who take a [[direct part in the execution]] of the act;",
+"2. Those who [[directly force or induce]] others to commit it;",
+"3. Those who [[cooperate]] in the commission of the offense by [[another act without which it would not have been accomplished]]."]},
+{a:"18",t:"Accomplices",p:[
+"Accomplices are those persons who, [[not being included in article 17]], [[cooperate]] in the execution of the offense by [[previous or simultaneous acts]]."]},
+{a:"19",t:"Accessories",p:[
+"Accessories are those who, having [[knowledge of the commission of the crime]], and [[without having participated therein]], either as principals or accomplices, take part [[subsequent to its commission]] in any of the following manners:",
+"1. By [[profiting themselves]] or [[assisting the offenders to profit]] by the effects of the crime.",
+"2. By [[concealing or destroying]] the [[body of the crime]], or the effects or instruments thereof, in order to [[prevent its discovery]].",
+"3. By [[harboring, concealing, or assisting in the escape]] of the principal of the crime, provided the accessory acts with [[abuse of his public functions]] or whenever the author of the crime is guilty of [[treason, parricide, murder]], or an [[attempt to take the life of the Chief Executive]], or is known to be [[habitually guilty]] of some other crime."]},
+{a:"20",t:"Accessories who are exempt from criminal liability",p:[
+"The penalties prescribed for accessories shall not be imposed upon those who are such with respect to their [[spouses]], [[ascendants]], [[descendants]], legitimate, natural, and adopted [[brothers and sisters]], or relatives by [[affinity within the same degrees]], with the single exception of accessories falling within the provisions of [[paragraph 1]] of the next preceding article."]},
+{a:"48",t:"Penalty for complex crimes",pen:true,p:[
+"When a [[single act]] constitutes [[two or more grave or less grave felonies]], or when an offense is a [[necessary means]] for committing the other, the penalty for the [[most serious crime]] shall be imposed, the same to be applied in its [[maximum period]]."],
+n:"Text as amended by Act No. 4000 (“two or more grave or less grave felonies”). Some online copies still show the original “two or more crimes.”"},
+{a:"89",t:"How criminal liability is totally extinguished",np:7,p:[
+"Criminal liability is [[totally extinguished]]:",
+"1. By the [[death of the convict]], as to the [[personal penalties]]; and as to [[pecuniary penalties]], liability therefor is extinguished only when the death of the offender occurs [[before final judgment]].",
+"2. By [[service of the sentence]].",
+"3. By [[amnesty]], which completely extinguishes the [[penalty and all its effects]].",
+"4. By [[absolute pardon]].",
+"5. By [[prescription of the crime]].",
+"6. By [[prescription of the penalty]].",
+"7. By the [[marriage of the offended woman]], as provided in article 344 of this Code."],
+n:"Rape is now a crime against persons (RA 8353); under Art. 266-C, the subsequent valid marriage of the offender and the offended party extinguishes the criminal action or the penalty imposed."},
+{a:"90",t:"Prescription of crimes",p:[
+"Crimes punishable by [[death, reclusion perpetua or reclusion temporal]] shall prescribe in [[twenty years]].",
+"Crimes punishable by other [[afflictive penalties]] shall prescribe in [[fifteen years]].",
+"Those punishable by a [[correctional penalty]] shall prescribe in [[ten years]]; with the exception of those punishable by [[arresto mayor]], which shall prescribe in [[five years]].",
+"The crime of [[libel]] or other similar offenses shall prescribe in [[one year]].",
+"The offenses of [[oral defamation and slander by deed]] shall prescribe in [[six months]].",
+"[[Light offenses]] prescribe in [[two months]].",
+"When the penalty fixed by law is a [[compound one]], the [[highest penalty]] shall be made the basis of the application of the rules contained in the first, second, and third paragraphs of this article."],
+n:"As amended by RA 4661 (1966), which cut libel's period from two years to one."},
+{a:"91",t:"Computation of prescription of offenses",p:[
+"The period of prescription shall commence to run from the day on which the crime is [[discovered]] by the [[offended party, the authorities, or their agents]], and shall be [[interrupted]] by the [[filing of the complaint or information]], and shall commence to run again when such proceedings terminate [[without the accused being convicted or acquitted]], or are [[unjustifiably stopped]] for any reason not imputable to him.",
+"The term of prescription shall not run when the offender is [[absent from the Philippine Archipelago]]."]},
+{a:"92",t:"When and how penalties prescribe",p:[
+"The penalties imposed by [[final sentence]] prescribe as follows:",
+"1. Death and reclusion perpetua, in [[twenty years]];",
+"2. Other afflictive penalties, in [[fifteen years]];",
+"3. Correctional penalties, in [[ten years]]; with the exception of the penalty of arresto mayor, which prescribes in [[five years]];",
+"4. Light penalties, in [[one year]]."]},
+{a:"93",t:"Computation of the prescription of penalties",p:[
+"The period of prescription of penalties shall commence to run from the date when the culprit should [[evade the service of his sentence]], and it shall be interrupted if the defendant should [[give himself up]], be [[captured]], should go to some [[foreign country with which this Government has no extradition treaty]], or should [[commit another crime]] before the expiration of the period of prescription."]},
+{a:"94",t:"Partial extinction of criminal liability",p:[
+"Criminal liability is [[extinguished partially]]:",
+"1. By [[conditional pardon]];",
+"2. By [[commutation of the sentence]]; and",
+"3. For [[good conduct allowances]] which the culprit may earn while he is undergoing [[preventive imprisonment]] or serving his sentence."],
+n:"Art. 94(3) as amended by RA 10592 (2013)."},
+{a:"95",t:"Obligation incurred by person granted conditional pardon",p:[
+"Any person who has been granted conditional pardon shall incur the obligation of [[complying strictly with the conditions]] imposed therein; otherwise, his non-compliance with any of the conditions specified shall result in the [[revocation of the pardon]] and the provisions of [[article 159]] shall be applied to him."]},
+{a:"96",t:"Effect of commutation of sentence",p:[
+"The commutation of the original sentence for another of a different length and nature shall have the legal effect of [[substituting the latter in the place of the former]]."]},
+{a:"97",t:"Allowance for good conduct",p:[
+"The good conduct of any offender qualified for credit for [[preventive imprisonment]] pursuant to Article 29 of this Code, or of any convicted prisoner in any penal institution, rehabilitation or detention center or any other local jail shall entitle him to the following deductions from the period of his sentence:",
+"1. During the first two years of imprisonment, he shall be allowed a deduction of [[twenty days]] for each month of good behavior during detention;",
+"2. During the third to the fifth year, inclusive, of his imprisonment, he shall be allowed a reduction of [[twenty-three days]] for each month of good behavior during detention;",
+"3. During the following years until the tenth year, inclusive, of his imprisonment, he shall be allowed a deduction of [[twenty-five days]] for each month of good behavior during detention;",
+"4. During the eleventh and successive years of his imprisonment, he shall be allowed a deduction of [[thirty days]] for each month of good behavior during detention; and",
+"5. At any time during the period of imprisonment, he shall be allowed another deduction of [[fifteen days]], in addition to numbers one to four hereof, for each month of [[study, teaching or mentoring]] service time rendered.",
+"An [[appeal by the accused]] shall not deprive him of entitlement to the above allowances for good conduct."],
+n:"As amended by RA 10592 (2013). Reyes's older text (5, 8, 10 and 15 days) is superseded."},
+{a:"98",t:"Special time allowance for loyalty",p:[
+"A deduction of [[one fifth]] of the period of his sentence shall be granted to any prisoner who, having evaded his preventive imprisonment or the service of his sentence under the circumstances mentioned in [[Article 158]] of this Code, gives himself up to the authorities within [[48 hours]] following the issuance of a proclamation announcing the passing away of the calamity or catastrophe referred to in said article. A deduction of [[two-fifths]] of the period of his sentence shall be granted in case said prisoner [[chose to stay in the place of his confinement]] notwithstanding the existence of a calamity or catastrophe enumerated in Article 158 of this Code.",
+"This Article shall apply to any prisoner whether undergoing preventive imprisonment or serving sentence."],
+n:"As amended by RA 10592 (2013)."},
+{a:"99",t:"Who grants time allowances",p:[
+"Whenever lawfully justified, the [[Director of the Bureau of Corrections]], the [[Chief of the Bureau of Jail Management and Penology]] and/or the [[Warden]] of a provincial, district, municipal or city jail shall grant allowances for good conduct. Such allowances once granted [[shall not be revoked]]."],
+n:"As amended by RA 10592 (2013)."},
+{a:"100",t:"Civil liability of person guilty of felony",p:[
+"Every person [[criminally liable]] for a felony is also [[civilly liable]]."]},
+{a:"101",t:"Rules regarding civil liability in certain cases",p:[
+"The exemption from criminal liability established in subdivisions [[1, 2, 3, 5, and 6 of article 12]] and in [[subdivision 4 of article 11]] of this Code does not include exemption from civil liability, which shall be enforced subject to the following rules:",
+"<i>First.</i> In cases of subdivisions 1, 2, and 3 of article 12 the civil liability for acts committed by an imbecile or insane person, and by a person under nine years of age, or by one over nine but under fifteen years of age, who has acted without discernment, shall devolve upon [[those having such person under their legal authority or control]], unless it appears that there was [[no fault or negligence]] on their part.",
+"Should there be no person having such insane, imbecile or minor under his authority, legal guardianship, or control, or if such person be insolvent, said insane, imbecile, or minor shall respond with [[their own property]], excepting property [[exempt from execution]], in accordance with the civil law.",
+"<i>Second.</i> In cases falling within subdivision 4 of article 11, the persons [[for whose benefit the harm has been prevented]] shall be civilly liable [[in proportion to the benefit]] which they may have received.",
+"The courts shall determine, in their sound discretion, the proportionate amount for which each one shall be liable.",
+"When the respective shares can not be equitably determined, even approximately, or when the liability also attaches to the Government, or to the majority of the inhabitants of the town, and, in all events, whenever the damage has been caused with the consent of the authorities or their agents, indemnification shall be made in the manner prescribed by [[special laws or regulations]].",
+"<i>Third.</i> In cases falling within subdivisions 5 and 6 of article 12, the persons [[using violence or causing the fear]] shall be [[primarily liable]] and secondarily, or, if there be no such persons, [[those doing the act]] shall be liable, saving always to the latter that part of their property exempt from execution."]},
+{a:"102",t:"Subsidiary civil liability of innkeepers, tavernkeepers and proprietors of establishments",p:[
+"In [[default of the persons criminally liable]], innkeepers, tavernkeepers, and any other persons or corporations shall be civilly liable for crimes committed [[in their establishments]], in all cases where a [[violation of municipal ordinances or some general or special police regulation]] shall have been committed by them or their employees.",
+"Innkeepers are also subsidiarily liable for the restitution of goods taken by [[robbery or theft]] within their houses from [[guests lodging therein]], or for the payment of the value thereof, provided that such guests shall have [[notified in advance]] the innkeeper himself, or the person representing him, of the [[deposit of such goods]] within the inn; and shall furthermore have [[followed the directions]] which such innkeeper or his representative may have given them with respect to the care of and vigilance over such goods. No liability shall attach in case of robbery with [[violence against or intimidation of persons]] unless committed by the [[innkeeper's employees]]."]},
+{a:"103",t:"Subsidiary civil liability of other persons",p:[
+"The subsidiary liability established in the next preceding article shall also apply to [[employers, teachers, persons, and corporations engaged in any kind of industry]] for felonies committed by their [[servants, pupils, workmen, apprentices, or employees]] [[in the discharge of their duties]]."]},
+{a:"104",t:"What is included in civil liability",p:[
+"The civil liability established in articles 100, 101, 102, and 103, of this Code includes:",
+"1. [[Restitution]];",
+"2. [[Reparation of the damage caused]];",
+"3. [[Indemnification for consequential damages]]."]},
+{a:"105",t:"Restitution: how made",p:[
+"The restitution of the [[thing itself]] must be made whenever possible, with allowance for any [[deterioration or diminution of value]] as determined by the court.",
+"The thing itself shall be restored, even though it be found in the possession of a [[third person who has acquired it by lawful means]], saving to the latter his [[action against the proper person]] who may be liable to him.",
+"This provision is not applicable in cases in which the thing has been acquired by the third person in the manner and under the requirements which, by law, [[bar an action for its recovery]]."]},
+{a:"106",t:"Reparation: how made",p:[
+"The court shall determine the amount of damage, taking into consideration the [[price of the thing]], whenever possible, and its [[special sentimental value]] to the injured party, and reparation shall be made accordingly."]},
+{a:"107",t:"Indemnification: what is included",p:[
+"Indemnification for consequential damages shall include not only those caused the [[injured party]], but also those suffered by his [[family]] or by a [[third person]] by reason of the crime."]},
+{a:"108",t:"Obligation to make restoration, reparation or indemnification, and action to demand the same: upon whom it devolves",p:[
+"The obligation to make restoration or reparation for damages and indemnification for consequential damages devolves upon the [[heirs of the person liable]].",
+"The action to demand restoration, reparation, and indemnification likewise descends to the [[heirs of the person injured]]."]},
+{a:"109",t:"Share of each person civilly liable",p:[
+"If there are two or more persons civilly liable for a felony, the [[courts shall determine the amount]] for which each must respond."]},
+{a:"110",t:"Several and subsidiary liability of principals, accomplices, and accessories: preference in payment",p:[
+"Notwithstanding the provisions of the next preceding article, the principals, accomplices, and accessories, [[each within their respective class]], shall be liable [[severally (in solidum)]] among themselves for their quotas, and [[subsidiarily]] for those of the other persons liable.",
+"The subsidiary liability shall be enforced, first against the property of the [[principals]]; next, against that of the [[accomplices]], and, lastly, against that of the [[accessories]].",
+"Whenever the liability in solidum or the subsidiary liability has been enforced, the person by whom payment has been made shall have a [[right of action against the others]] for the amount of their respective shares."]},
+{a:"111",t:"Obligation to make restitution in certain cases",p:[
+"Any person who has [[participated gratuitously]] in the proceeds of a felony shall be bound to make restitution in an amount equivalent to the [[extent of such participation]]."]},
+{a:"112",t:"Extinction of civil liability",p:[
+"Civil liability established in articles 100, 101, 102, and 103 of this Code shall be extinguished [[in the same manner as other obligations]], in accordance with the provisions of the [[Civil Law]]."]},
+{a:"113",t:"Obligation to satisfy civil liability",p:[
+"Except in case of extinction of his civil liability as provided in the next preceding article, the offender shall [[continue to be obliged]] to satisfy the civil liability resulting from the crime committed by him, notwithstanding the fact that he has [[served his sentence]] consisting of deprivation of liberty or other rights, or has not been required to serve the same by reason of [[amnesty, pardon, commutation of sentence]], or any other reason."]}
+);
+
+// Finals requisite / element lists (Reyes). Same shape as ELEMENTS in codal.js; each item = one drill card.
+window.ELEMENTS.push(
+// ── Art. 12
+{id:"e-exbasis",t:"a12",n:"Exempting vs. justifying circumstances",o:false,i:["Justifying: the act is lawful (no crime), so there is no criminal and, as a rule, no civil liability (except Art. 11(4))","Exempting: there is a crime, but the actor is not criminally liable because a condition of voluntariness (intelligence, freedom or intent) or negligence is absent","Exempting: civil liability remains, except under Art. 12(4) (accident) and 12(7) (lawful or insuperable cause)"]},
+{id:"e-insanity",t:"a12",n:"Insanity as an exempting circumstance: the rules",o:false,i:["There must be a complete deprivation of intelligence or of freedom of the will; mere abnormality of the mental faculties is not enough","The insanity must exist at the time of the commission of the act (or immediately before)","Sanity is presumed; the defense must prove insanity by clear and convincing evidence","An insane person acting during a lucid interval is liable; an imbecile is always exempt"]},
+{id:"e-minor",t:"a12",n:"Minimum age of criminal responsibility (RA 9344, Sec. 6, as amended)",o:false,i:["15 years old or below at the time of the offense: exempt from criminal liability (subject to an intervention program)","Above 15 but below 18: exempt, unless he acted with discernment (then proceeded against under RA 9344)","Exemption from criminal liability does not include exemption from civil liability"]},
+{id:"e-accident",t:"a12",n:"Requisites of accident (Art. 12(4))",o:true,i:["A person is performing a lawful act","With due care","He causes an injury to another by mere accident","Without fault or intention of causing it"]},
+{id:"e-irforce",t:"a12",n:"Requisites of irresistible force (Art. 12(5))",o:true,i:["The compulsion is by means of physical force","The physical force must be irresistible","The physical force must come from a third person"]},
+{id:"e-fear",t:"a12",n:"Requisites of uncontrollable fear (Art. 12(6))",o:true,i:["Existence of an uncontrollable fear","The fear must be real and imminent","The fear of an injury is greater than or at least equal to that committed"]},
+{id:"e-insup",t:"a12",n:"Requisites of lawful or insuperable cause (Art. 12(7))",o:true,i:["An act is required by law to be done","A person fails to perform such act","His failure to perform the act was due to some lawful or insuperable cause"]},
+{id:"e-instig",t:"a12",n:"Instigation vs. entrapment",o:false,i:["Instigation: the officer induces the accused to commit the crime; the idea originates from the officer, so the accused is acquitted (contrary to public policy)","Entrapment: the criminal intent originates from the accused; officers merely use ways and means to catch him in the act, so he is liable","Entrapment is not a defense; instigation is an absolutory cause"]},
+// ── Art. 13
+{id:"e-mitkinds",t:"a13",n:"Ordinary vs. privileged mitigating circumstances",o:false,i:["Ordinary: can be offset by a generic aggravating circumstance; if not offset, the penalty is applied in its minimum period","Privileged: cannot be offset; lowers the penalty by one or two degrees (e.g., incomplete justification or exemption under Art. 69, minority under Art. 68)"]},
+{id:"e-incomplete",t:"a13",n:"Incomplete justification or exemption (Art. 13(1) with Art. 69)",o:false,i:["Self-defense, defense of relatives or strangers: unlawful aggression must be present; with one other requisite it is privileged mitigating (penalty lowered one or two degrees)","If unlawful aggression is absent, there is no incomplete self-defense at all","If only some requisites of any other justifying or exempting circumstance are present, the majority of requisites makes it privileged; otherwise, ordinary mitigating"]},
+{id:"e-praeter",t:"a13",n:"No intention to commit so grave a wrong (Art. 13(3)): how intent is judged",o:false,i:["The intention is judged by the means used, the nature, location and number of wounds, and the conduct of the offender at and after the act","It applies only to felonies by dolo that result in physical harm; not to culpa, and not where the intent to kill is shown by the means used","It is judged at the moment of the act, not at the planning stage"]},
+{id:"e-provoc",t:"a13",n:"Requisites of sufficient provocation or threat (Art. 13(4))",o:true,i:["The provocation must be sufficient","It must originate from the offended party","The provocation must be immediate to the act, i.e., to the commission of the crime by the person provoked"]},
+{id:"e-vindic",t:"a13",n:"Requisites of immediate vindication of a grave offense (Art. 13(5))",o:true,i:["There is a grave offense done to the one committing the felony, his spouse, ascendants, descendants, legitimate, natural or adopted brothers or sisters, or relatives by affinity within the same degrees","The felony is committed in vindication of such grave offense (a lapse of time is allowed, unlike provocation)"]},
+{id:"e-passion",t:"a13",n:"Requisites of passion or obfuscation (Art. 13(6))",o:true,i:["There is an act, both unlawful and sufficient to produce such a condition of mind","The act which produced the obfuscation was not far removed from the commission of the crime by a considerable length of time, during which the perpetrator might recover his normal equanimity"]},
+{id:"e-surrender",t:"a13",n:"Requisites of voluntary surrender (Art. 13(7))",o:true,i:["The offender had not been actually arrested","The offender surrendered himself to a person in authority or to the latter's agent","The surrender was voluntary"]},
+{id:"e-plea",t:"a13",n:"Requisites of plea of guilty as mitigating (Art. 13(7))",o:true,i:["The offender spontaneously confessed his guilt","The confession of guilt was made in open court, before the competent court that is to try the case","The confession of guilt was made prior to the presentation of evidence for the prosecution"]},
+{id:"e-illness",t:"a13",n:"Requisites of illness as mitigating (Art. 13(9))",o:true,i:["The illness must diminish the exercise of the will-power","The illness must not deprive the offender of consciousness of his acts"]},
+// ── Art. 14
+{id:"e-aggkinds",t:"a14",n:"Kinds of aggravating circumstances",o:false,i:["Generic: apply to all crimes (e.g., dwelling, nighttime, recidivism); can be offset by an ordinary mitigating circumstance","Specific: apply only to particular crimes (e.g., ignominy in crimes against chastity; treachery in crimes against persons)","Qualifying: change the nature of the crime and give it its proper name (e.g., treachery makes homicide murder); must be alleged in the information","Inherent: necessarily part of the crime, so not considered separately (e.g., evident premeditation in robbery)","Special: arise under special conditions to increase the penalty and cannot be offset (e.g., quasi-recidivism, complex crimes)"]},
+{id:"e-treachery",t:"a14",n:"Requisites of treachery (Art. 14(16))",o:true,i:["At the time of the attack, the victim was not in a position to defend himself","The offender consciously adopted the particular means, method or form of attack employed by him"]},
+{id:"e-evprem",t:"a14",n:"Requisites of evident premeditation (Art. 14(13))",o:true,i:["The time when the offender determined to commit the crime","An act manifestly indicating that the culprit has clung to his determination","A sufficient lapse of time between the determination and execution, to allow him to reflect upon the consequences of his act and to allow his conscience to overcome the resolution of his will"]},
+{id:"e-night",t:"a14",n:"When nighttime (nocturnity) is aggravating",o:false,i:["When it facilitated the commission of the crime","When it was especially sought for by the offender","When the offender took advantage of it to ensure the commission of the crime or his impunity"]},
+{id:"e-recid",t:"a14",n:"Requisites of recidivism (Art. 14(9))",o:true,i:["The offender is on trial for an offense","He was previously convicted by final judgment of another crime","Both the first and the second offenses are embraced in the same title of the Code","The offender is convicted of the new offense"]},
+{id:"e-reit",t:"a14",n:"Requisites of reiteración or habituality (Art. 14(10))",o:true,i:["The accused is on trial for an offense","He previously served sentence for another offense to which the law attaches an equal or greater penalty, or for two or more crimes to which it attaches a lighter penalty","He is convicted of the new offense"]},
+// ── Art. 15
+{id:"e-alt",t:"a15",n:"The three alternative circumstances (Art. 15)",o:true,i:["Relationship","Intoxication","Degree of instruction and education of the offender"]},
+{id:"e-intox",t:"a15",n:"Intoxication: when mitigating, when aggravating",o:false,i:["Mitigating: not habitual, and not subsequent to the plan to commit the felony","Aggravating: habitual, or intentional (taken to fortify resolve to commit the crime)","To mitigate, the intoxication must have diminished the offender's capacity to know the injustice of his acts and his will to act accordingly"]},
+// ── Arts. 16–20
+{id:"e-principals",t:"a16",n:"The three kinds of principals (Art. 17)",o:true,i:["Principals by direct participation","Principals by induction (inducement)","Principals by indispensable cooperation"]},
+{id:"e-pdp",t:"a16",n:"Requisites: two or more principals by direct participation",o:true,i:["They participated in the criminal resolution","They carried out their plan and personally took part in its execution by acts which directly tended to the same end"]},
+{id:"e-induce",t:"a16",n:"Requisites of principal by inducement",o:true,i:["The inducement is made directly with the intention of procuring the commission of the crime","The inducement is the determining cause of the commission of the crime by the material executor"]},
+{id:"e-indisp",t:"a16",n:"Requisites of principal by indispensable cooperation",o:true,i:["Participation in the criminal resolution: there is either anterior conspiracy or unity of criminal purpose and intention immediately before the commission of the crime","Cooperation in the commission of the offense by performing another act, without which it would not have been accomplished"]},
+{id:"e-accomplice",t:"a16",n:"Requisites of an accomplice (Art. 18)",o:true,i:["Community of design: knowing the criminal design of the principal by direct participation, he concurs with the latter in his purpose","He cooperates in the execution of the offense by previous or simultaneous acts, with the intention of supplying material or moral aid in an efficacious way","There is a relation between the acts done by the principal and those attributed to the person charged as accomplice"]},
+{id:"e-accessory",t:"a16",n:"The three modes of being an accessory (Art. 19)",o:true,i:["Profiting himself or assisting the offender to profit by the effects of the crime","Concealing or destroying the body of the crime, or its effects or instruments, to prevent its discovery","Harboring, concealing or assisting in the escape of the principal, if the accessory acts with abuse of public functions, or the principal is guilty of treason, parricide, murder or an attempt on the Chief Executive's life, or is habitually guilty of some other crime"]},
+{id:"e-art20",t:"a16",n:"Accessories exempt from criminal liability (Art. 20)",o:false,i:["Those who are accessories with respect to their spouses, ascendants, descendants, legitimate, natural and adopted brothers and sisters, or relatives by affinity within the same degrees","Exception: no exemption for an accessory who profits himself or assists the offender to profit by the effects of the crime (Art. 19(1)); greed, not affection, moves him"]},
+// ── Complex crimes (penalties area)
+{id:"e-compound",t:"cx",n:"Requisites of a compound crime (Art. 48, first form)",o:true,i:["Only a single act is performed by the offender","The single act produces two or more grave felonies, one or more grave and one or more less grave felonies, or two or more less grave felonies"]},
+{id:"e-cxproper",t:"cx",n:"Requisites of a complex crime proper (Art. 48, second form)",o:true,i:["At least two offenses are committed","One or some of the offenses must be necessary to commit the other","Both or all the offenses must be punished under the same statute"]},
+// ── Extinction (Arts. 89–99)
+{id:"e-total",t:"a89",n:"Total extinction of criminal liability (Art. 89)",o:true,i:["Death of the convict (personal penalties; pecuniary penalties only if death occurs before final judgment)","Service of the sentence","Amnesty","Absolute pardon","Prescription of the crime","Prescription of the penalty","Marriage of the offended woman (now Art. 266-C for rape)"]},
+{id:"e-partial",t:"a89",n:"Partial extinction of criminal liability (Art. 94)",o:true,i:["Conditional pardon","Commutation of the sentence","Good conduct allowances earned during preventive imprisonment or service of sentence"]},
+{id:"e-presc",t:"a89",n:"Prescription of crimes (Art. 90)",o:false,i:["Death, reclusion perpetua or reclusion temporal: 20 years","Other afflictive penalties: 15 years","Correctional penalties: 10 years (arresto mayor: 5 years)","Libel and similar offenses: 1 year","Oral defamation and slander by deed: 6 months","Light offenses: 2 months"]},
+{id:"e-amnesty",t:"a89",n:"Amnesty vs. pardon",o:false,i:["Amnesty is granted to classes of persons, usually for political offenses; pardon to individuals, for any crime","Amnesty requires the concurrence of Congress; pardon is the President's act alone","Amnesty may be granted before or after conviction; pardon only after conviction by final judgment","Amnesty looks backward and abolishes the offense; pardon looks forward and relieves the offender of the consequences","Amnesty extinguishes the penalty and all its effects; pardon does not restore public office or the right to vote unless expressly stated, and neither extinguishes civil liability"]},
+// ── Civil liability (Arts. 100–113)
+{id:"e-civinc",t:"a100",n:"What civil liability includes (Art. 104)",o:true,i:["Restitution","Reparation of the damage caused","Indemnification for consequential damages"]},
+{id:"e-art101",t:"a100",n:"Exempt persons who remain civilly liable (Art. 101)",o:false,i:["Insane, imbecile and minor exempt under Art. 12(1)–(3): those with legal authority or control over them are liable, unless without fault; if none or insolvent, the actor's own property","Art. 11(4) (state of necessity): the persons benefited, in proportion to the benefit","Art. 12(5)–(6) (irresistible force, uncontrollable fear): the persons using violence or causing the fear primarily; the actor secondarily","No civil liability under Art. 12(4) (accident) and 12(7) (lawful or insuperable cause)"]},
+{id:"e-art103",t:"a100",n:"Requisites of subsidiary liability of employers (Art. 103)",o:true,i:["The employer, teacher, person or corporation is engaged in some kind of industry","The servant, pupil, workman, apprentice or employee committed the felony in the discharge of his duties","The employee is insolvent and has not satisfied his civil liability (after conviction)"]}
+);
+
+(()=>{const {CH,S,P,K,TR,DS,EX,C,V,CO,RQ,UL,TB,EXAM,DR,G}=window.RH;
+const PEN=()=>{window.TOPICS[window.TOPICS.length-1].pen=true;};
+
+// ═══════════════════════ 14 · ART. 12 ═══════════════════════
+CH("a12","14","Art. 12 · Exempting circumstances","Crime, but no criminal liability",
+"Under Art. 12 the act <b>is</b> a crime, but the actor is not criminally liable because one of the conditions of voluntariness is missing: <b>intelligence</b> (insanity, minority), <b>freedom</b> (irresistible force, uncontrollable fear) or <b>intent or negligence</b> (accident, insuperable cause). Civil liability usually remains.",
+["Explain why each paragraph exempts, by naming the missing element of voluntariness","State every requisite and apply it to facts","Distinguish exempting from justifying circumstances, and instigation from entrapment"],
+[
+S("a12-1","The provision and its logic",CO("12"),
+ P("Justifying circumstances (Art. 11) make the <b>act</b> lawful. Exempting circumstances leave the act wrongful but excuse the <b>actor</b>, because a felony by dolo needs freedom, intelligence and intent, and a felony by culpa needs freedom and intelligence (Art. 3)."),
+ TB(["Paragraph","What is missing","Civil liability?"],[
+  ["12(1) Insanity, imbecility","Intelligence","Yes (Art. 101)"],
+  ["12(2)–(3) Minority (now RA 9344)","Intelligence (discernment)","Yes"],
+  ["12(4) Accident","Intent and negligence","No"],
+  ["12(5) Irresistible force","Freedom","Yes: the person using force, primarily"],
+  ["12(6) Uncontrollable fear","Freedom","Yes: the person causing fear, primarily"],
+  ["12(7) Lawful or insuperable cause","Intent","No"]]),
+ K("Burden","Exempting circumstances are affirmative defenses: the accused admits the act and must prove the circumstance by clear and convincing evidence.")),
+S("a12-2","Requisites at a glance",
+ RQ("Accident (Art. 12(4))",[["Performing a lawful act","The act itself must be lawful when the injury happens."],["With due care","No negligence; otherwise the liability is for culpa."],["Causes injury by mere accident","An unforeseen result."],["Without fault or intention","No dolo and no culpa."]]),
+ RQ("Irresistible force (Art. 12(5))",[["Physical force","Compulsion by violence, not by words."],["Irresistible","It reduces the actor to a mere instrument."],["From a third person","Not from the actor's own passions."]]),
+ RQ("Uncontrollable fear (Art. 12(6))",[["Uncontrollable fear exists","Duress of the mind."],["Real and imminent","Not speculative or future."],["Injury feared ≥ injury caused","An equal or greater evil."]]),
+ RQ("Lawful or insuperable cause (Art. 12(7))",[["Act required by law","A legal duty to act."],["Failure to perform it","An omission."],["Due to a lawful or insuperable cause","A valid legal reason, or an obstacle that cannot be overcome."]]))
+],[EXAM("“The accused is exempt under Art. 12(__) because the act, though a felony, was done without [intelligence / freedom / intent], as shown by …”")]);
+
+// ═══════════════════════ 15 · ART. 13 ═══════════════════════
+CH("a13","15","Art. 13 · Mitigating circumstances","Lowering the penalty",
+"Mitigating circumstances do not erase liability; they show <b>less perversity</b> or a diminished degree of freedom, intelligence or intent, so the penalty is reduced. Know which are <b>privileged</b> (cannot be offset) and the requisites of each.",
+["Distinguish ordinary from privileged mitigating circumstances","State the requisites of provocation, vindication, passion, surrender, plea of guilty and illness","Know which circumstances cannot be credited together"],
+[
+S("a13-1","The provision",CO("13"),
+ RQ("Two kinds",[["Ordinary","Offset by a generic aggravating circumstance; if not offset, the penalty goes to its minimum period (Art. 64)."],["Privileged","Never offset; lowers the penalty by one or two degrees (Arts. 68, 69)."]]),
+ TR("Same facts, one circumstance","Provocation, vindication and passion or obfuscation cannot all be credited when they arise from the same facts; credit only one."))
+],[EXAM("“The penalty is mitigated by Art. 13(__): [requisite 1] because …; [requisite 2] because ….”")]);
+
+// ═══════════════════════ 16 · ART. 14 ═══════════════════════
+CH("a14","16","Art. 14 · Aggravating circumstances","Raising the penalty",
+"Aggravating circumstances show <b>greater perversity</b> in the offender, in the means used, the place, the time or the victim. Know the five kinds, which ones <b>qualify</b> a crime, and the requisites the cases keep testing: treachery, evident premeditation, dwelling, nighttime and ignominy.",
+["Classify aggravating circumstances as generic, specific, qualifying, inherent or special","State the requisites of treachery, evident premeditation, recidivism and reiteración","Spot when a circumstance is absorbed or inherent"],
+[
+S("a14-1","The provision",CO("14"),
+ K("Pleading rule","Qualifying and aggravating circumstances must be <b>alleged in the information</b> to be appreciated (Rules of Criminal Procedure, Rule 110, Secs. 8–9)."))
+],[EXAM("“The killing is qualified by treachery because (1) the victim … could not defend himself, and (2) the accused consciously adopted … .”")]);
+
+// ═══════════════════════ 17 · ART. 15 ═══════════════════════
+CH("a15","17","Art. 15 · Alternative circumstances","Relationship, intoxication, education",
+"Alternative circumstances aggravate or mitigate depending on the <b>nature and effects of the crime</b>. The syllabus case is on intoxication.",
+["Name the three alternative circumstances","Apply the intoxication rule: habitual or intentional aggravates; otherwise it mitigates"],
+[
+S("a15-1","The provision",CO("15"),
+ TB(["Circumstance","Usually mitigating in","Usually aggravating in"],[
+  ["Relationship","Crimes against property (for theft, swindling and malicious mischief, Art. 332 even exempts certain relatives)","Crimes against persons where the offended party is a relative of a higher degree than the offender, or of the same level (unless relationship is already an element, as in parricide), and crimes against chastity"],
+  ["Intoxication","Not habitual and not subsequent to the plan","Habitual or intentional"],
+  ["Degree of instruction","Low instruction, when it shows the offender could not grasp the wrongfulness of the act (not in crimes any person knows are wrong, such as killing, theft or rape)","High instruction, when the offender used his education to commit the crime"]]))
+],[]);
+
+// ═══════════════════════ 18 · ARTS. 16–20 ═══════════════════════
+CH("a16","18","Arts. 16–20 · Persons criminally liable","Principals, accomplices, accessories",
+"Who answers, and for how much. Principals take the full penalty; accomplices one degree lower; accessories two degrees lower. The line between a principal by indispensable cooperation and an accomplice is the most tested distinction.",
+["State who is liable for grave, less grave and light felonies","Distinguish the three kinds of principals, accomplices and accessories","Apply Art. 20's exemption and its one exception"],
+[
+S("a16-1","The provisions",CO("16"),CO("17"),CO("18"),CO("19"),CO("20"),
+ TB(["Participant","When they act","Penalty"],[["Principal","Before or during, with an indispensable or direct role","The penalty for the felony"],["Accomplice","Before or during, with a dispensable role","One degree lower (Art. 52)"],["Accessory","After the crime, with knowledge","Two degrees lower (Art. 53)"]]))
+],[EXAM("“X is a principal by indispensable cooperation, not an accomplice, because (1) he shared the criminal resolution … and (2) without his act … the crime would not have been accomplished.”")]);
+
+// ═══════════════════════ 19 · COMPLEX AND CONTINUED CRIMES (penalties area) ═══════════════════════
+CH("cx","19","Art. 48 · Complex and continued crimes","One penalty for several offenses",
+"Art. 48 imposes a <b>single</b> penalty, the most serious crime's in its maximum period, when one act produces several grave or less grave felonies (compound crime) or one offense is a necessary means to commit another (complex crime proper). A continued crime is a single crime made of several acts from one criminal resolution.",
+["Distinguish a compound crime, a complex crime proper, a special complex crime and a continued crime","State the requisites of each form under Art. 48"],
+[
+S("cx-1","The provision",CO("48"),
+ RQ("Compound crime",[["A single act","One act, not several."],["Two or more grave or less grave felonies","Light felonies are not complexed."]]),
+ RQ("Complex crime proper",[["At least two offenses","Each a distinct felony."],["One is a necessary means to commit the other","Necessary, not indispensable."],["Both punished under the same statute","Only RPC felonies can be complexed."]]))
+],[]);PEN();
+
+// ═══════════════════════ 20 · APPLICATION OF PENALTIES (penalties area) ═══════════════════════
+CH("apen","20","Application of penalties","How the cases read the penalty rules",
+"The syllabus pairs the penalty articles with three cases on how courts apply them. Computation is not examined; focus on the principle each case states.",
+["State the principle of each syllabus case on the application of penalties"],
+[
+S("apen-1","What this chapter covers",
+ P("Penalties are graduated by degrees and periods (Arts. 61–77), and mitigating and aggravating circumstances move the penalty within that scale (Arts. 63–64, 68–69). The cases in this chapter are read for their principle, not for arithmetic."))
+],[]);PEN();
+
+// ═══════════════════════ 21 · CHILDREN IN CONFLICT WITH THE LAW (penalties area) ═══════════════════════
+CH("cicl","21","Children in conflict with the law","RA 9344, as amended by RA 10630",
+"RA 9344 replaced Art. 12's age rules and set a separate track for children: exemption at 15 and below, discernment for those above 15 and below 18, and automatic suspension of sentence.",
+["Apply the age thresholds and the discernment rule","Know what Declarador v. Gubaton held on suspension of sentence"],
+[
+S("cicl-1","The age rules",
+ RQ("RA 9344, Sec. 6 (as amended)",[["15 years old or below","Exempt from criminal liability; subject to an intervention program."],["Above 15 but below 18","Exempt unless he acted with discernment; if so, proceeded against under the Act."],["Civil liability","Not covered by the exemption."]]),
+ K("Age is reckoned at the time of the offense","Not at the time of trial or judgment (Sec. 6)."))
+],[]);PEN();
+
+// ═══════════════════════ 22 · DEATH PENALTY (penalties area) ═══════════════════════
+CH("death","22","The death penalty","RA 7659, RA 9346 and the debate",
+"The 1987 Constitution bars the death penalty unless Congress reimposes it for heinous crimes. RA 7659 (1993) did so; RA 9346 (2006) prohibited it again. The syllabus pairs Echegaray with two foreign readings on whether the death penalty can be squared with human dignity.",
+["Trace the death penalty's legal history from 1987 to RA 9346","State the argument of Echegaray, Blackmun's Callins dissent and Makwanyane"],
+[
+S("death-1","The legal timeline",
+ TB(["Year","Law or event","Effect"],[
+  ["1987","Constitution, Art. III, Sec. 19(1)","Death penalty not to be imposed unless Congress provides for it for compelling reasons involving heinous crimes"],
+  ["1993","RA 7659 (Heinous Crimes Law)","Reimposed death for listed heinous crimes"],
+  ["2006","RA 9346","Prohibited the imposition of death; reclusion perpetua (or life imprisonment) imposed instead, without eligibility for parole"],
+  ["2007","Second Optional Protocol to the ICCPR","The Philippines ratified the treaty aiming at abolition"]]))
+],[]);PEN();
+
+// ═══════════════════════ 23 · PROBATION (penalties area) ═══════════════════════
+CH("prob","23","Probation","PD 968, as amended by RA 10707",
+"Probation is a privilege, not a right: the court suspends the execution of sentence and releases a qualified offender under supervision. RA 10707 now allows an application after an appeal that brings the penalty down to a probationable one.",
+["State who is disqualified from probation","Explain Colinares and how RA 10707 codified it","Explain Suyan on revocation"],
+[
+S("prob-1","The basics",
+ UL(["Probation must be applied for <b>within the period to appeal</b>; filing the application is a waiver of the right to appeal.","Disqualified (Sec. 9, as amended): those sentenced to a maximum term of imprisonment of <b>more than six years</b>; those convicted of crimes against national security; those previously convicted by final judgment of an offense punished by imprisonment of more than six months and one day and/or a fine of more than ₱1,000; those once on probation; those already serving sentence when the Decree became applicable.","Under RA 10707, when a judgment of conviction imposing a non-probationable penalty is appealed and the appellate court imposes a probationable one, the accused may apply for probation."]))
+],[]);PEN();
+
+// ═══════════════════════ 24 · EXTINCTION (ARTS. 89–99) ═══════════════════════
+CH("a89","24","Arts. 89–99 · Extinction of criminal liability","Total and partial",
+"Criminal liability ends totally through death, service of sentence, amnesty, absolute pardon, prescription of the crime or of the penalty, and marriage of the offended party in the cases the law allows. It ends partially through conditional pardon, commutation and good conduct allowances.",
+["List the causes of total and partial extinction","Distinguish amnesty from pardon","Apply the prescription periods and the rules on when they start and stop","State the Bayotas rules on death pending appeal"],
+[
+S("a89-1","Total extinction",CO("89"),CO("90"),CO("91"),CO("92"),CO("93")),
+S("a89-2","Partial extinction",CO("94"),CO("95"),CO("96"),CO("97"),CO("98"),CO("99"))
+],[]);
+
+// ═══════════════════════ 25 · CIVIL LIABILITY (ARTS. 100–113) ═══════════════════════
+CH("a100","25","Arts. 100–113 · Civil liability","Every person criminally liable is civilly liable",
+"A crime injures society and the victim. The civil liability ex delicto rides with the criminal action, includes restitution, reparation and indemnification, and in some cases falls on persons who committed no crime at all.",
+["State who is civilly liable, including exempt persons and employers","Explain what civil liability includes","State how civil liability is extinguished"],
+[
+S("a100-1","Who is liable",CO("100"),CO("101"),CO("102"),CO("103")),
+S("a100-2","What it includes and how it ends",CO("104"),CO("105"),CO("106"),CO("107"),CO("108"),CO("109"),CO("110"),CO("111"),CO("112"),CO("113"))
+],[]);
+})();
+
 // Latin (and key Spanish) maxims and terms across the midterm coverage.
 // Fields: id, la (term), lit (literal translation), m (what it means in our law), app (application / example), t (topic key), src (where it appears), sp (Spanish, not Latin)
 window.MAXIMS=[
@@ -1970,13 +2347,18 @@ const KIT=["Blue book or notebook inserts","1/4 index card (3 × 5 in), name wri
 let kit=store.get("kit",{});
 let buried=store.get("buried",{});
 let srs=store.get("srs",{}),fix=store.get("fix",{}),read=store.get("read2",{}),stats=store.get("stats",{rev:0,streak:0,best:0,days:{}}),sxdone=store.get("sx",{}),notes=store.get("notes",{});
+// ---------- penalties toggle: hides every penalties-area chapter with its codal, lists and cases ----------
+const HIDEPEN=store.get("hidePen",false);
+if(HIDEPEN){const pk=new Set(TOPICS.filter(t=>t.pen).map(t=>t.k));const keep=(arr,f)=>{for(let i=arr.length-1;i>=0;i--)if(!f(arr[i]))arr.splice(i,1);};
+  keep(TOPICS,t=>!t.pen);keep(CODAL,a=>!a.pen);keep(ELEMENTS,e=>!pk.has(e.t));keep(CASES,c=>!pk.has(c.t));if(window.MAXIMS)keep(MAXIMS,x=>!pk.has(x.t));if(window.ESSAYS)keep(ESSAYS,e=>!e.t.some(t=>pk.has(t)));}
 const save=()=>{store.set("srs",srs);store.set("fix",fix);store.set("stats",stats);store.set("read2",read);store.set("sx",sxdone);store.set("buried",buried);};
 
 // ---------- topics / cases ----------
 const TOPIC={},TOPIC_NAME={};TOPICS.forEach(t=>{TOPIC[t.k]=t;TOPIC_NAME[t.k]=t.n;});
 const SEC_OF={};TOPICS.forEach(t=>t.sec.forEach((s,i)=>SEC_OF[s.id]={t,s,i}));
 const chProg=t=>{const n=t.sec.length,r=t.sec.filter(s=>read[s.id]).length;return{n,r,p:n?r/n:0};};
-const ART_TOPIC={"1":"intro","2":"a2","3":"a3","4":"a4a","5":"a5","6":"a6","7":"a7","8":"a8","9":"a9","10":"a10","11":"a11"};
+const ART_TOPIC={"1":"intro","2":"a2","3":"a3","4":"a4a","5":"a5","6":"a6","7":"a7","8":"a8","9":"a9","10":"a10","11":"a11","12":"a12","13":"a13","14":"a14","15":"a15","16":"a16","17":"a16","18":"a16","19":"a16","20":"a16","48":"cx"};
+for(let i=89;i<=99;i++)ART_TOPIC[i]="a89";for(let i=100;i<=113;i++)ART_TOPIC[i]="a100";
 const CASE={};CASES.forEach(c=>CASE[c.id]=c);
 const SHORT={bull:"Bull",vanwilsem:"Van Wilsem",wongcheng:"Wong Cheng",lookchaw:"Look Chaw",ahsing:"Ah Sing",lollo:"Lol-lo",ahchong:"Ah Chong",oanis:"Oanis",magsumbol:"Magsumbol",gervero:"Gervero",iligan:"Iligan",mananquil:"Mananquil",brobst:"Brobst",garcia:"Garcia",balmores:"Balmores",intod:"Intod",domasian:"Domasian",jacinto:"Jacinto",eduave:"Eduave",orita:"Orita",campuhan:"Campuhan",adiao:"Adiao",valenzuela:"Valenzuela",lamahang:"Lamahang",salvilla:"Salvilla",borinaga:"Borinaga",sypio:"Sy Pio",ravelo:"Ravelo",kalalo:"Kalalo",boholst:"Boholst-Caballero",alconga:"Alconga",mack:"Mack",sumicad:"Sumicad",genosa:"Genosa",luague:"Luague",delacruz:"De la Cruz",jaurigue:"Jaurigue",apolinar:"Apolinar",bumanglag:"Bumanglag",narvaez:"Narvaez",chuahiong:"Chua Hiong",pelayo:"Pelayo",esmedia:"Esmedia",normahernandez:"Norma Hernandez",dudley:"Dudley",ty:"Ty",delima:"Delima",belbes:"Belbes",beronilla:"Beronilla",agao:"Agao"};
 const BY_SHORT={};Object.entries(SHORT).forEach(([id,s])=>BY_SHORT[s.toLowerCase()]=id);
@@ -2020,7 +2402,7 @@ function codalHTML(a,ps){
   const ar=CODAL.find(x=>x.a===a);if(!ar)return"";
   const idx=ps&&ps.length?ps:ar.p.map((_,i)=>i);
   const label=ps&&ps.length&&!(ps.length===1&&ps[0]===0)?`Art. ${a}${ps.filter(i=>i>0).length&&a!=="3"&&a!=="6"&&a!=="8"&&a!=="9"&&a!=="5"?"("+ps.filter(i=>i>0).join(", ")+")":""}`:`Art. ${a}`;
-  return `<div class="tb-codal"><div class="tb-codal-h"><span class="mono">Codal</span><span class="tb-codal-t">${label}. ${esc(ar.t)}</span></div>${idx.map(i=>`<p>${ar.p[i].replace(/\[\[(.+?)\]\]/g,'<span class="key">$1</span>')}</p>`).join("")}${ar.n&&(!ps||ps.includes(2))?`<div class="tb-codal-n">⚠ ${ar.n}</div>`:""}</div>`;
+  return `<div class="tb-codal"><div class="tb-codal-h"><span class="mono">Codal</span><span class="tb-codal-t">${label}. ${esc(ar.t)}</span></div>${idx.map(i=>`<p>${ar.p[i].replace(/\[\[(.+?)\]\]/g,'<span class="key">$1</span>')}</p>`).join("")}${ar.n&&(!ps||ps.includes(ar.np??2))?`<div class="tb-codal-n">⚠ ${ar.n}</div>`:""}</div>`;
 }
 const linkCases=html=>html.replace(/<i>([^<]+)<\/i>/g,(m,t)=>{const id=BY_SHORT[t.trim().toLowerCase()];return id?`<i class="cl" data-case="${id}">${t}</i>`:m;});
 function caseCard(id,why){
@@ -2278,6 +2660,7 @@ V.search=(m,q)=>{
 function theme(t){if(t)document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");store.set("theme",t||"");}
 theme(store.get("theme",""));
 $("#theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme(dark?"light":"dark");};
+{const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter")go("search",sIn.value);};
 const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);
