@@ -1,4 +1,4 @@
-// Verbatim RPC Arts. 1–11. [[...]] marks a cloze blank; each blank becomes one card (shown within its paragraph).
+// Verbatim RPC Arts. 1–11 (finals articles in codal_finals.js). [[...]] marks a cloze blank; each blank becomes one card (shown within its paragraph).
 window.CODAL = [
 {a:"1",t:"Time when Act takes effect",p:[
 "This Code shall take effect on the [[first day of January, nineteen hundred and thirty-two]]."]},

@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const EXAM=new Date("2026-11-07T14:00:00+08:00").getTime();
+const EXAM=new Date("2026-12-14T14:00:00+08:00").getTime();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const strip=s=>String(s).replace(/<[^>]+>/g,"");
@@ -128,13 +128,23 @@ function openSec(secId){const o=SEC_OF[secId];if(!o)return;go("review",{ch:o.t.k
 
 // ---------- TODAY ----------
 const PLAN=[
-{d:"2026-11-02",lbl:"Mon 2 Nov",x:"Started: Chapters 0, 2, 3 and 4 (exam method, Intro & Art. 1, Art. 2, Art. 3). Codal cloze: Arts. 1–3.",ch:"a2"},
-{d:"2026-11-03",lbl:"Tue 3 Nov",x:"Read the <b>updated Chapter 0</b> (Sir's format, IRAC, the confusable pairs) and the <b>new Chapter 1, Introductory readings</b>. Then finish Art. 2 and Art. 3. Elements deck: the readings lists.",ch:"method"},
-{d:"2026-11-04",lbl:"Wed 4 Nov",x:"Chapters 5–8: Art. 4(1), Art. 4(2), Art. 5 and <b>Art. 6</b> (12 cases). Gates for Arts. 4 and 6. Cases drill: Facts → ruling & why.",ch:"a4a"},
-{d:"2026-11-05",lbl:"Thu 5 Nov",x:"Chapters 9–12 (Arts. 7–10), then Chapter 13, <b>Art. 11</b> (20 cases). Codal cloze: Art. 11, word for word. Practice writing on the right-hand pages only.",ch:"a11"},
-{d:"2026-11-06",lbl:"Fri 6 Nov",x:"<b>Mock exam A under exam conditions</b>: 5 questions, 2 hours, IRAC, right-hand pages only. Check against the model answers, then Mock B's problems. Clear the fix list. Pack the exam kit. Sleep by 1:00 a.m.",go:"samplex"},
-{d:"2026-11-07",lbl:"Sat 7 Nov",x:"Morning: fix list → the readings and elements lists → the confusable pairs (Chapter 0) → Latin maxims (Appendix A). Bring the kit. <b>Exam 2:00–4:00 p.m.</b> Do the objective question first.",ch:"method"}];
-function countdown(){const ms=EXAM-now();if(ms<=0)return"Exam day";const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return `<b>${d}d ${h}h ${m}m</b> to the midterm`;}
+{d:"2026-11-29",lbl:"Sun 29 Nov",x:"Chapter 14, <b>Art. 12</b> (19 cases, with instigation and entrapment). Codal cloze: Art. 12. Elements: the Art. 12 requisites.",ch:"a12"},
+{d:"2026-11-30",lbl:"Mon 30 Nov",x:"Chapter 15, <b>Art. 13</b> (8 cases). Learn the pairs: Ural vs. Leonor, Ampar vs. Pajares, Hicks vs. De la Cruz.",ch:"a13"},
+{d:"2026-12-01",lbl:"Tue 1 Dec",x:"Chapters 16–17, <b>Arts. 14–15</b> (8 cases). Dwelling exceptions, nighttime, treachery, intoxication. Codal cloze: Art. 14.",ch:"a14"},
+{d:"2026-12-02",lbl:"Wed 2 Dec",x:"Chapter 18, <b>Arts. 16–20</b> (10 cases): conspiracy, the three kinds of principals, accomplices, accessories and Art. 20.",ch:"a16"},
+{d:"2026-12-03",lbl:"Thu 3 Dec",x:"Chapters 19–20: <b>complex and continued crimes</b> and application of penalties (8 cases). Skip if you hide the penalties chapters.",ch:"cx"},
+{d:"2026-12-04",lbl:"Fri 4 Dec",x:"Chapters 21–25: children in conflict with the law, death penalty, probation, then <b>extinction (Arts. 89–99)</b> and <b>civil liability (Arts. 100–113)</b>. Learn the Bayotas rules.",ch:"a89"},
+{d:"2026-12-05",lbl:"Sat 5 Dec",x:"Cumulative review, part 1: Chapters 1–8 (readings, Arts. 1–6). Cases drill on the midterm cases.",ch:"a2"},
+{d:"2026-12-06",lbl:"Sun 6 Dec",x:"Cumulative review, part 2: Chapters 9–13 (Arts. 7–11). Redo Mock A under time.",ch:"a11"},
+{d:"2026-12-07",lbl:"Mon 7 Dec",x:"<b>Final mock C, problems 1–5</b>, 15 minutes each, IRAC, right-hand pages only. Check against the model answers.",go:"samplex"},
+{d:"2026-12-08",lbl:"Tue 8 Dec",x:"<b>Final mock C, problems 6–10 and both objective questions.</b> Add every missed point to the fix list.",go:"samplex"},
+{d:"2026-12-09",lbl:"Wed 9 Dec",x:"Codal cloze, word for word: Arts. 12–20, then Arts. 89–113. Elements deck: all finals lists.",go:"codal"},
+{d:"2026-12-10",lbl:"Thu 10 Dec",x:"Cases drill on the finals cases (Facts → ruling & why). Clear the fix list.",go:"cases"},
+{d:"2026-12-11",lbl:"Fri 11 Dec",x:"Redo Mock B; the confusable pairs in Chapter 0; Latin maxims (Appendix A), including the new finals terms.",ch:"method"},
+{d:"2026-12-12",lbl:"Sat 12 Dec",x:"<b>Full timed run</b>: 12 questions in 3 hours, mixing Mocks A, B and C. Then review only what you missed.",go:"samplex"},
+{d:"2026-12-13",lbl:"Sun 13 Dec",x:"Light day: fix list, elements lists, case hooks. Pack the exam kit. Sleep early.",go:"codal"},
+{d:"2026-12-14",lbl:"Mon 14 Dec",x:"Morning: fix list → requisites of Arts. 11–14 and 17–19 → the Bayotas rules. Bring the kit. <b>Exam 2:00–5:00 p.m.</b> About 15 minutes per question; do the objective questions first.",ch:"method"}];
+function countdown(){const ms=EXAM-now();if(ms<=0)return"Exam day";const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return `<b>${d}d ${h}h ${m}m</b> to the final`;}
 V.today=m=>{
   const all=Object.keys(CARDS),seen=all.filter(i=>srs[i]).length,due=all.filter(i=>isDue(i)&&!buried[i]).length,fx=Object.keys(fix).filter(i=>!buried[i]).length,nb=Object.keys(buried).length;
   const todayKey=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"});
@@ -142,11 +152,11 @@ V.today=m=>{
   const last=store.get("lastSec",null);const lastO=last&&SEC_OF[last];
   const deckStat=d=>`${DECK[d].filter(i=>srs[i]).length}/${DECK[d].length}`;
   const sxMiss=Object.entries(sxdone).filter(([,v])=>v==="miss").map(([k])=>k);
-  m.innerHTML=`<section class="hero"><div class="hero-in"><div class="mono hero-k">Criminal Law 1 · Prof. Gutierrez · Midterm</div>
-  <h1>Your Crim 1 textbook, Arts. 1–11</h1><p class="hero-p">Every article explained from the codal and Reyes, with each syllabus case placed where its doctrine is taught, plus drills to make it stick. Saturday, 7 November, 2:00–4:00 p.m. · ${countdown()}.</p>
+  m.innerHTML=`<section class="hero"><div class="hero-in"><div class="mono hero-k">Criminal Law 1 · Prof. Gutierrez · Final</div>
+  <h1>Your Crim 1 textbook, Arts. 1–113</h1><p class="hero-p">Every article explained from the codal and Reyes, with each syllabus case placed where its doctrine is taught, plus drills to make it stick. Monday, 14 December, 2:00–5:00 p.m. · ${countdown()}.</p>
   <div class="cd-row"><button class="cd-btn pri lg" data-open="${lastO?lastO.s.id:TOPICS[1].sec[0].id}">${lastO?`Continue reading: ${esc(lastO.t.n.split(" · ")[0])} → ${esc(lastO.s.t)}`:"Start reading: Chapter 1"}</button><button class="cd-btn lg" id="start">▶ Drill session</button></div>
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
-  <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Saturday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">5 questions · 24 min each · IRAC · right-hand pages only</span></div>
+  <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">12 questions (10 problems + 2 objective) · ~15 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
@@ -287,7 +297,7 @@ V.samplex=(m,openId)=>{
     if(sel.view==="essays"){body=ESSAYS.filter(e=>e.set===sel.set).map((e,i)=>`<div class="cd-card" id="sx-${e.id}"><div class="cd-row" style="justify-content:space-between"><span class="mono">${esc(e.src)}</span><span>${sxdone[e.id]==="ok"?'<span class="hk hk-r">got it</span>':sxdone[e.id]==="miss"?'<span class="hk hk-g">redo</span>':""}</span></div>
       <div class="disp" style="font-size:1.05rem;margin:4px 0">Q${i+1}. ${e.t.map(t=>esc(TOPIC_NAME[t].split(" · ")[0])).join(" + ")}</div><div class="sx-q">${e.q}</div>
       <textarea class="cd-in" data-note="${e.id}" placeholder="Outline in IRAC: Issue → Rule → Analysis (why this element, why not the other) → Conclusion. Saved on this device." style="margin-top:10px">${esc(notes[e.id]||"")}</textarea>
-      <div class="cd-row" style="margin-top:8px"><button class="cd-btn sm" data-timer="${e.id}">⏱ 24:00</button><button class="cd-btn sm pri" data-rev="${e.id}">Show issues & model answer</button></div>
+      <div class="cd-row" style="margin-top:8px"><button class="cd-btn sm" data-timer="${e.id}">⏱ ${e.min||24}:00</button><button class="cd-btn sm pri" data-rev="${e.id}">Show issues & model answer</button></div>
       <div class="sx-a" data-ans="${e.id}" hidden><div class="mono">Issues: tick the ones you spotted</div><div class="sx-iss">${e.iss.map(x=>`<label><input type="checkbox"> ${x}</label>`).join("")}</div>
       <div class="mono" style="margin-top:10px">Model answer</div><div>${linkCases(e.a)}</div><div class="tb-exam"><div class="mono">In one line</div>${e.c}</div>
       <div class="cd-row"><button class="cd-btn sm" data-mark="ok:${e.id}">✓ Got it</button><button class="cd-btn sm" data-mark="miss:${e.id}">✗ Missed issues → redo list</button></div></div></div>`).join("");}
@@ -297,7 +307,7 @@ V.samplex=(m,openId)=>{
     m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){sel.view=v.dataset.view;store.set("sxSel",sel);draw();return;}const s=e.target.closest("[data-set]");if(s){sel.set=s.dataset.set;store.set("sxSel",sel);draw();return;}
       const r=e.target.closest("[data-rev]");if(r){const a=$(`[data-ans="${r.dataset.rev}"]`,m);a.hidden=!a.hidden;return;}
       const mk=e.target.closest("[data-mark]");if(mk){const[k,id]=mk.dataset.mark.split(":");sxdone[id]=k;save();draw();const el=$("#sx-"+id,m);if(el)el.scrollIntoView({block:"start"});return;}
-      const tm=e.target.closest("[data-timer]");if(tm){if(timer)clearInterval(timer);let left=24*60;timer=setInterval(()=>{left--;if(!tm.isConnected){clearInterval(timer);return;}tm.textContent=`⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;if(left<=0){clearInterval(timer);tm.textContent="⏱ Time!";tm.style.color="var(--red)";}},1000);return;}
+      const tm=e.target.closest("[data-timer]");if(tm){if(timer)clearInterval(timer);const ee=ESSAYS.find(x=>x.id===tm.dataset.timer);let left=((ee&&ee.min)||24)*60;timer=setInterval(()=>{left--;if(!tm.isConnected){clearInterval(timer);return;}tm.textContent=`⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;if(left<=0){clearInterval(timer);tm.textContent="⏱ Time!";tm.style.color="var(--red)";}},1000);return;}
       const ch=e.target.closest("[data-ch]");if(ch){const box=ch.closest("[data-mcq]"),q=MCQ.find(x=>x.id===box.dataset.mcq);$$(".mc-ch",box).forEach((b,j)=>{b.classList.toggle("ok",j===q.k);b.classList.toggle("no",j===+ch.dataset.ch&&j!==q.k);});$(".mc-why",box).hidden=false;}};
     $$("[data-note]",m).forEach(t=>t.oninput=()=>{notes[t.dataset.note]=t.value;store.set("notes",notes);});
     if(openId){const el=$("#sx-"+openId,m);if(el)el.scrollIntoView({block:"start"});openId=null;}}

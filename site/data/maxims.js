@@ -51,7 +51,26 @@ window.MAXIMS=[
 // ── Reading the cases ──
 {id:"ratio",g:"read",la:"Ratio decidendi",lit:"The reason for deciding.",m:"The legal principle that actually decides the case and binds as precedent.",app:"The “doctrine” line on each case card is the ratio. In Borinaga, the ratio is the majority's frustrated murder holding, not the dissent's view.",t:"method"},
 {id:"obiter",g:"read",la:"Obiter dictum (pl. obiter dicta)",lit:"A thing said in passing.",m:"A remark in a decision that was not necessary to decide the case; persuasive, not binding.",app:"In <b>Ah Sing</b>, the Court noted that its ruling did not cover vessels in transit: a caution, not the holding.",t:"method"},
-{id:"primafacie",g:"read",la:"Prima facie",lit:"At first sight.",m:"Evidence sufficient to establish a fact unless rebutted.",app:"The presumption of criminal intent from an unlawful act is prima facie: Ah Chong rebutted it by proving his mistake of fact.",t:"method"}
+{id:"primafacie",g:"read",la:"Prima facie",lit:"At first sight.",m:"Evidence sufficient to establish a fact unless rebutted.",app:"The presumption of criminal intent from an unlawful act is prima facie: Ah Chong rebutted it by proving his mistake of fact.",t:"method"},
+// ── Finals: exempting circumstances ──
+{id:"furiosi",g:"exempt",la:"Furiosi nulla voluntas est",lit:"A madman has no will.",m:"An insane person acts without intelligence or freedom of the will, so his acts are not voluntary and he is exempt.",app:"<b>Art. 12(1)</b>: insanity exempts only if it completely deprives the accused of reason or will at the time of the act (Bonoan; contrast Ambal, Puno, Miraña).",t:"a12"},
+{id:"noncompos",g:"exempt",la:"Non compos mentis",lit:"Not master of one's mind.",m:"Of unsound mind. A label, not a test: the legal test is complete deprivation of intelligence or will.",app:"<b>Miraña</b>: ordinary words like “crazy” or “non compos mentis” do not prove legal insanity.",t:"a12"},
+{id:"doli",g:"exempt",la:"Doli incapax",lit:"Incapable of deceit (criminal intent).",m:"A person too young to form criminal intent. Under RA 9344, a child 15 or below is conclusively so; a child above 15 and below 18 is so unless he acted with discernment.",app:"<b>Art. 12(2)–(3)</b> as replaced by RA 9344, Sec. 6; discernment in <b>Doqueña</b> and <b>Navarro</b>.",t:"a12"},
+{id:"impossibilium",g:"exempt",la:"Impossibilium nulla obligatio est",lit:"There is no obligation to do the impossible.",m:"The law does not punish failure to do what could not be done.",app:"<b>Art. 12(7)</b>, lawful or insuperable cause: <b>Vicentillo</b> (no judge in town, only a sea route) and <b>Bandian</b> (too weak after childbirth).",t:"a12"},
+// ── Finals: modifying circumstances ──
+{id:"arrebato",g:"circ",la:"Arrebato u obcecación",lit:"Outburst or obfuscation (Spanish).",m:"The Spanish source of Art. 13(6): passion or obfuscation from a powerful impulse, which must come from a lawful sentiment and not be far removed in time.",app:"<b>Hicks</b> (jealousy over an illicit relationship: denied) vs. <b>De la Cruz</b> (sudden discovery of infidelity: credited).",t:"a13",sp:true},
+{id:"nocturnidad",g:"circ",la:"Nocturnidad",lit:"Nighttime (Spanish).",m:"Nighttime as an aggravating circumstance: only when specially sought, taken advantage of, or when it facilitated the crime.",app:"<b>Bermas</b> (a lit boat: not aggravating, and absorbed in treachery); <b>Alfanta</b> (taken advantage of).",t:"a14",sp:true},
+{id:"despoblado",g:"circ",la:"Despoblado",lit:"Uninhabited place (Spanish).",m:"A place where help is unlikely to come; aggravating when it facilitated the crime (Art. 14(6)).",app:"<b>Indanan</b>: the victim was killed at an isolated spot in the cemetery at night.",t:"a14",sp:true},
+{id:"cuadrilla",g:"circ",la:"En cuadrilla",lit:"In a band (Spanish).",m:"More than three armed malefactors acting together (Art. 14(6)); absorbed in treachery when part of the same attack.",app:"<b>Sangalang</b>: five armed men shot the victim atop a coconut tree; band was absorbed in treachery.",t:"a14",sp:true},
+{id:"reiteracion",g:"circ",la:"Reiteración",lit:"Repetition (Spanish).",m:"Habituality under Art. 14(10): the offender has served sentence for an offense with an equal or greater penalty, or for two or more with lighter penalties. Unlike recidivism, the crimes need not be under the same title.",app:"Art. 14(10); contrast recidivism, Art. 14(9) (Belonio: a prior homicide conviction, same title).",t:"a14",sp:true},
+// ── Finals: persons liable ──
+{id:"quifacit",g:"persons",la:"Qui facit per alium facit per se",lit:"He who acts through another acts himself.",m:"One who makes another commit the crime is as liable as the one who commits it.",app:"<b>Art. 17(2)</b>, principals by inducement: <b>Indanan</b> (the headman's order), <b>Nierra</b> (the ₱3,000 price).",t:"a16"},
+{id:"socius",g:"persons",la:"Socius criminis",lit:"A partner in crime.",m:"Used for an accomplice: one who knowingly helps by previous or simultaneous acts that are not indispensable.",app:"<b>Art. 18</b>: <b>Doble</b> (the getaway banca), <b>Doctolero</b> (standing by), <b>Nierra</b> (the lookout).",t:"a16"},
+// ── Finals: complex crimes, extinction, civil liability ──
+{id:"compuesto",g:"later",la:"Delito compuesto",lit:"Compound crime (Spanish).",m:"A single act producing two or more grave or less grave felonies: the first form of Art. 48.",app:"<b>Toling</b> and <b>Valdez</b>: several acts are not a delito compuesto, so each killing is a separate crime.",t:"cx",sp:true},
+{id:"continuado",g:"later",la:"Delito continuado",lit:"Continued crime (Spanish).",m:"A single crime made of several acts arising from one criminal resolution.",app:"<b>De Leon</b>: two roosters of two owners, taken at the same time and place, are one theft.",t:"cx",sp:true},
+{id:"exdelicto",g:"later",la:"Ex delicto",lit:"From the crime.",m:"Civil liability arising from the crime itself (Art. 100), as opposed to other sources such as quasi-delict or contract.",app:"<b>Bayotas</b>: death before final judgment extinguishes civil liability ex delicto, but not claims from other sources.",t:"a100"},
+{id:"insolidum",g:"later",la:"In solidum",lit:"For the whole.",m:"Solidary liability: each debtor answers for the entire obligation, with a right to recover from the others.",app:"<b>Art. 110</b>: principals, accomplices and accessories are each liable in solidum within their class, and subsidiarily for the other classes.",t:"a100"}
 ];
 window.MAX_GROUPS=[
 {g:"found",t:"Foundations of criminal law",lead:"The principles behind the whole Code: legality, prospectivity, doubt resolved for the accused, and applying hard laws as written."},
@@ -60,12 +79,16 @@ window.MAX_GROUPS=[
 {g:"stage",t:"Stages, specific intent and qualifying circumstances (Art. 6)",lead:"Terms used in the Art. 6 cases to describe the specific intent and the moment of consummation."},
 {g:"juris",t:"Jurisdiction (Art. 2)",lead:"Where the Code reaches, and why pirates are triable anywhere."},
 {g:"justify",t:"Justifying circumstances (Art. 11)",lead:"The maxims of self-defense and necessity, and the term for unlawful aggression's place among the requisites."},
+{g:"exempt",t:"Exempting circumstances (Art. 12)",lead:"Why the insane, the very young and those who could not have acted are excused."},
+{g:"circ",t:"Mitigating and aggravating circumstances (Arts. 13–15)",lead:"The Spanish names the decisions still use for the modifying circumstances."},
+{g:"persons",t:"Persons criminally liable (Arts. 16–20)",lead:"Acting through another, and partners in crime."},
+{g:"later",t:"Complex crimes, extinction and civil liability",lead:"Terms from Art. 48, the continued-crime cases and the civil liability articles."},
 {g:"read",t:"Reading the cases",lead:"Terms you meet in digests and decisions."}
 ];
 // Appendix chapter in the reviewer
 (()=>{const {CH,S,P,K,TR,DR}=window.RH;
 CH("latin","A","Latin maxims & terms","Appendix · meaning, translation and application",
-"Every Latin (and key Spanish) maxim and term used across Arts. 1–11, the readings and the syllabus cases, with its literal translation, what it means in our law, and where it applies. Sir does not require citations, but a well-placed maxim makes the <b>Rule</b> part of an IRAC answer sharper. Drill them in <b>Codal & lists → Latin maxims</b>.",
+"Every Latin (and key Spanish) maxim and term used across Arts. 1–113, the readings and the syllabus cases, with its literal translation, what it means in our law, and where it applies. Sir does not require citations, but a well-placed maxim makes the <b>Rule</b> part of an IRAC answer sharper. Drill them in <b>Codal & lists → Latin maxims</b>.",
 ["Translate each maxim and state what it means in our law","Attach each maxim to the article or case where it does its work","Use maxims in the Rule part of an IRAC answer"],
 [
 S("lx-how","How to use maxims on the exam",
