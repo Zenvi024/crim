@@ -24,7 +24,7 @@ const G=new Set(w.MAX_GROUPS.map(g=>g.g));w.MAXIMS.forEach(x=>{if(!T.has(x.t))er
 w.MCQ.forEach(q=>{if(q.k<0||q.k>=q.ch.length)err.push('mcq key '+q.id)});
 const syl=['bull','vanwilsem','wongcheng','lookchaw','ahsing','lollo','ahchong','oanis','magsumbol','gervero','iligan','mananquil','brobst','garcia','balmores','intod','domasian','jacinto','eduave','orita','campuhan','adiao','valenzuela','lamahang','salvilla','borinaga','sypio','ravelo','kalalo','boholst','alconga','mack','sumicad','genosa','luague','delacruz','jaurigue','apolinar','bumanglag','narvaez','chuahiong','pelayo','esmedia','normahernandez','dudley','ty','delima','belbes','beronilla'];
 syl.forEach(i=>{if(!ids.has(i))err.push('syllabus case missing '+i)});
-const fin=['bonoan','ambal','puno','dungo','yamid','belonio','mirana','taneo','doquena','navarro','bindoy','tanedo','pomoy','caballeros','exaltacion','vincentillo','bandian','luachu','phelps'];fin.forEach(i=>{if(!ids.has(i))err.push('finals case missing '+i)});
+const fin=['bonoan','ambal','puno','dungo','yamid','belonio','mirana','taneo','doquena','navarro','bindoy','tanedo','pomoy','caballeros','exaltacion','vincentillo','bandian','luachu','phelps','ural','leonor','ampar','pajares','hicks','delacruz_us','javier','canta','rodil','daniel','bermas','manalinde','sangalang','torrefiel','alfanta','camano'];fin.forEach(i=>{if(!ids.has(i))err.push('finals case missing '+i)});
 const nsec=w.TOPICS.reduce((n,t)=>n+t.sec.length,0);
 const cl=w.CODAL.reduce((n,a)=>n+a.p.join('').split('[[').length-1,0);
 const el=w.ELEMENTS.reduce((n,e)=>n+e.i.length,0);

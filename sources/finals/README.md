@@ -31,7 +31,7 @@ Original decisions for the finals cases on the Crim 1 syllabus (Art. 12 onward),
 | Art. 13 · Mitigating | [U.S. v. De la Cruz](https://lawphil.net/judjuris/juri1912/mar1912/gr_l-7094_1912.html) | L-7094 March 29, 1912 | `cases/delacruz_us.txt` |
 | Art. 13 · Mitigating | [People v. Javier](https://lawphil.net/judjuris/juri1999/jul1999/gr_130654_1999.html) | 130654 July 28, 1999 | `cases/javier.txt` |
 | Art. 13 · Mitigating | [Canta v. People](https://lawphil.net/judjuris/juri2001/feb2001/gr_140937_2001.html) | 140937 February 28, 2001 | `cases/canta.txt` |
-| Art. 14 · Aggravating | [People v. Rodil](https://lawphil.net/judjuris/juri1981/may1981/gr_49155_1981.html) | L-49155 May 13, 1981 | `cases/rodil.txt` |
+| Art. 14 · Aggravating | [People v. Rodil](https://lawphil.net/judjuris/juri1981/nov1981/gr_35156_1981.html) | L-35156 November 20, 1981 | `cases/rodil.txt` |
 | Art. 14 · Aggravating | [People v. Daniel](https://lawphil.net/judjuris/juri1978/nov1978/gr_40330_1978.html) | L-40330 November 20, 1978 | `cases/daniel.txt` |
 | Art. 14 · Aggravating | [People v. Bermas](https://lawphil.net/judjuris/juri1999/jul1999/gr_76416_1999.html) | 76416 & 94312 July 5, 1999 | `cases/bermas.txt` |
 | Art. 14 · Aggravating | [U.S. v. Manalinde](https://lawphil.net/judjuris/juri1909/aug1909/gr_l-5292_1909.html) | L-5292 August 28, 1909 | `cases/manalinde.txt` |

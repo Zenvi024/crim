@@ -68,34 +68,90 @@ S("a12-8","Instigation and entrapment",
 
 // ═══════════════════════ 15 · ART. 13 ═══════════════════════
 CH("a13","15","Art. 13 · Mitigating circumstances","Lowering the penalty",
-"Mitigating circumstances do not erase liability; they show <b>less perversity</b> or a diminished degree of freedom, intelligence or intent, so the penalty is reduced. Know which are <b>privileged</b> (cannot be offset) and the requisites of each.",
-["Distinguish ordinary from privileged mitigating circumstances","State the requisites of provocation, vindication, passion, surrender, plea of guilty and illness","Know which circumstances cannot be credited together"],
+"Mitigating circumstances do not erase liability; they show <b>less perversity</b> or a diminished degree of freedom, intelligence or intent, so the penalty is reduced. Know which are <b>privileged</b> (cannot be offset), the requisites of each, and the pairs of cases that mark the line: Ural and Leonor on lack of intent, Ampar and Pajares on vindication, Hicks and De la Cruz on passion.",
+["Distinguish ordinary from privileged mitigating circumstances","State the requisites of provocation, vindication, passion, surrender, plea of guilty and illness","Use the paired cases to argue for and against each circumstance","Know which circumstances cannot be credited together"],
 [
-S("a13-1","The provision",CO("13"),
- RQ("Two kinds",[["Ordinary","Offset by a generic aggravating circumstance; if not offset, the penalty goes to its minimum period (Art. 64)."],["Privileged","Never offset; lowers the penalty by one or two degrees (Arts. 68, 69)."]]),
- TR("Same facts, one circumstance","Provocation, vindication and passion or obfuscation cannot all be credited when they arise from the same facts; credit only one."))
-],[EXAM("“The penalty is mitigated by Art. 13(__): [requisite 1] because …; [requisite 2] because ….”")]);
+S("a13-1","The provision and the two kinds",CO("13"),
+ RQ("Two kinds",[["Ordinary","Offset by a generic aggravating circumstance; if not offset, the penalty goes to its minimum period (Art. 64)."],["Privileged","Never offset; lowers the penalty by one or two degrees: incomplete justification or exemption with a majority of requisites (Art. 69), minority (Art. 68)."]]),
+ K("Incomplete justification or exemption (Art. 13(1))","Applies to the justifying circumstances and to minority, accident and uncontrollable fear. For self-defense and defense of relatives or strangers, <b>unlawful aggression must be present</b>: alone it is ordinary mitigating; with one other requisite it is privileged. It does not apply to insanity: there is no half-insanity, only full exemption or, at most, illness under Art. 13(9)."),
+ TR("Same facts, one circumstance","Provocation, vindication and passion or obfuscation cannot all be credited when they arise from the same facts; credit only one.")),
+S("a13-2","No intention to commit so grave a wrong (Art. 13(3))",
+ P("This circumstance looks at the gap between what the offender <b>meant</b> and what he <b>did</b>. Intent is judged by the means used, the nature, location and number of wounds, and his conduct before and after the act, at the moment of the act."),
+ C("ural","Meant only to maltreat a nuisance prisoner, then let him get treatment: credited, and it offset abuse of public position."),
+ C("leonor","A fan knife to the chest: the weapon and wound show intent, so it is not credited."),
+ DS("Ural vs. Leonor","Both victims died. In Ural the means (a beating, then fire) and the later conduct showed he did not aim to kill; in Leonor a deadly weapon aimed at a vital organ shows exactly the gravity intended.")),
+S("a13-3","Provocation and vindication (Art. 13(4)–(5))",
+ RQ("Sufficient provocation",[["Sufficient","Adequate to excite a person to commit the wrong, and proportionate to it."],["From the offended party","Not from a third person."],["Immediate to the act","No interval between provocation and the crime."]]),
+ C("leonor","A curse and a push are not sufficient provocation for a stabbing."),
+ RQ("Immediate vindication of a grave offense",[["A grave offense","To the offender or his spouse, ascendants, descendants, brothers or sisters, or relatives by affinity in the same degrees."],["Felony committed in vindication of it","Some lapse of time is allowed, but not enough to recover one's composure."]]),
+ C("ampar","A joke at a 70-year-old's expense before a crowd was a grave offense to him."),
+ C("pajares","About ten hours after his brother's mauling: enough time to recover his serenity."),
+ TB(["","Provocation","Vindication"],[["Who is wronged","The offender himself","The offender or his near relatives"],["What it is","Any unjust or improper conduct","A grave offense"],["Timing","Must immediately precede the act","A lapse of time is allowed if passions have not cooled"]])),
+S("a13-4","Passion or obfuscation (Art. 13(6))",
+ RQ("Passion or obfuscation",[["An act both unlawful and sufficient to produce such a condition of mind","The cause must come from the victim's wrongful act and from lawful feelings."],["Not far removed in time","No interval long enough to recover normal equanimity."]]),
+ C("hicks","Killed the woman who lawfully left him: jealousy from an illicit relationship is not a lawful sentiment."),
+ C("delacruz_us","Caught his paramour in the act: the sudden discovery naturally produced obfuscation."),
+ TR("Not the same as blacking out","Passion means loss of self-control, not loss of consciousness. An accused who says he blacked out cannot claim it (Leonor).")),
+S("a13-5","Surrender, plea of guilty, illness and analogous circumstances (Art. 13(7), (9), (10))",
+ RQ("Voluntary surrender",[["Not actually arrested","A surrender after arrest does not count."],["To a person in authority or his agent","Not to a private person who is not an agent."],["Voluntary","Spontaneous: from an intent to submit, or to save the authorities the trouble of a search."]]),
+ RQ("Plea of guilty",[["Spontaneous","Not merely to get a lighter penalty after the evidence is in."],["In open court","Before the court trying the case."],["Before the prosecution presents its evidence","A late plea does not count."]]),
+ RQ("Illness",[["Diminishes the exercise of will-power","Mere claims are not enough; it must be proved."],["Does not deprive him of consciousness of his acts","Total deprivation is insanity (Art. 12(1))."]]),
+ C("javier","A month of insomnia, no medical proof, and full memory of the killing: illness not proved."),
+ C("canta","Turning over the stolen cow before any charge: analogous to voluntary surrender."),
+ K("Analogous circumstances (Art. 13(10))","Must be of a similar nature to those listed. Examples in Reyes: voluntarily restoring stolen property (analogous to surrender), the outraged feeling of an unpaid creditor (analogous to vindication), and extreme poverty and necessity in theft."))
+],[EXAM("“The penalty is mitigated by Art. 13(__): [requisite 1] because …; [requisite 2] because ….”"),EXAM("“Passion or obfuscation cannot be credited because the cause did not spring from a lawful sentiment, as in Hicks, unlike De la Cruz, where ….”")]);
 
 // ═══════════════════════ 16 · ART. 14 ═══════════════════════
 CH("a14","16","Art. 14 · Aggravating circumstances","Raising the penalty",
-"Aggravating circumstances show <b>greater perversity</b> in the offender, in the means used, the place, the time or the victim. Know the five kinds, which ones <b>qualify</b> a crime, and the requisites the cases keep testing: treachery, evident premeditation, dwelling, nighttime and ignominy.",
-["Classify aggravating circumstances as generic, specific, qualifying, inherent or special","State the requisites of treachery, evident premeditation, recidivism and reiteración","Spot when a circumstance is absorbed or inherent"],
+"Aggravating circumstances show <b>greater perversity</b> in the offender, in the means used, the place, the time or the victim. Know the five kinds, which ones <b>qualify</b> a crime, which are <b>absorbed</b> by treachery, and the requisites the syllabus cases test: public authority, rank, dwelling, nighttime, evident premeditation, treachery and ignominy.",
+["Classify aggravating circumstances as generic, specific, qualifying, inherent or special","State the requisites of each syllabus circumstance and apply them","Spot when a circumstance is absorbed, inherent or not alleged"],
 [
-S("a14-1","The provision",CO("14"),
- K("Pleading rule","Qualifying and aggravating circumstances must be <b>alleged in the information</b> to be appreciated (Rules of Criminal Procedure, Rule 110, Secs. 8–9)."))
-],[EXAM("“The killing is qualified by treachery because (1) the victim … could not defend himself, and (2) the accused consciously adopted … .”")]);
+S("a14-1","The provision and the kinds",CO("14"),
+ TB(["Kind","Effect","Example"],[["Generic","Raises the penalty to its maximum period; offset by an ordinary mitigating circumstance","Dwelling, nighttime, recidivism"],["Specific","Applies only to particular crimes","Ignominy (crimes against chastity), treachery (crimes against persons)"],["Qualifying","Changes the crime's name and penalty","Treachery or evident premeditation in a killing (murder)"],["Inherent","Part of the crime itself, so not counted again","Dwelling in robbery with force upon things"],["Special","Raises the penalty; cannot be offset","Quasi-recidivism (Art. 160), complex crimes"]]),
+ K("Pleading rule","Qualifying and aggravating circumstances must be <b>alleged in the information</b> to be appreciated (Rules of Criminal Procedure, Rule 110, Secs. 8–9). See Alfanta: a deadly weapon not alleged could not raise the penalty."),
+ TR("Absorption","Treachery absorbs nighttime, abuse of superior strength, band and craft when they are part of the same means of attack (Bermas, Sangalang, Camano).")),
+S("a14-2","Public authority and rank (Art. 14(2)–(3))",
+ RQ("Insult to public authorities",[["The public authority is engaged in the exercise of his functions","Not merely present."],["He is not the person against whom the crime is committed","Otherwise it is direct assault, not this circumstance."],["The offender knows him to be a public authority","Knowledge is required."],["His presence has not prevented the crime","The offender acts despite him."]]),
+ C("rodil","Homicide in the presence of the chief of police, against a superior officer: the majority appreciated both insult to public authority and disregard of rank."),
+ TR("Rodil's split","Three justices said insult to public authority did not apply because the chief was not then exercising his functions. Disregard of rank was the safer ground, and alone justified the maximum penalty (Teehankee, J.).")),
+S("a14-3","Dwelling (Art. 14(3))",
+ P("Dwelling aggravates because the offender violated the sanctity of the victim's home. It is a building or structure used for rest and comfort, and it need not be owned: a lessee, boarder or bedspacer's room counts."),
+ C("daniel","Raped in her rented bedspace: still her dwelling."),
+ UL(["<b>Not aggravating when:</b> (1) offender and victim live in the same house; (2) the crime is robbery with force upon things (inherent); (3) the crime is trespass to dwelling (inherent); (4) the owner of the dwelling gave sufficient and immediate provocation; (5) the dwelling did not belong to the offended party; (6) the place was not used as an abode (e.g., a ground-floor store)."])),
+S("a14-4","Nighttime, band and uninhabited place (Art. 14(6))",
+ RQ("When nighttime aggravates",[["Specially sought by the offender","He chose the night to commit the crime."],["Taken advantage of","He used the darkness to ensure the crime or his escape."],["It facilitated the commission","The darkness actually helped."]]),
+ C("bermas","The boat was lit by two lamps: nighttime did not aggravate, and it was absorbed in treachery anyway."),
+ K("Band","More than three armed malefactors acting together (so at least four, all armed). Like nighttime, it is absorbed in treachery when part of the same attack (Sangalang).")),
+S("a14-5","Evident premeditation and price (Art. 14(11), (13))",
+ RQ("Evident premeditation",[["The time the offender determined to commit the crime","Proof of when the decision was made."],["An act manifestly showing he clung to it","Arming himself, travel, preparation."],["Sufficient lapse of time to reflect","Enough for his conscience to overcome his resolution."]]),
+ C("manalinde","Accepted a datu's order, hid a kris and traveled a day and a night: all three requisites, even with no chosen victim."),
+ DS("Price vs. premeditation","A promise of reward does not automatically prove premeditation; they are independent. In Manalinde both were proved.")),
+S("a14-6","Treachery (Art. 14(16))",
+ RQ("Treachery",[["When attacked, the victim was not in a position to defend himself","Surprise, a defenseless posture, or a child victim."],["The offender consciously adopted that means or method","Deliberate, not a chance result."]]),
+ C("sangalang","Shot while atop a coconut tree, unarmed and without warning."),
+ TR("Where to argue it","Treachery applies only to crimes against persons. A frontal attack can still be treacherous if sudden and the victim had no chance to defend himself; a spur-of-the-moment attack after a quarrel usually is not.")),
+S("a14-7","Ignominy (Art. 14(17))",
+ P("Ignominy is a circumstance of <b>moral</b> order: means or circumstances that add disgrace or humiliation to the natural effects of the crime. Compare cruelty (Art. 14(21)), which adds physical suffering."),
+ C("torrefiel","Leaves wrapped around his genitals to add pain and humiliation to the rape."),
+ C("alfanta","Anal intercourse and finger insertion after the rape: ignominy, though the single indivisible penalty could not be raised."),
+ TR("Penalty trap","Aggravating circumstances cannot raise a single indivisible penalty (Art. 63). In Alfanta, nighttime and ignominy were proved, but simple rape carried only reclusion perpetua."))
+],[EXAM("“The killing is qualified by treachery because (1) the victim … could not defend himself, and (2) the accused consciously adopted … .”"),EXAM("“Nighttime is not aggravating: it was not specially sought, not taken advantage of, and did not facilitate the crime, as the scene was lit (Bermas).”")]);
 
 // ═══════════════════════ 17 · ART. 15 ═══════════════════════
 CH("a15","17","Art. 15 · Alternative circumstances","Relationship, intoxication, education",
-"Alternative circumstances aggravate or mitigate depending on the <b>nature and effects of the crime</b>. The syllabus case is on intoxication.",
-["Name the three alternative circumstances","Apply the intoxication rule: habitual or intentional aggravates; otherwise it mitigates"],
+"Alternative circumstances aggravate or mitigate depending on the <b>nature and effects of the crime</b>. The syllabus case is on intoxication: it mitigates unless the prosecution proves it was habitual or intentional.",
+["Name the three alternative circumstances","Apply the intoxication rule and its burden of proof","State when relationship and education aggravate or mitigate"],
 [
 S("a15-1","The provision",CO("15"),
  TB(["Circumstance","Usually mitigating in","Usually aggravating in"],[
   ["Relationship","Crimes against property (for theft, swindling and malicious mischief, Art. 332 even exempts certain relatives)","Crimes against persons where the offended party is a relative of a higher degree than the offender, or of the same level (unless relationship is already an element, as in parricide), and crimes against chastity"],
   ["Intoxication","Not habitual and not subsequent to the plan","Habitual or intentional"],
-  ["Degree of instruction","Low instruction, when it shows the offender could not grasp the wrongfulness of the act (not in crimes any person knows are wrong, such as killing, theft or rape)","High instruction, when the offender used his education to commit the crime"]]))
-],[]);
+  ["Degree of instruction","Low instruction, when it shows the offender could not grasp the wrongfulness of the act (not in crimes any person knows are wrong, such as killing, theft or rape)","High instruction, when the offender used his education to commit the crime"]])),
+S("a15-2","Intoxication",
+ RQ("When intoxication mitigates",[["The offender was intoxicated when he committed the felony","It must be proved, and it must have impaired his will and reason."],["Not habitual","A habitual drunkard is one given to excessive use of intoxicating drink."],["Not subsequent to the plan","He did not drink to steel himself for a crime already decided."]]),
+ C("camano","He drank now and then, but habituality was not proved, so intoxication mitigated."),
+ K("Burden","The prosecution must prove that intoxication was habitual or intentional to make it aggravating; otherwise it is treated as mitigating."))
+],[EXAM("“Intoxication mitigates: the accused was drunk when he acted, and the prosecution did not prove it was habitual or intentional (Camano).”")]);
 
 // ═══════════════════════ 18 · ARTS. 16–20 ═══════════════════════
 CH("a16","18","Arts. 16–20 · Persons criminally liable","Principals, accomplices, accessories",
