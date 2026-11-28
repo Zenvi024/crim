@@ -25,6 +25,7 @@ const ART_TOPIC={"1":"intro","2":"a2","3":"a3","4":"a4a","5":"a5","6":"a6","7":"
 for(let i=89;i<=99;i++)ART_TOPIC[i]="a89";for(let i=100;i<=113;i++)ART_TOPIC[i]="a100";
 const CASE={};CASES.forEach(c=>CASE[c.id]=c);
 const SHORT={bull:"Bull",vanwilsem:"Van Wilsem",wongcheng:"Wong Cheng",lookchaw:"Look Chaw",ahsing:"Ah Sing",lollo:"Lol-lo",ahchong:"Ah Chong",oanis:"Oanis",magsumbol:"Magsumbol",gervero:"Gervero",iligan:"Iligan",mananquil:"Mananquil",brobst:"Brobst",garcia:"Garcia",balmores:"Balmores",intod:"Intod",domasian:"Domasian",jacinto:"Jacinto",eduave:"Eduave",orita:"Orita",campuhan:"Campuhan",adiao:"Adiao",valenzuela:"Valenzuela",lamahang:"Lamahang",salvilla:"Salvilla",borinaga:"Borinaga",sypio:"Sy Pio",ravelo:"Ravelo",kalalo:"Kalalo",boholst:"Boholst-Caballero",alconga:"Alconga",mack:"Mack",sumicad:"Sumicad",genosa:"Genosa",luague:"Luague",delacruz:"De la Cruz",jaurigue:"Jaurigue",apolinar:"Apolinar",bumanglag:"Bumanglag",narvaez:"Narvaez",chuahiong:"Chua Hiong",pelayo:"Pelayo",esmedia:"Esmedia",normahernandez:"Norma Hernandez",dudley:"Dudley",ty:"Ty",delima:"Delima",belbes:"Belbes",beronilla:"Beronilla",agao:"Agao"};
+Object.assign(SHORT,window.SHORT_FIN||{});
 const BY_SHORT={};Object.entries(SHORT).forEach(([id,s])=>BY_SHORT[s.toLowerCase()]=id);
 const HC={g:"Liable / conviction",r:"Acquitted / justified",y:"Modified (crime, stage or circumstance)",b:"Principle"};
 const hook=c=>`<span class="hk hk-${c.hc}" title="${HC[c.hc]}">${esc(c.h)}</span>`;
@@ -263,7 +264,7 @@ V.codal=m=>{
 
 // ---------- CASES ----------
 V.cases=m=>{
-  const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11"];
+  const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11","a12","a13","a14","a15","a16","cx","apen","cicl","death","prob","a89","a100"].filter(t=>TOPIC[t]&&CASES.some(c=>c.t===t));
   const filtered=()=>CASES.filter(c=>(!sel.topics.length||sel.topics.includes(c.t))&&(!sel.q||strip(c.n+" "+c.h+" "+c.f+" "+c.d+" "+c.r).toLowerCase().includes(sel.q.toLowerCase())));
   function draw(){const L=filtered();
     m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Cases <span class="cd-muted" style="font-size:1rem">${CASES.length}</span></h2><div>${[["browse","Browse"],["drill","Drill"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div></div>

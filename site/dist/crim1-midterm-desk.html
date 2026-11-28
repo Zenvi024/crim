@@ -689,6 +689,134 @@ iligan:{x:"Careful: some summaries say Iligan was convicted of murder. The Court
 };
 window.CASES.forEach(c=>{const f=FIX[c.id];if(f)Object.keys(f).forEach(k=>{if(f[k]==="")delete c[k];else c[k]=f[k];});});})();
 
+// Finals case bank (Art. 12 onward). Same fields as cases.js. Facts, dispositions and votes checked against the original decisions
+// in sources/finals/cases/ (LawPhil text); Navarro (CA) rests on the block digest, since the decision is not online.
+window.SHORT_FIN = {};
+window.CASES.push(
+// ───────── ART. 12 · INSANITY ─────────
+{id:"bonoan",n:"People v. Bonoan",c:"64 Phil. 87 (1937)",t:"a12",g:"Insanity",h:"Dementia praecox",hc:"r",
+f:"On 12 December 1934, on Avenida Rizal, Celestino Bonoan said “I will kill you” to Carlos Guison and stabbed him; Guison died two days later. A policeman who arrested him testified that Bonoan said Guison owed him <b>₱55</b>, that he bought the knife for 55 centavos, and that he had watched Guison for two days. Bonoan had been confined for <b>dementia praecox</b> in 1922 and 1926, had <b>four days of insomnia</b> right before the stabbing, and was sent to the Psychopathic Hospital the day after his arrest. The trial court convicted him of murder, treating his insanity as merely intermittent.",
+r:"<b>Reversed; acquitted</b>, and ordered confined in San Lazaro Hospital (or another hospital for the insane) until the court orders otherwise. Vote 4–3 (Diaz, Concepcion and Imperial, JJ., dissented).",
+w:"The defense must prove insanity by clear and convincing evidence, and circumstantial evidence will do. The mind can be judged by its condition a reasonable time <b>before and after</b> the act. Prior confinements, the insomnia (a symptom of dementia praecox), the police's own doubt of his sanity and the hospital reports together showed an attack that began before the stabbing and was diagnosed right after.",
+d:"Insanity at the time of the act may be proved by circumstantial evidence of the accused's mental condition shortly before and after it; once proved, the court must order confinement under Art. 12(1).",
+k:["Planning and a debt motive did not defeat insanity: the Court noted that in dementia praecox the crime is often preceded by complaining and planning","The Court adopted the rule that the defense bears the burden of proving insanity","Close 4–3 vote; the dissents stressed the planning and his statements to the policeman"]},
+{id:"ambal",n:"People v. Ambal",c:"100 SCRA 325 (1980)",t:"a12",g:"Insanity",h:"“Better if you were dead”",hc:"g",
+f:"After 15 years of a quarrelsome marriage, Felicula told her husband Honorato Ambal, who was sick with influenza, “mas maayo ka pang mamatay” (it would be better if you were dead). He hacked her with a bolo, inflicting <b>seven incised wounds</b>; she died at the hospital. He then entrusted his child to a neighbor, told the barangay captain's wife he had killed his wife, and <b>surrendered</b> to a policeman. The examining doctors found a passive-aggressive, explosive personality and at most a minor psychoneurosis, not insanity.",
+r:"<b>Parricide affirmed</b> (reclusion perpetua), with the mitigating circumstance of voluntary surrender.",
+w:"The presumption of sanity was not overcome. Insanity requires a <b>complete deprivation</b> of intelligence or discernment, or of freedom of the will, at the time of the act. That he thought of surrendering right after shows he knew what he had done was wrong.",
+d:"Insanity exempts only if there is a complete deprivation of reason or discernment or of freedom of will at the time of the act; mere abnormality, passion or nervousness is not enough.",
+k:["Distinguishes an imbecile (no lucid intervals) from an insane person (may have lucid intervals)","Surveys the tests: understanding the nature and consequences of the act, knowing right from wrong, irresistible impulse, and the Durham product rule","Abad Santos, J., concurred, agreeing on reclusion perpetua and observing that the wife appears to have been a shrew"]},
+{id:"puno",n:"People v. Puno",c:"105 SCRA 151 (1981)",t:"a12",g:"Insanity",h:"“Mangkukulam”",hc:"y",
+f:"On 8 September 1970, Ernesto Puno, a 28-year-old jeepney driver treated for schizophrenic reaction since 1962, entered the bedroom of his neighbor Francisca Col (“Aling Kikay”), a <b>72-year-old widow</b>, called her a witch (“mangkukulam ka, mambabarang”), slapped her and struck her repeatedly on the head with a <b>hammer</b>, killing her. He warned two witnesses not to call the police. His three psychiatrists testified that he acted with discernment. The trial court imposed death for murder.",
+r:"<b>Insanity rejected; death penalty set aside, reclusion perpetua imposed</b>. Makasiar, J., dissented (Teehankee, J., joined), and Fernando, C.J., concurred in that dissent: all three would have acquitted.",
+w:"He was <b>not completely deprived</b> of reason and freedom of will; the defense's own psychiatrists said he could tell right from wrong, and his threats to the witnesses showed awareness. Evidence of insanity must refer to the time immediately before or at the moment of the act. Abuse of superiority attended, but evident premeditation was not proved; his mental illness diminished his will-power (Art. 13(9)) and he voluntarily surrendered.",
+d:"Mere abnormality of the mental faculties does not exclude imputability; insanity must completely deprive the accused of reason or freedom of will at the time of the act.",
+k:["Schizophrenia history alone is not insanity: the condition must be shown at the time of the killing","Illness diminishing will-power counted as mitigating","The dissent noted his last relapse was only about six weeks before the killing"]},
+{id:"dungo",n:"People v. Dungo",c:"199 SCRA 860 (1991)",t:"a12",g:"Insanity",h:"DAR office stabbing",hc:"g",
+f:"Rosalino Dungo went to the Department of Agrarian Reform office in Apalit, Pampanga, and stabbed Mrs. Belen Macalino Sigua with a knife he had hidden in an envelope. About a month earlier, he had complained to her husband about DAR requirements, saying “I could do it my own way.” His wife described strange behavior in the two weeks before; National Center for Mental Health doctors diagnosed an organic mental disorder secondary to a stroke. He fled to Manila and was arrested there.",
+r:"<b>Murder conviction affirmed</b> (reclusion perpetua).",
+w:"The defense did not prove a complete deprivation of intelligence. He confronted the specific person he thought had wronged him, hid the weapon, fled, and, by the defense expert's account, shouted that he had killed Mrs. Sigua: acts showing awareness. Doubt about insanity is resolved in favor of sanity.",
+d:"Insanity must be clearly proved; acts showing that the accused knew what he was doing (planning, concealment, flight, awareness of the result) defeat the defense.",
+k:["The Court reviewed the foreign tests (delusion, irresistible impulse, right and wrong) before applying the complete-deprivation test","An expert who says the accused knew what he did undermines the plea of insanity"]},
+{id:"yamid",n:"People v. Yam-id",c:"308 SCRA 651 (1999)",t:"a12",g:"Insanity",h:"Sucked the child's blood",hc:"y",
+f:"On 1 April 1994, in Pinamungajan, Cebu, Erlindo Yam-id chased two boys with a bolo, caught the <b>six-year-old</b> Jerry Tejamo, hacked him to death, then knelt and <b>sucked blood from his neck</b>. He then attacked Jerry's father, Danilo, who survived. At trial he denied the killing; on automatic review he admitted it and pleaded insanity (schizophrenia), relying only on the blood-sucking.",
+r:"<b>Modified</b>: murder with the death penalty reduced to <b>reclusion perpetua</b>; frustrated homicide reduced to <b>attempted homicide</b>.",
+w:"Insanity was not proved: there was no medical evidence, only counsel's lay opinion, and it was raised for the first time on appeal, which looked like an afterthought. Bizarre conduct must be distinguished from insanity. Treachery qualified the killing because an adult attacked a child of tender years; evident premeditation was not proved.",
+d:"Insanity must be present immediately before or at the moment of the crime and must be proved, ordinarily by expert evidence; gruesome conduct alone does not establish it.",
+k:["The killing of a child by an adult is treacherous by its nature","The death penalty fell because no aggravating circumstance remained"]},
+{id:"belonio",n:"People v. Belonio",c:"429 SCRA 579 (2004)",t:"a12",g:"Insanity",h:"Long sleeves, hidden knife",hc:"g",
+f:"On 6 January 2000, at a wake in Talisay City, Randy Belonio bumped Ramy Tamayo at a store, stared at him, left, and came back three minutes later in <b>long sleeves hiding an improvised knife</b>. He stabbed Ramy in the chest while Ramy sat facing sideways, then fled and hid in a neighbor's house. The defense psychiatrist, Dr. Antonio Gauzon, who examined him nine months later, diagnosed chronic undifferentiated schizophrenia; the government psychiatrist, Dr. Ester Regina Servando, found no psychotic features.",
+r:"<b>Murder with death affirmed</b>, with damages modified; records forwarded to the President for possible clemency.",
+w:"Insanity requires a complete deprivation of intelligence at the time of the act. Concealing the weapon, striking from a blind spot and hiding afterward show he knew what he was doing. The Court preferred Dr. Servando, who used psychological tests and enjoyed the presumption of regularity, over a paid expert relying on relatives' accounts. Treachery and recidivism (a prior final conviction for homicide) were proved.",
+d:"Proof of insanity must relate to the time immediately before or at the commission of the offense; conduct showing calculation and flight negates it.",
+k:["Expert examined him nine months after the crime: too remote","Recidivism: his earlier homicide conviction is under the same title (crimes against persons)"]},
+{id:"mirana",n:"People v. Miraña",c:"G.R. No. 219113 (25 April 2018)",t:"a12",g:"Insanity",h:"“She is a witch”",hc:"y",
+f:"On 17 June 2008, in Lagonoy, Camarines Sur, Roland Miraña hacked to death his relative Dominga, a <b>73-year-old</b> woman he had harassed and kept calling a witch. When the police came he admitted the hacking, pointed to the bolo and said he had <b>washed it</b>. His mother and sister described odd behavior (smiling to himself, calling a chicken late at night). A psychiatrist testified only that he was fit for trial and had a history of schizophrenia.",
+r:"<b>Modified to homicide</b> (indeterminate sentence of 8 years of prision mayor to 14 years, 8 months and 1 day of reclusion temporal); insanity rejected.",
+w:"Odd behavior is not a complete absence of intelligence, and a history of mental illness must be tied to the time of the crime. Washing the bolo and confessing show discernment. But abuse of superior strength was not proved: the victim's age and sex alone do not show the accused deliberately took advantage of his strength, so the crime is homicide.",
+d:"Not every aberration of the mind is insanity; the defense must prove complete deprivation of intelligence immediately before or during the act, and a qualifying circumstance must itself be proved.",
+k:["“Crazy” in ordinary speech is not legal insanity","The psychiatrist who testified had not examined him at the time of his commitment"]},
+// ───────── ART. 12 · SOMNAMBULISM ─────────
+{id:"taneo",n:"People v. Taneo",c:"58 Phil. 255 (1933)",t:"a12",g:"Somnambulism",h:"The fiesta dream",hc:"r",
+f:"During a fiesta in Ormoc, Potenciano Taneo, sick and sad after a quarrel the day before, went to sleep. He dreamed that Collantes was trying to stab him while Abadilla held his feet. He got up with a bolo, wounded his wife (seven months pregnant; she died five days later) when she tried to stop him, attacked two guests and tried to attack his father, then wounded himself. The trial court convicted him of parricide.",
+r:"<b>Reversed: not criminally liable</b>, but ordered confined in the government insane asylum until the director finds his liberty no longer a menace.",
+w:"He acted while dreaming, under a hallucination, so his acts were <b>not voluntary</b>. There was no motive: he attacked people he loved and guests with whom he had no quarrel, and an expert testified he was not in his right mind.",
+d:"One who acts while asleep (somnambulism) acts without will or intelligence and is exempt, as in insanity.",
+k:["Reyes treats sleepwalking under Art. 12(1) by analogy to insanity","He also wounded himself, believing his wife had been hurt by his enemies"]},
+// ───────── ART. 12 · MINORITY ─────────
+{id:"doquena",n:"People v. Doqueña",c:"68 Phil. 580 (1939)",t:"a12",g:"Minority",h:"Volleyball stabbing",hc:"g",
+f:"Valentin Doqueña, <b>13 years, 9 months and 5 days</b> old, intervened in a volleyball game in Sual, Pangasinan, and threw the ball at Juan Ragojos, who slapped and then punched him. Doqueña looked for a stone, then got a knife from his cousin, challenged Ragojos, and stabbed him in the chest. He was a seventh-grader, one of the brightest pupils, and a captain in the cadet corps. The trial court found discernment and committed him to the Training School for Boys.",
+r:"<b>Order affirmed</b>: he acted with discernment.",
+w:"Discernment is the minor's <b>mental capacity to understand the difference between right and wrong</b>. It is judged from all the facts and from his appearance, attitude and behavior before, during and after the act and even at trial. The defense confused it with premeditation and with lack of intent to commit so grave a wrong.",
+d:"Discernment under Art. 12(3) is the capacity to distinguish right from wrong, shown by the minor's conduct and circumstances; it is different from premeditation or intent.",
+k:["Age reckoned at the time of the crime","Now governed by RA 9344: a 13-year-old today would be exempt regardless of discernment"]},
+{id:"navarro",n:"People v. Navarro",c:"51 O.G. 4062 (CA, 1955)",t:"a12",g:"Minority",h:"Cocoa above ceiling price",hc:"r",
+f:"Luisa Navarro, <b>13 years, 11 months and 3 days</b> old, was minding her sister's sidewalk store at Quiapo Market when price-control agents bought a tin of Hershey's cocoa for ₱1.20, above the ceiling price, and arrested her. The trial court convicted her under the Anti-Profiteering Law (a special law) and committed her to the training school for girls.",
+r:"<b>Reversed</b>; committed to the care and custody of her family under Art. 12(3).",
+w:"The RPC is <b>suppletory to special laws</b> (Art. 10), so Art. 12(3) applies even to a crime malum prohibitum: the exemption rests on lack of intelligence, not just lack of intent. From her frank answers and appearance, she did not understand what a ceiling price was, so she acted <b>without discernment</b>. Age is computed up to the commission of the offense, and “ignorance of the law excuses no one” does not apply with full force to minors.",
+d:"Exemption for minors applies to violations of special laws; age is reckoned at the time of the offense.",
+k:["Court of Appeals decision; facts here are from the block digest, as the decision is not online"],x:"CA decision not available online; checked against the digest only."},
+// ───────── ART. 12 · ACCIDENT ─────────
+{id:"bindoy",n:"People v. Bindoy",c:"56 Phil. 15 (1931)",t:"a12",g:"Accident",h:"Bolo struggle, bystander",hc:"r",
+f:"At a tuba wineshop, Donato Bindoy threatened Faustino Pacas's wife when she refused to drink. Pacas tried to take Bindoy's bolo, and they struggled for it. When Bindoy wrenched it free, the point swung behind him and struck <b>Emigdio Omamdam</b>, a bystander who had come to look, in the chest, killing him. Bindoy and Omamdam (uncle and nephew) had no quarrel, and nothing showed Bindoy knew Omamdam was behind him.",
+r:"<b>Reversed; acquitted.</b>",
+w:"Bindoy was only defending his possession of his bolo, a lawful act; he was not trying to wound Pacas. The fatal wound was a mere accident, without fault or intent. Had he been trying to hurt Pacas, he would have been liable for the different result under Art. 4(1).",
+d:"An injury caused by mere accident while doing a lawful act with due care, without fault or intent, is exempt (Art. 12(4)).",
+k:["Distinguish aberratio ictus: if Bindoy had swung at Pacas and hit Omamdam, he would be liable","Motive (or its absence) helped show it was an accident"]},
+{id:"tanedo",n:"U.S. v. Tañedo",c:"15 Phil. 196 (1910)",t:"a12",g:"Accident",h:"One shot, chicken and man",hc:"r",
+f:"In January 1910, landowner Cecilio Tañedo went hunting for wild chickens near his dam. He fired <b>one shot</b> at a chicken, heard a cry, and found he had also hit young Feliciano Sanchez, who died. Tañedo then hid the body in cogon grass and later, with a worker, buried it in an old well, and at first denied all knowledge.",
+r:"<b>Reversed; acquitted.</b>",
+w:"Hunting was a lawful act, there was no evidence of negligence, and a single shot killed both the chicken and the man, which rules out an intentional killing after a quarrel. There was no enmity or motive. Concealment and denial were the only suspicious facts and did not prove intent.",
+d:"There is no criminal liability when death results by mere accident while one is performing a lawful act with due care and without intent to harm.",
+k:["One shot only: the key fact against intent","Carson, J., concurred, cautioning against reading the cited State v. Legg rule on burden too broadly"]},
+{id:"pomoy",n:"Pomoy v. People",c:"439 SCRA 439 (2004)",t:"a12",g:"Accident",h:"Grappling for the .45",hc:"r",
+f:"On 4 January 1990, police sergeant Roweno Pomoy fetched Tomas Balboa, a teacher detained as a robbery suspect, for interrogation at Camp Jalandoni. Near the investigation room, Balboa grabbed for Pomoy's holstered <b>.45 caliber semi-automatic pistol</b>; they grappled, the gun came out, and two shots hit Balboa, who died. The lone eyewitness saw the grappling but could not tell who fired. The CA affirmed a homicide conviction.",
+r:"<b>Petition granted; acquitted.</b>",
+w:"The question was whether Pomoy had <b>control of the gun</b> when it fired. In a fierce grapple he did not; the safety could have been released and the gun fired accidentally, and a semi-automatic re-cocks itself, so two shots do not prove intent. He was lawfully escorting a detainee and keeping his weapon from being snatched, with due care, and had no intent to kill. His shock afterward was not proof of guilt. Self-defense was inconsistent with accident and unnecessary.",
+d:"Accident exempts when the accused was doing a lawful act with due care and the injury resulted by mere accident, without fault or intent; a gun that fires while being wrested away may qualify.",
+k:["Accident and self-defense are inconsistent: one denies intent, the other admits it","Semi-automatic vs. revolver mattered to the two-shot argument"]},
+// ───────── ART. 12 · IRRESISTIBLE FORCE / UNCONTROLLABLE FEAR ─────────
+{id:"caballeros",n:"U.S. v. Caballeros",c:"4 Phil. 350 (1905)",t:"a12",g:"Irresistible force / uncontrollable fear",h:"Forced to bury the teachers",hc:"r",
+f:"Robert Baculi and Apolonio Caballeros were charged in connection with the murder of four American school-teachers in Cebu, either as participants or for burying the bodies. Baculi was gathering bananas when he heard shots; the killers caught him, <b>struck him with the butts of their guns</b> and forced him to bury the bodies. No witness placed Caballeros at the burial.",
+r:"<b>Acquitted</b>, both.",
+w:"Baculi buried the bodies only under the compulsion of the killers' force, so he is exempt. The confessions were not shown to be free and voluntary (they were made on a promise that nothing would happen to them), so they could not be used. Failing to report the crime was not punishable.",
+d:"One who acts under the compulsion of irresistible force from a third person is exempt; an involuntary confession is not proof.",
+k:["Force came from third persons (the killers), as Art. 12(5) requires","Not reporting a crime is not, by itself, a crime under the Code"]},
+{id:"exaltacion",n:"U.S. v. Exaltacion",c:"3 Phil. 339 (1904)",t:"a12",g:"Irresistible force / uncontrollable fear",h:"Katipunan oath under threat",hc:"r",
+f:"Liberato Exaltacion and Buenaventura Tanchinco were charged with rebellion after documents signed by them, swearing allegiance to the <b>Katipunan</b> to overthrow the government, were found in a bandit camp. They testified that armed men had captured them and forced them, under <b>threat of death</b>, to sign. Upon release, each immediately reported to the local president and to a lieutenant of volunteers.",
+r:"<b>Reversed; acquitted.</b>",
+w:"They signed under compulsion and in captivity, out of fear for their lives, so they incurred no criminal liability. Their prompt report to the authorities after release corroborated their story and was the best proof of their innocence.",
+d:"Acts done under the impulse of an uncontrollable fear of death, real and imminent, are exempt (Art. 12(6)).",
+k:["Conduct after release (reporting at once) corroborated duress","Reyes uses this case to illustrate uncontrollable fear"]},
+// ───────── ART. 12 · INSUPERABLE CAUSE ─────────
+{id:"vincentillo",n:"U.S. v. Vicentillo",c:"19 Phil. 118 (1911)",t:"a12",g:"Insuperable cause",h:"Three days, no judge",hc:"r",
+f:"Isidro Vicentillo, a municipal president, arrested without a warrant a man who openly violated a municipal ordinance in his presence. The man was detained <b>three days</b> before he could be brought to a justice of the peace: the local justice and his auxiliary were away, and the prisoner had to be sent by boat across the sea to neighboring towns, delayed by weather and a lost complaint. The trial court convicted Vicentillo of illegal detention.",
+r:"<b>Reversed; acquitted.</b>",
+w:"The arrest was lawful (an offense committed in his presence). The law requires delivery to a judicial officer as soon as practicable, and here the delay was due to the absence of local judges and the difficulty of sea travel: a lawful and insuperable cause.",
+d:"Failure to perform a legal duty in time is excused when prevented by a lawful or insuperable cause (Art. 12(7)).",
+k:["Spelled “Vicentillo” in the decision; the syllabus says Vincentillo","The duty here was to bring the detainee before a magistrate without unnecessary delay"]},
+{id:"bandian",n:"People v. Bandian",c:"63 Phil. 530 (1936)",t:"a12",g:"Insuperable cause",h:"Birth in the thicket",hc:"r",
+f:"On the morning of 31 January 1936, Josefina Bandian, a first-time mother who had fever throughout her pregnancy, went into a thicket near her house to answer a call of nature and there gave birth unexpectedly. A neighbor saw her stagger out, soaked in blood and dizzy, and helped her home. Another neighbor found the newborn dead near the thicket; the wounds were bites from roaming <b>pigs</b>. The trial court convicted her of infanticide.",
+r:"<b>Acquitted.</b> Villa-Real, J. (joined by Imperial and Laurel, JJ.), concurred on a different ground: she committed no act or omission at all.",
+w:"Her extreme weakness, hemorrhage and dizziness after an unexpected birth were a <b>lawful or insuperable cause</b> preventing her from taking her child (Art. 12(7)), and the birth itself happened while she was doing a lawful act, by accident (Art. 12(4)). She had no motive to hide the pregnancy, and no human hand killed the child.",
+d:"Physical incapacity that prevents a person from performing a duty is an insuperable cause exempting her from liability for the omission.",
+k:["Majority applied both Art. 12(4) and 12(7)","The concurrence: unaware of the delivery, she owed no duty she could have breached"]},
+// ───────── INSTIGATION AND ENTRAPMENT ─────────
+{id:"luachu",n:"People v. Lua Chu",c:"56 Phil. 44 (1931)",t:"a12",g:"Instigation and entrapment",h:"Opium in dried fish",hc:"g",
+f:"Uy Se Tieng ordered opium from Hong Kong. The Cebu Collector of Customs, Natividad, told the customs secret service chief, Juan Samson, that a shipment was coming and that its owner would see him. Samson pretended to go along, then reported to the Constabulary and arranged for officers and a stenographer to hide in his house while he met Uy and Lua Chu. Uy and Lua Chu were arrested; <b>3,252 tins of opium</b> were found hidden among dried fish in cases at the customhouse.",
+r:"<b>Conviction affirmed.</b>",
+w:"The accused had planned and ordered the importation before Samson was involved. Samson only pretended to agree, in order to seize the opium and arrest the importers, without seeking any gain. That is <b>entrapment</b>, not instigation: the criminal intent originated with the accused.",
+d:"Mere deception by an officer does not shield the accused if the offense was committed free from the officer's influence or instigation (entrapment is not a defense).",
+k:["Test used: an official who induces a crime for gain does not arrest before taking his profit","Samson kept the ₱300 Natividad gave him in his safe, to be turned over to the provincial treasurer"]},
+{id:"phelps",n:"U.S. v. Phelps",c:"16 Phil. 440 (1910)",t:"a12",g:"Instigation and entrapment",h:"Agent who wanted to smoke",hc:"r",
+f:"Homer G. Smith, a Bureau of Internal Revenue employee using the name Lockwood in Jolo, visited James Phelps three times, said <b>he wanted to smoke opium</b>, and urged Phelps to have a Chinese man arrange it. Smith went with Phelps to the man's house, paid for the opium and pipe, then swore out a warrant. Phelps testified that Smith begged for opium as if sick; a doctor found no sign that Phelps had smoked that day. Phelps was convicted of smoking opium on Smith's testimony alone.",
+r:"<b>Reversed; acquitted.</b>",
+w:"Smith not only suggested the crime but said he wanted to commit it too and paid his share. A government employee who induces a person to commit a crime in order to prosecute him acts most reprehensibly, and his testimony, contradicted by the accused, the Chinese man and the doctor, deserved no credit.",
+d:"Instigation by a government agent, who induces the accused to commit the crime, results in acquittal, and the agent's testimony is discredited.",
+k:["The idea came from the agent: the mark of instigation","Contrast Lua Chu, where the criminal plan already existed"]}
+);
+Object.assign(window.SHORT_FIN,{bonoan:"Bonoan",ambal:"Ambal",puno:"Puno",dungo:"Dungo",yamid:"Yam-id",belonio:"Belonio",mirana:"Miraña",taneo:"Taneo",doquena:"Doqueña",navarro:"Navarro",bindoy:"Bindoy",tanedo:"Tañedo",pomoy:"Pomoy",caballeros:"Caballeros",exaltacion:"Exaltacion",vincentillo:"Vicentillo",bandian:"Bandian",luachu:"Lua Chu",phelps:"Phelps"});
+
 // Verbatim RPC Arts. 1–11. [[...]] marks a cloze blank; each blank becomes one card (shown within its paragraph).
 window.CODAL = [
 {a:"1",t:"Time when Act takes effect",p:[
@@ -1636,7 +1764,7 @@ window.ELEMENTS.push(
 {id:"e-instig",t:"a12",n:"Instigation vs. entrapment",o:false,i:["Instigation: the officer induces the accused to commit the crime; the idea originates from the officer, so the accused is acquitted (contrary to public policy)","Entrapment: the criminal intent originates from the accused; officers merely use ways and means to catch him in the act, so he is liable","Entrapment is not a defense; instigation is an absolutory cause"]},
 // ── Art. 13
 {id:"e-mitkinds",t:"a13",n:"Ordinary vs. privileged mitigating circumstances",o:false,i:["Ordinary: can be offset by a generic aggravating circumstance; if not offset, the penalty is applied in its minimum period","Privileged: cannot be offset; lowers the penalty by one or two degrees (e.g., incomplete justification or exemption under Art. 69, minority under Art. 68)"]},
-{id:"e-incomplete",t:"a13",n:"Incomplete justification or exemption (Art. 13(1) with Art. 69)",o:false,i:["Self-defense, defense of relatives or strangers: unlawful aggression must be present; with one other requisite it is privileged mitigating (penalty lowered one or two degrees)","If unlawful aggression is absent, there is no incomplete self-defense at all","If only some requisites of any other justifying or exempting circumstance are present, the majority of requisites makes it privileged; otherwise, ordinary mitigating"]},
+{id:"e-incomplete",t:"a13",n:"Incomplete justification or exemption (Art. 13(1) with Art. 69)",o:false,i:["Self-defense, defense of relatives or strangers: unlawful aggression must be present; with one other requisite (a majority) it is privileged mitigating (penalty lowered one or two degrees, Art. 69)","Unlawful aggression alone: ordinary mitigating under Art. 13(1)","If unlawful aggression is absent, there is no incomplete self-defense at all","If only some requisites of any other justifying or exempting circumstance are present, the majority of requisites makes it privileged; otherwise, ordinary mitigating"]},
 {id:"e-praeter",t:"a13",n:"No intention to commit so grave a wrong (Art. 13(3)): how intent is judged",o:false,i:["The intention is judged by the means used, the nature, location and number of wounds, and the conduct of the offender at and after the act","It applies only to felonies by dolo that result in physical harm; not to culpa, and not where the intent to kill is shown by the means used","It is judged at the moment of the act, not at the planning stage"]},
 {id:"e-provoc",t:"a13",n:"Requisites of sufficient provocation or threat (Art. 13(4))",o:true,i:["The provocation must be sufficient","It must originate from the offended party","The provocation must be immediate to the act, i.e., to the commission of the crime by the person provoked"]},
 {id:"e-vindic",t:"a13",n:"Requisites of immediate vindication of a grave offense (Art. 13(5))",o:true,i:["There is a grave offense done to the one committing the felony, his spouse, ascendants, descendants, legitimate, natural or adopted brothers or sisters, or relatives by affinity within the same degrees","The felony is committed in vindication of such grave offense (a lapse of time is allowed, unlike provocation)"]},
@@ -1681,25 +1809,68 @@ const PEN=()=>{window.TOPICS[window.TOPICS.length-1].pen=true;};
 
 // ═══════════════════════ 14 · ART. 12 ═══════════════════════
 CH("a12","14","Art. 12 · Exempting circumstances","Crime, but no criminal liability",
-"Under Art. 12 the act <b>is</b> a crime, but the actor is not criminally liable because one of the conditions of voluntariness is missing: <b>intelligence</b> (insanity, minority), <b>freedom</b> (irresistible force, uncontrollable fear) or <b>intent or negligence</b> (accident, insuperable cause). Civil liability usually remains.",
-["Explain why each paragraph exempts, by naming the missing element of voluntariness","State every requisite and apply it to facts","Distinguish exempting from justifying circumstances, and instigation from entrapment"],
+"Under Art. 12 the act <b>is</b> a crime, but the actor is not criminally liable because one of the conditions of voluntariness is missing: <b>intelligence</b> (insanity, minority), <b>freedom</b> (irresistible force, uncontrollable fear) or <b>intent or negligence</b> (accident, insuperable cause). Civil liability usually remains. The cases teach one lesson over and over: the circumstance must exist <b>at the moment of the act</b>, and the accused must prove it.",
+["Explain why each paragraph exempts, by naming the missing element of voluntariness","State every requisite and apply it to facts","Distinguish exempting from justifying circumstances, and instigation from entrapment","Use the insanity cases to argue both sides of a plea of insanity"],
 [
 S("a12-1","The provision and its logic",CO("12"),
- P("Justifying circumstances (Art. 11) make the <b>act</b> lawful. Exempting circumstances leave the act wrongful but excuse the <b>actor</b>, because a felony by dolo needs freedom, intelligence and intent, and a felony by culpa needs freedom and intelligence (Art. 3)."),
+ P("Justifying circumstances (Art. 11) make the <b>act</b> lawful. Exempting circumstances leave the act wrongful but excuse the <b>actor</b>, because a felony by dolo needs freedom, intelligence and intent, and a felony by culpa needs freedom and intelligence (Art. 3). Take one of those away and there is no voluntary act to punish."),
  TB(["Paragraph","What is missing","Civil liability?"],[
-  ["12(1) Insanity, imbecility","Intelligence","Yes (Art. 101)"],
+  ["12(1) Insanity, imbecility","Intelligence","Yes (Art. 101): those with legal authority over him, then his own property"],
   ["12(2)–(3) Minority (now RA 9344)","Intelligence (discernment)","Yes"],
   ["12(4) Accident","Intent and negligence","No"],
   ["12(5) Irresistible force","Freedom","Yes: the person using force, primarily"],
   ["12(6) Uncontrollable fear","Freedom","Yes: the person causing fear, primarily"],
   ["12(7) Lawful or insuperable cause","Intent","No"]]),
+ DS("Justifying vs. exempting","Justifying: no crime, no criminal (and as a rule no civil) liability, and anyone who helps is also not liable. Exempting: there is a crime and a criminal, but the law does not punish him; others who took part remain liable, and civil liability generally stays."),
  K("Burden","Exempting circumstances are affirmative defenses: the accused admits the act and must prove the circumstance by clear and convincing evidence.")),
-S("a12-2","Requisites at a glance",
- RQ("Accident (Art. 12(4))",[["Performing a lawful act","The act itself must be lawful when the injury happens."],["With due care","No negligence; otherwise the liability is for culpa."],["Causes injury by mere accident","An unforeseen result."],["Without fault or intention","No dolo and no culpa."]]),
- RQ("Irresistible force (Art. 12(5))",[["Physical force","Compulsion by violence, not by words."],["Irresistible","It reduces the actor to a mere instrument."],["From a third person","Not from the actor's own passions."]]),
- RQ("Uncontrollable fear (Art. 12(6))",[["Uncontrollable fear exists","Duress of the mind."],["Real and imminent","Not speculative or future."],["Injury feared ≥ injury caused","An equal or greater evil."]]),
- RQ("Lawful or insuperable cause (Art. 12(7))",[["Act required by law","A legal duty to act."],["Failure to perform it","An omission."],["Due to a lawful or insuperable cause","A valid legal reason, or an obstacle that cannot be overcome."]]))
-],[EXAM("“The accused is exempt under Art. 12(__) because the act, though a felony, was done without [intelligence / freedom / intent], as shown by …”")]);
+S("a12-2","Insanity and imbecility (Art. 12(1))",
+ RQ("What the defense must show",[["Complete deprivation","Of intelligence or discernment, or a total deprivation of freedom of the will. Mere abnormality of the mental faculties is not enough; at most it mitigates under Art. 13(9)."],["At the time of the act","Immediately before or at the very moment of the crime. A history of mental illness counts only if tied to that moment."],["Proved by the defense","Sanity is presumed. Proof must be clear and convincing; circumstantial evidence of the mind's condition shortly before and after the act is admissible."]]),
+ DS("Imbecile vs. insane","An <b>imbecile</b> (an adult with the mental development of a child of two to seven) is exempt in all cases. An <b>insane</b> person is not exempt if he acted during a <b>lucid interval</b>, when he acts with intelligence."),
+ C("bonoan","The one insanity acquittal: prior confinements, insomnia right before the act, and diagnosis right after."),
+ C("ambal","Passion and a nervous temperament are not insanity; surrendering shows he knew it was wrong."),
+ C("puno","Schizophrenia history, but his own psychiatrists said he knew right from wrong; illness only mitigated."),
+ C("dungo","Planning, concealment and flight defeat the plea."),
+ C("yamid","Bizarre conduct without medical proof, raised only on appeal."),
+ C("belonio","A hidden knife, a blind-spot attack and hiding afterward; a remote, paid expert lost to a government psychiatrist."),
+ C("mirana","Odd behavior is not insanity, but the qualifying circumstance must still be proved: murder became homicide."),
+ TR("How to argue it","For the accused: medical history close in time, symptoms just before, diagnosis just after, no motive, conduct making no sense (Bonoan, Taneo). For the State: planning, concealment, flight, threats to witnesses, confession, selective memory (Ambal, Puno, Dungo, Belonio, Miraña). The test is always complete deprivation at the moment of the act."),
+ EX("After the act","If the accused is acquitted for insanity, the court must order his <b>confinement</b> in a hospital, which he may not leave without the court's permission (Art. 12(1), second paragraph; Bonoan). Insanity at the time of trial does not exempt; it only suspends the proceedings until he recovers.")),
+S("a12-3","Somnambulism",
+ P("Acts done while sleepwalking are treated like acts of an insane person: there is no will and no intelligence."),
+ C("taneo","He dreamed he was fighting enemies and wounded his pregnant wife. No motive, loved victims, expert proof of a dream state.")),
+S("a12-4","Minority (Art. 12(2)–(3), now RA 9344)",
+ P("The Code's ages (9 and 15) were replaced by RA 9344, as amended by RA 10630: a child <b>15 or below</b> is exempt outright; a child <b>above 15 but below 18</b> is exempt unless he acted with <b>discernment</b>. Age is reckoned at the <b>time of the offense</b>. The old cases remain the authority on what discernment means."),
+ K("Discernment","The minor's mental capacity to understand the difference between right and wrong, judged from all the circumstances and from his appearance, attitude and behavior before, during and after the act and even at trial. It is <b>not</b> premeditation, and not the intent to commit so grave a wrong."),
+ C("doquena","A bright seventh-grader who looked for a weapon and challenged his victim acted with discernment."),
+ C("navarro","A girl who did not understand what a ceiling price was acted without discernment; the exemption applies even to special laws."),
+ TR("Exam trap","Under today's law, Doqueña (13 years old) would be exempt regardless of discernment. Cite RA 9344's ages, but use Doqueña and Navarro for the meaning of discernment.")),
+S("a12-5","Accident (Art. 12(4))",
+ RQ("Accident",[["Performing a lawful act","The act itself must be lawful when the injury happens."],["With due care","No negligence; otherwise the liability is for culpa."],["Causes injury by mere accident","An unforeseen result."],["Without fault or intention","No dolo and no culpa."]]),
+ C("bindoy","Defending possession of his own bolo was lawful; the bystander's death was a mere accident."),
+ C("tanedo","One shot at a wild chicken also killed a man. Concealment of the body did not prove intent."),
+ C("pomoy","A gun that fired while a detainee grappled for it: the officer lacked control of the weapon."),
+ DS("Accident vs. Art. 4(1)","If the accused was committing a felony (swinging at Pacas, firing at someone), the unintended victim's death is his liability under Art. 4(1). Accident applies only when the act itself was lawful (Bindoy)."),
+ TR("Inconsistent defenses","Accident denies intent; self-defense admits an intentional act and justifies it. Pleading both undercuts each (Pomoy).")),
+S("a12-6","Irresistible force and uncontrollable fear (Art. 12(5)–(6))",
+ RQ("Irresistible force",[["Physical force","Compulsion by violence, not by words."],["Irresistible","It reduces the actor to a mere instrument."],["From a third person","Not from the actor's own passions."]]),
+ RQ("Uncontrollable fear",[["Uncontrollable fear exists","Duress of the mind, not the body."],["Real and imminent","A threat of a future or speculative harm is not enough."],["Injury feared ≥ injury caused","The evil threatened must be equal to or greater than what he is made to do."]]),
+ C("caballeros","Beaten with gun butts and forced to bury the victims: irresistible force."),
+ C("exaltacion","Signed a Katipunan oath under threat of death, then reported at once: uncontrollable fear."),
+ DS("Force vs. fear","Irresistible force acts on the <b>body</b> (the actor is a mere instrument). Uncontrollable fear acts on the <b>mind</b> (he chooses, but under duress). In both, the person who used the force or caused the fear is primarily civilly liable (Art. 101).")),
+S("a12-7","Lawful or insuperable cause (Art. 12(7))",
+ RQ("Insuperable cause",[["Act required by law","A legal duty to act."],["Failure to perform it","The paragraph covers omissions."],["Due to a lawful or insuperable cause","A valid legal reason, or an obstacle that cannot be overcome."]]),
+ C("vincentillo","Three days to bring a detainee to a judge: no judge in town and only a sea route."),
+ C("bandian","Too weak after an unexpected birth to take her infant from the thicket.")),
+S("a12-8","Instigation and entrapment",
+ P("Not in Art. 12's text, but taught with it. The question is <b>where the criminal idea came from</b>."),
+ TB(["","Entrapment","Instigation"],[
+  ["Origin of the criminal intent","The accused; he already planned the crime","The officer, who induces an innocent person"],
+  ["What the officer does","Uses ways and means to catch him in the act","Conceives the crime and suggests it; becomes a co-principal"],
+  ["Effect","Not a defense; the accused is convicted","Absolutory cause; the accused is acquitted (public policy)"]]),
+ C("luachu","The smugglers had ordered the opium before the customs chief pretended to go along: entrapment."),
+ C("phelps","The revenue agent said he wanted to smoke, arranged it and paid: instigation."),
+ TR("Who instigates","Instigation must come from a public officer or a private detective. If a private person induces the crime, he is a principal by inducement and the person induced is also liable."))
+],[EXAM("“The accused is exempt under Art. 12(__) because the act, though a felony, was done without [intelligence / freedom / intent], as shown by …”"),EXAM("“This is entrapment, not instigation: the criminal design originated with the accused, and the officer merely … to catch him in the act.”")]);
 
 // ═══════════════════════ 15 · ART. 13 ═══════════════════════
 CH("a13","15","Art. 13 · Mitigating circumstances","Lowering the penalty",
@@ -2361,6 +2532,7 @@ const ART_TOPIC={"1":"intro","2":"a2","3":"a3","4":"a4a","5":"a5","6":"a6","7":"
 for(let i=89;i<=99;i++)ART_TOPIC[i]="a89";for(let i=100;i<=113;i++)ART_TOPIC[i]="a100";
 const CASE={};CASES.forEach(c=>CASE[c.id]=c);
 const SHORT={bull:"Bull",vanwilsem:"Van Wilsem",wongcheng:"Wong Cheng",lookchaw:"Look Chaw",ahsing:"Ah Sing",lollo:"Lol-lo",ahchong:"Ah Chong",oanis:"Oanis",magsumbol:"Magsumbol",gervero:"Gervero",iligan:"Iligan",mananquil:"Mananquil",brobst:"Brobst",garcia:"Garcia",balmores:"Balmores",intod:"Intod",domasian:"Domasian",jacinto:"Jacinto",eduave:"Eduave",orita:"Orita",campuhan:"Campuhan",adiao:"Adiao",valenzuela:"Valenzuela",lamahang:"Lamahang",salvilla:"Salvilla",borinaga:"Borinaga",sypio:"Sy Pio",ravelo:"Ravelo",kalalo:"Kalalo",boholst:"Boholst-Caballero",alconga:"Alconga",mack:"Mack",sumicad:"Sumicad",genosa:"Genosa",luague:"Luague",delacruz:"De la Cruz",jaurigue:"Jaurigue",apolinar:"Apolinar",bumanglag:"Bumanglag",narvaez:"Narvaez",chuahiong:"Chua Hiong",pelayo:"Pelayo",esmedia:"Esmedia",normahernandez:"Norma Hernandez",dudley:"Dudley",ty:"Ty",delima:"Delima",belbes:"Belbes",beronilla:"Beronilla",agao:"Agao"};
+Object.assign(SHORT,window.SHORT_FIN||{});
 const BY_SHORT={};Object.entries(SHORT).forEach(([id,s])=>BY_SHORT[s.toLowerCase()]=id);
 const HC={g:"Liable / conviction",r:"Acquitted / justified",y:"Modified (crime, stage or circumstance)",b:"Principle"};
 const hook=c=>`<span class="hk hk-${c.hc}" title="${HC[c.hc]}">${esc(c.h)}</span>`;
@@ -2599,7 +2771,7 @@ V.codal=m=>{
 
 // ---------- CASES ----------
 V.cases=m=>{
-  const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11"];
+  const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11","a12","a13","a14","a15","a16","cx","apen","cicl","death","prob","a89","a100"].filter(t=>TOPIC[t]&&CASES.some(c=>c.t===t));
   const filtered=()=>CASES.filter(c=>(!sel.topics.length||sel.topics.includes(c.t))&&(!sel.q||strip(c.n+" "+c.h+" "+c.f+" "+c.d+" "+c.r).toLowerCase().includes(sel.q.toLowerCase())));
   function draw(){const L=filtered();
     m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Cases <span class="cd-muted" style="font-size:1rem">${CASES.length}</span></h2><div>${[["browse","Browse"],["drill","Drill"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div></div>
