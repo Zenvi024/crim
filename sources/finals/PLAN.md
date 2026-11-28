@@ -1,0 +1,35 @@
+# Finals build plan (Crim 1, Prof. Gutierrez)
+
+**Exam:** Monday, 14 December 2026, 2:00–5:00 p.m. Cumulative (Arts. 1–113). 10 problems + 2 objective questions, about 15 minutes each, IRAC.
+
+**Standard:** same as the midterm site. Verbatim codal with cloze marks; every element and requisite explained; Reyes synthesis; every case checked against its original decision (`cases/`), placed inline; digests used to see what the class stresses; no source or reviewer attribution in the published page.
+
+## Scope decisions (from Zen, 28 Nov)
+
+- Build everything on the syllabus, including penalties-area material.
+- Add a **"Hide penalties" toggle at the top** of the site. It hides the whole penalties block (and its drill cards) in case it is excluded.
+- For now, treat these as **not** penalties (always shown): complex crimes, continued crime, application of penalties, children in conflict with the law (RA 9344), death penalty.
+- Probation: uncertain. Build it, and put it **inside** the toggle.
+- Special laws and penalty computation are not examined: cover RA 9344, PD 1612, PD 1829, RA 9346/7659 and PD 968/RA 10707 only as far as the syllabus cases need them; no computation drills.
+
+## Sources
+
+| What | Where |
+| --- | --- |
+| 58 finals decisions (LawPhil, plain text) | `cases/` (index in `README.md`) |
+| Callins v. Collins, State v. Makwanyane, Second Optional Protocol | `other/` |
+| Full block digests (all topics, through Carpio v. Doroja) | `digests/b30_digests_full.txt` |
+| RPC (Act 3815) for verbatim codal, special laws | `laws/` |
+| Reyes, Book I (through Art. 113) | repo root PDF; text in the session scratchpad `raw/reyes.txt` (regenerate with `pdftotext -layout`) |
+| Finals reviewers (Art. 12 to PD 1829; penalties) | `OneDrive_2026-11-02.zip` → `Finals Reviewer.pdf`; `00 Law 109 B28 Finals Reviewer.pdf` |
+
+Digests cover Navarro and Torrefiel (Court of Appeals, not online). Undigested, so digest from the original: Enrile v. Salazar, Napolis, Toling, Simon, Declarador, Echegaray, Callins, Makwanyane, Colinares, Suyan, Castro v. Bustos, Bayotas (and check Valdez, De Leon, Ducosin, Formigones).
+
+## Batches (each ends with build + test + commit + push)
+
+1. **Codal and structure.** Verbatim Arts. 12–20 and 89–113 from `laws/rpc_act3815.txt` into `codal.js` (cloze marks, RA 10951 amounts where they apply); requisite lists for every paragraph into `ELEMENTS`; the penalties toggle (UI + a `pen:true` flag on chapters, cases and cards); chapter shells.
+2. **Art. 12 (19 cases) + instigation/entrapment.** Cases into `cases_finals.js` (same fields as `cases.js`), checked against originals; reviewer chapter with inline cases and visuals.
+3. **Arts. 13–15 (16 cases).** Mitigating, aggravating, alternative; reviewer chapters.
+4. **Arts. 16–19 (10 cases)**, then **complex crimes, continued crime, application of penalties (8)**; reviewer chapters.
+5. **CICL, death penalty, probation (toggle), extinction (Arts. 89–99), civil liability (Arts. 100–113)** (9 cases + texts).
+6. **Finals practice:** cumulative mock exams in the new format (10 problems + 2 objective, IRAC model answers, mixing midterm and finals doctrines); finals maxims; Today-tab countdown to 14 Dec; full test at 400/1280 px, light/dark; republish the artifact.
