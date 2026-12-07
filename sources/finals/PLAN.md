@@ -44,7 +44,7 @@ Goal: rewrite the finals chapters in the midterm textbook style (prose that expl
 
 Batches:
 - R1 ✅ Art. 12 (Chapter 14): 9 sections; insanity tests and proof, disorders table, minority table, accident illustrations, duress limits, lawful cause, absolutory causes, complete defenses.
-- R2 Art. 13 (Chapter 15).
+- R2 ✅ Art. 13 (Chapter 15): 11 sections; ordinary vs. privileged, incomplete justification table, praeter intentionem rules, provocation, vindication, passion (with comparison table), surrender and plea, illness, analogous circumstances (Reyes pairings), personal nature.
 - R3 Arts. 14–15 (Chapters 16–17).
 - R4 Arts. 16–20 (Chapter 18), cross-check Doble, Talingdan against the new digests.
 - R5 Penalties area: complex/continued crimes, a new general-penalties chapter (Arts. 21–88, principles only, under the toggle), application of penalties, CICL, death penalty, probation; cross-check the new digests.
