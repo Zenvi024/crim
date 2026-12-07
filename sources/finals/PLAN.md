@@ -33,3 +33,19 @@ Digests cover Navarro and Torrefiel (Court of Appeals, not online). Undigested, 
 4. ✅ **Arts. 16–19 (10 cases)**, then **complex crimes, continued crime, application of penalties (8)** (done 28 Nov: Chapters 18–20 rewritten; Salvilla re-placed under complex crimes; the digests' "People v. Valdez (2000)" is a different case, so the 1999 original was used; Doble, Enrile, Napolis, Toling, Ducosin and Simon digested from the originals).
 5. ✅ **CICL, death penalty, probation (toggle), extinction (Arts. 89–99), civil liability (Arts. 100–113)** (done 28 Nov: 9 cases from the originals, Callins and Makwanyane from the uploaded texts; Chapters 21–25 rewritten).
 6. ✅ **Finals practice** (done 28 Nov: `samplex_final.js` Final mock C with 15-minute timers; 15 finals maxims in 4 new groups; Chapter 0, header, Today plan and countdown set for 14 Dec; artifact republished). cumulative mock exams in the new format (10 problems + 2 objective, IRAC model answers, mixing midterm and finals doctrines); finals maxims; Today-tab countdown to 14 Dec; full test at 400/1280 px, light/dark; republish the artifact.
+
+## Expansion pass (from 7 Dec)
+
+Goal: rewrite the finals chapters in the midterm textbook style (prose that explains every requisite, Reyes illustrations and extra cases as doctrine in the text, distinctions, traps), cross-checked against three new sources:
+
+- `reviewers/h28_finals_reviewer.txt`: the 28H finals reviewer (Arts. 12–113, including the general penalty articles, Arts. 21–88). Useful doctrine; some citation slips (e.g., wrong G.R. numbers), so cite cases only after checking `cases/` or Reyes.
+- `reviewers/reyes_study_notes.txt`: a summary of Reyes, article by article. Never named on the site. Typos exist; Reyes itself (repo root PDF; regenerate `raw/reyes.txt` with `pdftotext -layout`) controls.
+- `digests/b30_digests_v2.txt`: the updated block digests. New digests: Doble, Enrile, Ducosin, Simon, Declarador, Callins, Suyan, Castro v. Bustos, Bayotas. Revised: Salvilla, Talingdan, Valdez (2000, still the wrong Valdez).
+
+Batches:
+- R1 ✅ Art. 12 (Chapter 14): 9 sections; insanity tests and proof, disorders table, minority table, accident illustrations, duress limits, lawful cause, absolutory causes, complete defenses.
+- R2 Art. 13 (Chapter 15).
+- R3 Arts. 14–15 (Chapters 16–17).
+- R4 Arts. 16–20 (Chapter 18), cross-check Doble, Talingdan against the new digests.
+- R5 Penalties area: complex/continued crimes, a new general-penalties chapter (Arts. 21–88, principles only, under the toggle), application of penalties, CICL, death penalty, probation; cross-check the new digests.
+- R6 Extinction and civil liability (Chapters 24–25); final consistency pass (case cards vs. chapters vs. mock answers vs. drills); rebuild, test, republish.
