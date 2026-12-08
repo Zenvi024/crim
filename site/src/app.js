@@ -28,6 +28,48 @@ const SHORT={bull:"Bull",vanwilsem:"Van Wilsem",wongcheng:"Wong Cheng",lookchaw:
 Object.assign(SHORT,window.SHORT_FIN||{});
 const BY_SHORT={};Object.entries(SHORT).forEach(([id,s])=>BY_SHORT[s.toLowerCase()]=id);
 const HC={g:"Liable / conviction",r:"Acquitted / justified",y:"Modified (crime, stage or circumstance)",b:"Principle"};
+// Line icons for the case picture hooks (24×24, stroke = currentColor).
+const ICONS={
+ ship:'<path d="M3 15h18l-3 5H6z"/><path d="M6 15V9h12v6M12 9V4M9 6h6"/>',
+ boat:'<path d="M2 14h20l-4 5H6z"/><path d="M12 14V3l6 9h-6"/>',
+ knife:'<path d="M4 20l5-5"/><path d="M9 15l10-11c1 4-2 9-7 13z"/>',
+ bolo:'<path d="M4 20l4-4"/><path d="M8 16c3-6 8-10 13-12-1 6-6 11-11 14z"/>',
+ gun:'<path d="M3 8h17v4H10l-1 3H6l1-3H3z"/><path d="M8 12v6h-3"/>',
+ fist:'<path d="M7 10V7a1.5 1.5 0 0 1 3 0v3M10 9V6a1.5 1.5 0 0 1 3 0v3M13 9V7a1.5 1.5 0 0 1 3 0v3"/><path d="M16 10a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2h4"/>',
+ fire:'<path d="M12 21c-4 0-7-3-6-7 1-3 3-4 3-8 3 2 4 4 4 6 1-1 2-2 2-4 2 2 3 4 3 6 0 4-3 7-6 7z"/>',
+ peso:'<path d="M8 20V4h5a4 4 0 0 1 0 8H8"/><path d="M5 7h13M5 10h13"/>',
+ check:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h6M6 10h3M15 13l2 2 3-4"/>',
+ doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+ house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ car:'<path d="M3 16v-4l3-5h9l4 5h2v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+ train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/>',
+ bed:'<path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+ tree:'<path d="M12 21V9"/><path d="M12 9c-3-3-7-2-9 0 3-4 6-5 9-3 3-2 6-1 9 3-2-2-6-3-9 0z"/><path d="M12 6c0-2 1-3 2-3"/>',
+ child:'<circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',
+ grave:'<path d="M6 21V9a6 6 0 0 1 12 0v12"/><path d="M3 21h18M12 9v6M9.5 11.5h5"/>',
+ ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+ gavel:'<path d="M14 4l6 6M11 7l6 6M12.5 5.5l-4 4M17 10l-4 4M10.5 11.5L4 18"/><path d="M3 21h10"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ moon:'<path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/>',
+ chain:'<path d="M10 14a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1"/><path d="M14 10a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ smoke:'<path d="M3 15h12v3H3z"/><path d="M15 16.5h4l2-2"/><path d="M7 12c0-2 2-2 2-4s-2-2-2-4M11 12c0-2 2-2 2-4"/>',
+ cow:'<path d="M5 9h12l2 3v4h-2M5 9l-2-3M5 9v8M8 17v3M15 17v3M5 17h12"/><path d="M17 9l2-3"/>',
+ rooster:'<path d="M8 20h7M11 20v-3"/><path d="M7 9a4 4 0 0 1 4-4l1-2 1 2 1-1v3l-3 1 2 3c4-1 7 1 7 5-2-1-4-1-6 1H9a4 4 0 0 1-2-8z"/>',
+ speech:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+ brain:'<path d="M12 5a3 3 0 0 0-6 1 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 2zM12 5a3 3 0 0 1 6 1 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 2z"/>',
+ hammer:'<path d="M5 20l9-9"/><path d="M12 5l3-2 6 6-2 3-3-1-3-3z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ rope:'<path d="M12 2v8"/><circle cx="12" cy="15" r="5"/><path d="M9.5 5l5 1.5M9.5 8l5 1.5"/>',
+ scale:'<path d="M12 4v17M7 21h10M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/>',
+ leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19L14 10"/>',
+ bottle:'<path d="M10 3h4v4l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3z"/><path d="M8 13h8"/>',
+ stone:'<path d="M4 16l2-7 6-4 7 3 2 7-5 4H8z"/>',
+ cuffs:'<circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M10 12l2-6 2 6M7 11V8M17 11V8"/>'
+};
+const picHook=(id,cls="")=>{const p=window.PICS&&PICS[id];if(!p)return"";return `<div class="pic-hook ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[p[0]]||ICONS.doc}</svg><span>${p[1]}</span></div>`;};
 const hook=c=>`<span class="hk hk-${c.hc}" title="${HC[c.hc]}">${esc(c.h)}</span>`;
 // where each case is discussed in the textbook
 const CASE_SEC={};TOPICS.forEach(t=>t.sec.forEach(s=>s.b.forEach(b=>{if(b.k==="case"&&!CASE_SEC[b.id])CASE_SEC[b.id]=s.id;})));
@@ -73,6 +115,7 @@ const linkCases=html=>html.replace(/<i>([^<]+)<\/i>/g,(m,t)=>{const id=BY_SHORT[
 function caseCard(id,why){
   const c=CASE[id];if(!c)return"";
   return `<article class="tb-case hc-${c.hc}"><div class="tb-case-h"><span class="tb-case-tag">Case</span><button class="tb-case-n" data-case="${id}">${esc(c.n)}</button>${hook(c)}<span class="tb-case-c">${esc(c.c)}</span></div>
+  ${picHook(id)}
   ${why?`<div class="tb-case-why">${why}</div>`:""}
   <div class="tb-case-b"><div class="tb-case-f"><span class="lbl">Facts</span> ${c.f}</div>
   <div class="tb-case-r"><span class="lbl">Held</span> ${c.r}</div>
@@ -276,12 +319,12 @@ V.codal=m=>{
 // ---------- CASES ----------
 V.cases=m=>{
   const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11","a12","a13","a14","a15","a16","cx","apen","cicl","death","prob","a89","a100"].filter(t=>TOPIC[t]&&CASES.some(c=>c.t===t));
-  const filtered=()=>CASES.filter(c=>(!sel.topics.length||sel.topics.includes(c.t))&&(!sel.q||strip(c.n+" "+c.h+" "+c.f+" "+c.d+" "+c.r).toLowerCase().includes(sel.q.toLowerCase())));
+  const filtered=()=>CASES.filter(c=>(!sel.topics.length||sel.topics.includes(c.t))&&(!sel.q||strip(c.n+" "+c.h+" "+((window.PICS&&PICS[c.id]||[])[1]||"")+" "+c.f+" "+c.d+" "+c.r).toLowerCase().includes(sel.q.toLowerCase())));
   function draw(){const L=filtered();
     m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Cases <span class="cd-muted" style="font-size:1rem">${CASES.length}</span></h2><div>${[["browse","Browse"],["drill","Drill"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div></div>
     <div style="margin-top:8px"><button class="cd-chip ${!sel.topics.length?"on":""}" data-tp="">All</button>${tps.map(t=>`<button class="cd-chip ${sel.topics.includes(t)?"on":""}" data-tp="${t}">${esc(TOPIC_NAME[t].split(" · ")[0])}</button>`).join("")}</div>
     ${sel.view==="drill"?`<div style="margin-top:6px"><span class="cd-muted">Direction: </span>${Object.entries(DIRS).concat([["mix","Mixed"]]).map(([k,l])=>`<button class="cd-chip ${sel.dir===k?"on":""}" data-dir="${k}">${l}</button>`).join("")}</div><p class="cd-muted" style="font-size:.9rem">“Facts → ruling & why” is the crim mode: say who won, which element was met or failed, and the fact that decided it.</p><button class="cd-btn pri" id="go">▶ Start (${Math.min(20,L.length)} cases)</button>${(()=>{const nb=L.flatMap(c=>Object.keys(DIRS).map(d=>`k-${c.id}-${d}`)).filter(i=>buried[i]).length;return nb?` <span class="cd-muted">${nb} buried card${nb>1?"s":""} <button class="cd-btn sm" id="unb">Restore</button></span>`:"";})()}`:`<input class="cd-in" id="q" placeholder="Filter by name, hook, fact…" value="${esc(sel.q)}" style="margin-top:8px">`}</div>
-    ${sel.view==="browse"?`<div class="cs-list">${L.map(c=>`<div class="cd-card cs-item hc-${c.hc}" data-case="${c.id}"><span class="nm">${esc(c.n)}</span>${hook(c)}<div class="cd-muted" style="font-size:.85rem">${esc(c.c)} · ${esc(TOPIC_NAME[c.t])} · ${esc(c.g)}</div><div style="margin-top:4px">${c.d}</div></div>`).join("")}</div>`:""}`;
+    ${sel.view==="browse"?`<div class="cs-list">${L.map(c=>`<div class="cd-card cs-item hc-${c.hc}" data-case="${c.id}"><span class="nm">${esc(c.n)}</span>${hook(c)}<div class="cd-muted" style="font-size:.85rem">${esc(c.c)} · ${esc(TOPIC_NAME[c.t])} · ${esc(c.g)}</div>${picHook(c.id,"sm")}<div style="margin-top:4px">${c.d}</div></div>`).join("")}</div>`:""}`;
     m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){sel.view=v.dataset.view;store.set("caseSel",sel);draw();return;}const tp=e.target.closest("[data-tp]");if(tp){const t=tp.dataset.tp;sel.topics=!t?[]:(sel.topics.includes(t)?sel.topics.filter(x=>x!==t):sel.topics.concat(t));store.set("caseSel",sel);draw();return;}const dr=e.target.closest("[data-dir]");if(dr){sel.dir=dr.dataset.dir;store.set("caseSel",sel);draw();return;}
       if(e.target.id==="unb"){filtered().forEach(c=>Object.keys(DIRS).forEach(d=>delete buried[`k-${c.id}-${d}`]));save();draw();return;}
       if(e.target.id==="go"){const cs=filtered();let ids;if(sel.dir==="mix"){const ks=Object.keys(DIRS);ids=cs.map(c=>{const pref=ks.map(d=>`k-${c.id}-${d}`);const due=pref.filter(isDue);return due[0]||pref[Math.floor(Math.random()*ks.length)];});}else ids=cs.map(c=>`k-${c.id}-${sel.dir}`);drill(buildRound(ids,20),"Cases · "+(sel.dir==="mix"?"Mixed":DIRS[sel.dir]),"cases",ids);}};
@@ -320,7 +363,7 @@ const IDX=[];
 const btext=b=>[b.t,b.x&&(Array.isArray(b.x)?b.x.flat().join(" "):b.x),b.items&&b.items.flat().join(" "),b.rows&&b.rows.flat().join(" "),b.why].filter(Boolean).join(" ");
 TOPICS.forEach(T=>{IDX.push({k:"Chapter",t:`${T.num} · ${T.n}`,x:strip(T.lead),go:()=>go("review",{ch:T.k})});T.sec.forEach((s,i)=>{const x=strip(s.b.filter(b=>b.k!=="case").map(btext).join(" "));IDX.push({k:"Reviewer",t:`${T.num}.${i+1} ${s.t}`,x,go:()=>openSec(s.id)});});});
 CODAL.forEach(a=>IDX.push({k:"Codal",t:`Art. ${a.a}. ${a.t}`,x:strip(a.p.join(" ").replace(/\[\[|\]\]/g,"")),go:()=>go("codal")}));
-CASES.forEach(c=>IDX.push({k:"Case",t:c.n,x:strip([c.h,c.f,c.r,c.w,c.d,(c.k||[]).join(" ")].join(" ")),go:()=>openCase(c.id)}));
+CASES.forEach(c=>IDX.push({k:"Case",t:c.n,x:strip([c.h,(PICS[c.id]||[])[1]||"",c.f,c.r,c.w,c.d,(c.k||[]).join(" ")].join(" ")),go:()=>openCase(c.id)}));
 MAXIMS.forEach(x=>IDX.push({k:"Latin",t:strip(x.la),x:strip(x.lit+" "+x.m+" "+x.app),go:()=>go("review",{ch:"latin"})}));
 ELEMENTS.forEach(L=>IDX.push({k:"Elements",t:L.n,x:strip(L.i.join(" · ")),go:()=>go("codal")}));
 ESSAYS.forEach(e=>IDX.push({k:"Samplex",t:e.set+" · "+e.src,x:strip(e.q+" "+e.a),go:()=>go("samplex",e.id)}));

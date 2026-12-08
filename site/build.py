@@ -6,14 +6,14 @@ ROOT = pathlib.Path(__file__).resolve().parent
 src, data, dist = ROOT / "src", ROOT / "data", ROOT / "dist"
 dist.mkdir(exist_ok=True)
 
-order = ["cases.js", "cases_verified.js", "cases_finals.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js"]
+order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js"]
 datajs = "\n".join((data / f).read_text(encoding="utf-8") for f in order)
 
 # --- validation (node evaluates the data and checks references) ---
 check = r"""
 const vm=require('vm');const w={};vm.runInNewContext(require('fs').readFileSync(0,'utf8'),{window:w});
 const C=w.CASES,ids=new Set(C.map(c=>c.id)),T=new Set(w.TOPICS.map(t=>t.k));let err=[];
-if(ids.size!==C.length)err.push('duplicate case id');
+if(ids.size!==C.length)err.push('duplicate case id');C.forEach(c=>{const p=w.PICS[c.id];if(!p||p.length!==2)err.push('no picture hook '+c.id)});Object.keys(w.PICS).forEach(k=>{if(!ids.has(k))err.push('picture hook for unknown case '+k)});
 C.forEach(c=>{['n','c','t','h','hc','f','r','w','d'].forEach(k=>{if(!c[k])err.push(c.id+' missing '+k)});if(!T.has(c.t))err.push(c.id+' bad topic '+c.t);if(!'gryb'.includes(c.hc))err.push(c.id+' bad hc')});
 const secIds=new Set();let caseRefs=new Set();const VZ=%s;
 w.TOPICS.forEach(t=>{if(!t.sec||!t.sec.length)err.push('chapter without sections '+t.k);[...t.sec.flatMap(s=>{if(secIds.has(s.id))err.push('dup section '+s.id);secIds.add(s.id);return s.b;}),...t.end].forEach(b=>{if(!b||!b.k)err.push(t.k+' bad block');else{if(b.k==='case'){if(!ids.has(b.id))err.push(t.k+' unknown case '+b.id);caseRefs.add(b.id);}if(b.k==='gate'&&!w.GATES[b.id])err.push('gate '+b.id);if(b.k==='codal'&&!w.CODAL.find(a=>a.a===b.a))err.push('codal '+b.a);if(b.k==='viz'&&!VZ.includes(b.id))err.push('viz '+b.id);}});});
