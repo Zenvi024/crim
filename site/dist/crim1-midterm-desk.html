@@ -4513,6 +4513,8 @@ V.search=(m,q)=>{
   m.onclick=e=>{const h=e.target.closest("[data-i]");if(h)hits[+h.dataset.i].go();};
 };
 
+// File saves: in the claude.ai viewer, downloads go through the "downloads" capability; opened as a plain file, a normal link works.
+let DLS=null;try{if(window.claude&&typeof claude.use==="function")claude.use("downloads").then(d=>{DLS=d;},()=>{});}catch(_){}
 // ========== READING SETTINGS · RECALL MODE · HIGHLIGHTS & NOTES ==========
 // (spliced into app.js at the READER marker; shares its scope: $, $$, esc, store, go, tab, TOPICS, SEC_OF …)
 
@@ -4770,7 +4772,9 @@ V.notes=m=>{
     const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk,data=backup();
     if(k==="copy"){const fallback=()=>{const box=$(".nt-bkbox",m);box.hidden=false;const ta=$("textarea",box);ta.value=data;ta.select();msg("Copying isn't allowed here, so the backup is in the box above. Select it all and copy it yourself.");};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(data).then(()=>msg(`Copied a backup of ${Object.keys(HL).length} highlights. Paste it somewhere safe, such as a note to yourself.`),fallback);else fallback();}
-    if(k==="dl"){try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download=`crim1-notes-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg("Download started. If no file appears, use Copy backup instead.");}catch(_){msg("Downloads are blocked here. Use Copy backup instead.");}}
+    if(k==="dl"){const fn=`crim1-notes-backup-${new Date().toISOString().slice(0,10)}.json`;
+      if(DLS){DLS.save({filename:fn,data:new Blob([data],{type:"application/json"})}).then(()=>msg("Backup saved as "+fn+"."),err=>{const c=err&&err.code;msg(c==="declined"?"Download cancelled. Your highlights are still here.":c==="rate_limited"?"A download prompt is already open. Try again in a moment.":"Downloads aren't available here. Use Copy backup instead.");});return;}
+      try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download=fn;document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(()=>URL.revokeObjectURL(u),4000);msg("Download started. If no file appears, use Copy backup instead.");}catch(_){msg("Downloads are blocked here. Use Copy backup instead.");}}
     if(k==="restore"){const box=$(".nt-bkbox",m);box.hidden=!box.hidden;if(!box.hidden)$("textarea",box).focus();}
     if(k==="apply"){const raw=$(".nt-bkbox textarea",m).value.trim();let obj;try{obj=JSON.parse(raw);}catch(_){msg("That doesn't look like a backup. Paste the whole text, starting with {.");return;}
       const inc=obj&&obj.hl&&typeof obj.hl==="object"?obj.hl:null;if(!inc){msg("No highlights found in that backup.");return;}
