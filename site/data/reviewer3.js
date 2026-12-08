@@ -1,4 +1,4 @@
-(()=>{const {CH,S,P,K,TR,DS,EX,C,V,CO,RQ,UL,TB,EXAM,DR,G}=window.RH;
+(()=>{const {CH,S,P,K,TR,DS,EX,C,V,CO,RQ,UL,TB,EXAM,DR,G,WI}=window.RH;
 
 // ═══════════════════════ 8 · ART. 7 ═══════════════════════
 CH("a7","9","Art. 7 · Light felonies","When they are punishable",
@@ -26,7 +26,8 @@ S("a8-1","The provision and the general rule",CO("8"),
  K("Why only these crimes?","They threaten the <b>security of the State</b> (treason: external; coup d'état, rebellion, sedition: internal; monopolies: economic). In ordinary crimes, the State survives the victim and can still punish the culprit. In these, if the plotters succeed, they take power and with it impunity, so the law must strike at the agreement itself.")),
 S("a8-2","Requisites of conspiracy",
  RQ("Conspiracy (Art. 8, Reyes)",[["Two or more persons came to an agreement","A <b>meeting of the minds</b>. A commission found in the accused's papers proves nothing if he never accepted it."],["The agreement concerned the commission of a felony","An agreement to act, not mere discontent; airing complaints against the government is not conspiracy."],["The execution of the felony was decided upon","The conspirators have made up their minds; they are determined to commit it."]]),
- K("The crime must NOT have been committed","Conspiracy is a separate felony only when the crime agreed upon is <b>not</b> carried out. If the conspirators go on to commit treason or rebellion, they are liable for that crime, and the conspiracy becomes merely the <b>manner</b> of incurring liability.")),
+ K("The crime must NOT have been committed","Conspiracy is a separate felony only when the crime agreed upon is <b>not</b> carried out. If the conspirators go on to commit treason or rebellion, they are liable for that crime, and the conspiracy becomes merely the <b>manner</b> of incurring liability."),
+ WI("B stands near the scene while A stabs C. B says nothing and does nothing.",["Co-conspirator", "Not liable as a conspirator"],1,"Conspiracy needs an agreement shown by overt acts in pursuit of the common design. Mere presence, knowledge, acquiescence or approval is not enough.")),
 S("a8-3","Conspiracy as a mode of liability",
  P("When a felony is actually committed by several people acting on a common plan, conspiracy makes <mark>the act of one the act of all</mark>. Each conspirator is a co-principal, whatever his share in the execution, because the law treats every act as done by all."),
  UL(["<b>Direct proof is not needed.</b> Conspiracy may be <b>inferred</b> from the acts of the accused before, during and after the crime showing a joint purpose, concerted action and a community of interest (<b>implied conspiracy</b>).","<b>But it must be proven beyond reasonable doubt</b>, as clearly as the crime itself, with evidence of actual cooperation, not mere knowledge or approval.","<b>Mere presence</b> at the scene, or a close relationship with the offender, is not conspiracy; “conspiracy transcends companionship.”","What courts look for: <b>unity of purpose</b> and <b>unity in the execution</b>: each does a part, the acts are concerted and aimed at the same object.","No time for reflection is required: conspiracy arises the instant the plotters agree and decide to commit the felony."]),
@@ -99,7 +100,8 @@ S("a11-3","Requisite 1 · Unlawful aggression",
  K("★ It must still exist when the defense is made","When the aggressor <b>flees</b>, is <b>disarmed</b>, or <b>stops</b>, the aggression ceases, and anything done afterward is <b>retaliation</b>, not defense. But if the aggressor retreats only to get a <b>better position</b> or a weapon, the aggression continues."),
  C("alconga","Two stages: self-defense while the deceased attacked; homicide once he fled and Alconga chased him."),
  P("<b>Who was the aggressor?</b> Where evidence conflicts, courts look at who had the motive, the number and location of wounds, and the conduct of the parties after the incident."),
- V("sc_aggends")),
+ V("sc_aggends"),
+ WI("From across the road, unarmed, B shouts “I'll kill you!” at A, then walks away.",["Unlawful aggression", "Mere threat, no aggression"],1,"Unlawful aggression must be an actual or imminent attack that puts life or limb in real peril. Words, or a merely threatening attitude, are not enough.")),
 S("a11-4","Unlawful aggression against honor, property and reputation",
  P("The “rights” in ¶1 include more than life and limb. The cases show how far each extends:"),
  P("<b>Honor (chastity).</b> An attempt to rape is unlawful aggression against honor, a right as precious as life, and a woman may kill if that is the only way to protect it. But the means must still be reasonable for the actual danger."),

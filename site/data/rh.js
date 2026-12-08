@@ -16,5 +16,6 @@ window.RH = {
   TB:(head,rows)=>({k:"tbl",head,rows}),
   EXAM:x=>({k:"exam",x}),
   DR:x=>({k:"drill",x}),
-  G:id=>({k:"gate",id})
+  G:id=>({k:"gate",id}),
+  WI:(q,o,a,why)=>({k:"wi",q,o,a,why}) // "Which is it?" two-choice check: a = index of the right option
 };

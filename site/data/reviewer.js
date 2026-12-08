@@ -1,4 +1,4 @@
-(()=>{const {CH,S,P,K,TR,DS,EX,C,V,CO,RQ,UL,TB,EXAM,DR,G}=window.RH;
+(()=>{const {CH,S,P,K,TR,DS,EX,C,V,CO,RQ,UL,TB,EXAM,DR,G,WI}=window.RH;
 
 // ═══════════════════════ 0 · HOW TO ANSWER ═══════════════════════
 CH("method","0","Sir's exam: format and method","Start here · finals: 14 Dec · midterm notes kept below",
@@ -233,7 +233,8 @@ S("a3-7","Crimes under special laws: intent to perpetrate the act",
  TR("Labels don't decide it","Some crimes under special laws are mala in se (e.g., plunder, per <i>Estrada v. Sandiganbayan</i>). Ask whether the act is inherently wrong, not where it is punished.")),
 S("a3-8","Intent vs. motive",
  DS("Intent vs. motive","<b>Intent</b> is the purpose to use a particular means to achieve a result (intent to kill). <b>Motive</b> is the moving power that impels the act (revenge, jealousy, money). Intent is an element of dolo; <mark>motive is not an element of any crime</mark>."),
- P("Motive is therefore generally <b>immaterial</b>, but it becomes relevant when (1) the <b>identity</b> of the offender is in doubt, (2) the evidence is <b>purely circumstantial</b>, or (3) the act could constitute different crimes and motive shows which one, or (4) the parties give antagonistic versions and there are no eyewitnesses. It need not be proven when the accused is positively identified. Motive is proven by testimony or by the acts of the accused, and <b>motive alone never supports a conviction</b>."))
+ P("Motive is therefore generally <b>immaterial</b>, but it becomes relevant when (1) the <b>identity</b> of the offender is in doubt, (2) the evidence is <b>purely circumstantial</b>, or (3) the act could constitute different crimes and motive shows which one, or (4) the parties give antagonistic versions and there are no eyewitnesses. It need not be proven when the accused is positively identified. Motive is proven by testimony or by the acts of the accused, and <b>motive alone never supports a conviction</b>."),
+ WI("A stabs B because B insulted his sister. The insult is A's …",["intent", "motive"],1,"Motive is the reason that moves a person to act; intent is the purpose to bring about a result by a particular means. Motive is generally immaterial to guilt, but it matters when the identity of the offender is in doubt."))
 ],[
  G("g-mof"),
  EXAM("“There is no felony by dolo without intent. Under the doctrine of mistake of fact, the accused is not liable if (1) the act would have been lawful had the facts been as he believed, (2) his intention was lawful, and (3) the mistake was without fault or carelessness (U.S. v. Ah Chong). If he had time and opportunity to ascertain the facts and did not, the mistake does not excuse him (People v. Oanis).”"),

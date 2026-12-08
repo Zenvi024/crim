@@ -149,6 +149,7 @@ function block(b){
    case"exam":return `<div class="tb-exam"><div class="mono">On the exam, write</div><div>${b.x}</div></div>`;
    case"drill":return `<div class="tb-drill"><div class="tb-drill-t">Change one fact <span class="cd-muted">tap to reveal</span></div>${b.x.map(([q,a])=>`<details><summary>${q}</summary><div class="ans">${a}</div></details>`).join("")}</div>`;
    case"gate":return gateHTML(b.id);
+   case"wi":return `<div class="wi" data-a="${b.a}"><div class="wi-h"><span class="mono">Which is it?</span></div><div class="wi-q">${b.q}</div><div class="wi-o">${b.o.map((o,i)=>`<button class="wi-b" data-i="${i}">${o}</button>`).join("")}</div><div class="wi-why" hidden><b class="wi-v"></b> ${b.why} <button class="wi-r">Try again</button></div></div>`;
    case"maxims":return `<div class="mx-grid">${MAXIMS.filter(x=>x.g===b.g).map(maximCard).join("")}</div>`;
   }return"";
 }
@@ -162,6 +163,11 @@ function openCase(id){
   bg.addEventListener("click",e=>{if(e.target===bg||e.target.hasAttribute("data-x")){bg.remove();return;}const g=e.target.closest("[data-goto]");if(g){bg.remove();openSec(g.dataset.goto);}});
   document.body.appendChild(bg);
 }
+document.addEventListener("click",e=>{const w=e.target.closest(".wi");if(!w)return;
+  if(e.target.closest(".wi-r")){w.classList.toggle("done",false);$$(".wi-b",w).forEach(x=>{x.className="wi-b";x.disabled=false;});$(".wi-why",w).hidden=true;return;}
+  const btn=e.target.closest(".wi-b");if(!btn||w.classList.contains("done"))return;const ok=+btn.dataset.i===+w.dataset.a;
+  w.classList.add("done");$$(".wi-b",w).forEach(x=>{x.disabled=true;if(+x.dataset.i===+w.dataset.a)x.classList.add("right");});if(!ok)btn.classList.add("wrong");
+  $(".wi-v",w).textContent=ok?"Right.":"Not quite.";$(".wi-why",w).hidden=false;});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-case]");if(t&&!t.closest(".md")){e.preventDefault();openCase(t.dataset.case);}});
 
 // ---------- navigation ----------
