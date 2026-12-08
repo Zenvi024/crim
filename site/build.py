@@ -31,7 +31,9 @@ const el=w.ELEMENTS.reduce((n,e)=>n+e.i.length,0);
 if(err.length){console.error(err.join('\n'));process.exit(1)}
 console.log(JSON.stringify({cases:C.length,syllabus:syl.length,codalCloze:cl,elementCards:el,caseCards:C.length*4,topics:T.size,sections:nsec,placedCases:caseRefs.size,maxims:w.MAXIMS.length,essays:w.ESSAYS.length,mcq:w.MCQ.length}));
 """
-vz = re.findall(r"^V\.(\w+)=", (src / "viz.js").read_text(encoding="utf-8"), re.M)
+VIZ_FILES = ["viz.js", "viz_finals.js", "scenes.js"]
+vizjs = "\n".join((src / f).read_text(encoding="utf-8") for f in VIZ_FILES if (src / f).exists())
+vz = re.findall(r"^V\.(\w+)=", vizjs, re.M)
 res = subprocess.run(["node", "-e", check % json.dumps(vz)], input=datajs, capture_output=True, text=True)
 if res.returncode:
     raise SystemExit("DATA CHECK FAILED:\n" + res.stderr)
@@ -40,8 +42,12 @@ print("data ok:", res.stdout.strip())
 html = (src / "template.html").read_text(encoding="utf-8")
 html = html.replace("/*CSS*/", (src / "style.css").read_text(encoding="utf-8"))
 html = html.replace("/*DATA*/", datajs.replace("</script", "<\\/script"))
-html = html.replace("/*VIZ*/", (src / "viz.js").read_text(encoding="utf-8"))
-html = html.replace("/*APP*/", (src / "app.js").read_text(encoding="utf-8"))
+html = html.replace("/*VIZ*/", vizjs)
+import base64
+fonts = [base64.b64encode((ROOT / "assets/fonts" / f).read_bytes()).decode() for f in ("opendyslexic-400.woff2", "opendyslexic-700.woff2")]
+html = html.replace("/*FONTS*/", "window.DYS_FONT=" + json.dumps(fonts) + ";")
+app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8"))
+html = html.replace("/*APP*/", app)
 out = dist / "crim1-midterm-desk.html"
 out.write_text(html, encoding="utf-8")
 print("wrote", out, f"{out.stat().st_size/1024:.0f} KB")

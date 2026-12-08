@@ -124,7 +124,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-case]");if
 // ---------- navigation ----------
 const V={};let tab=store.get("tab","today");
 function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);}
-function openSec(secId){const o=SEC_OF[secId];if(!o)return;go("review",{ch:o.t.k,sec:secId});}
+function openSec(secId,hl){const o=SEC_OF[secId];if(!o)return;go("review",{ch:o.t.k,sec:secId,hl});}
 
 // ---------- TODAY ----------
 const PLAN=[
@@ -177,18 +177,18 @@ V.today=m=>{
 };
 
 // ---------- REVIEWER (textbook) ----------
-let hideKeys=false,spy=null;
+let spy=null;
 V.review=(m,arg)=>{
   arg=arg||{};let key=arg.ch||store.get("rvTopic","method");if(!TOPIC[key])key="method";store.set("rvTopic",key);
   const T=TOPIC[key],ti=TOPICS.indexOf(T),p=chProg(T);
   const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}</h3>${linkCases(s.b.map(block).join(""))}
    <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;
   m.innerHTML=`<div class="tb-wrap"><nav class="tb-toc" aria-label="Contents"><div class="tb-toc-in">${TOPICS.map(t=>{const q=chProg(t);return `<div class="tb-toc-ch ${t.k===key?"on":""}"><button data-ch="${t.k}"><span class="n">${t.num}</span><span class="t">${esc(t.n)}</span>${q.r===q.n&&q.n?'<span class="ok">✓</span>':""}</button>${t.k===key?`<div class="tb-toc-secs">${t.sec.map((s,i)=>`<a href="#sec-${s.id}" data-jump="${s.id}" class="${read[s.id]?"rd":""}">${t.num}.${i+1} ${esc(s.t)}</a>`).join("")}${t.end.length?`<a href="#review" data-jump="__end">Chapter review</a>`:""}</div>`:""}</div>`;}).join("")}</div></nav>
-  <article class="tb ${hideKeys?"hidekeys":""}">
+  <article class="tb">
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
     <p class="tb-lead">${linkCases(T.lead)}</p>
     ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
-    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost" id="hide">${hideKeys?"Show key terms":"Hide key terms"}</button></div></header>
+    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><span class="cd-muted" data-rccount></span></div></header>
    ${T.sec.map(secHTML).join("")}
    ${T.end.length?`<section class="tb-sec tb-review" id="review"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>
@@ -199,12 +199,13 @@ V.review=(m,arg)=>{
     const c=e.target.closest("[data-ch]");if(c){go("review",{ch:c.dataset.ch});return;}
     const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=j.dataset.jump==="__end"?$("#review",m):$("#sec-"+j.dataset.jump,m);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
     const r=e.target.closest("[data-read]");if(r){const id=r.dataset.read;read[id]=!read[id];save();r.classList.toggle("done",!!read[id]);r.textContent=read[id]?"✓ Read":"Mark section read";const a=$(`[data-jump="${id}"]`,m);if(a)a.classList.toggle("rd",!!read[id]);const q=chProg(T);$(".tb-ch-tools .pg i",m).style.width=q.p*100+"%";$(".tb-ch-tools span",m).textContent=`${q.r}/${q.n} read`;if(read[id]){const nx=r.closest(".tb-sec").nextElementSibling;}return;}
-    if(e.target.id==="hide"){hideKeys=!hideKeys;$(".tb",m).classList.toggle("hidekeys",hideKeys);e.target.textContent=hideKeys?"Show key terms":"Hide key terms";return;}
-    if(hideKeys){const k=e.target.closest(".tb .key, .tb mark, .tb-call b, .tb p b");if(k)k.classList.toggle("show");}
+    if(e.target.closest("[data-recallbtn]")){setRecall(!recall);return;}
+    if(e.target.closest("[data-reblur]")){$$(".rc.show",m).forEach(x=>x.classList.remove("show"));return;}
   };
   if(spy)spy.disconnect();
   if("IntersectionObserver" in window){spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.dataset.sec;store.set("lastSec",id);$$(".tb-toc-secs a",m).forEach(a=>a.classList.toggle("cur",a.dataset.jump===id));}});},{rootMargin:"-30% 0px -60% 0px"});$$(".tb-sec[data-sec]",m).forEach(s=>spy.observe(s));}
   if(arg.sec){const el=$("#sec-"+arg.sec,m);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30);}
+  afterReview(m,arg);
 };
 
 // ---------- DRILL ENGINE ----------
@@ -325,19 +326,19 @@ ELEMENTS.forEach(L=>IDX.push({k:"Elements",t:L.n,x:strip(L.i.join(" · ")),go:()
 ESSAYS.forEach(e=>IDX.push({k:"Samplex",t:e.set+" · "+e.src,x:strip(e.q+" "+e.a),go:()=>go("samplex",e.id)}));
 V.search=(m,q)=>{
   q=(q||"").trim();const words=q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hits=words.length?IDX.filter(h=>words.every(w=>(h.t+" "+h.x).toLowerCase().includes(w))).slice(0,60):[];
+  const mine=words.length?Object.values(HL).filter(h=>words.every(w=>(h.text+" "+h.note).toLowerCase().includes(w))).map(h=>({k:"My note",t:secLabel(h.sec),x:(h.note?h.note+" · ":"")+"“"+h.text+"”",go:()=>SEC_OF[h.sec]?openSec(h.sec,h.id):go("notes")})):[];
+  const hits=words.length?mine.concat(IDX.filter(h=>words.every(w=>(h.t+" "+h.x).toLowerCase().includes(w)))).slice(0,60):[];
   const snip=x=>{const i=Math.max(0,x.toLowerCase().indexOf(words[0]));const s=Math.max(0,i-70);let t=esc(x.slice(s,s+220));words.forEach(w=>{t=t.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),mm=>`<mark>${mm}</mark>`);});return(s?"…":"")+t+"…";};
   m.innerHTML=`<div class="cd-card"><h2 style="margin:0 0 6px">Search</h2><div class="cd-muted">${hits.length} result${hits.length===1?"":"s"} for “${esc(q)}”</div>${hits.map((h,i)=>`<div class="sr-hit" data-i="${i}"><span class="hk hk-b" style="margin:0 6px 0 0">${h.k}</span><b>${esc(h.t)}</b><div class="cd-muted" style="font-size:.9rem">${snip(h.x)}</div></div>`).join("")}</div>`;
   m.onclick=e=>{const h=e.target.closest("[data-i]");if(h)hits[+h.dataset.i].go();};
 };
 
+/*READER*/
+
 // ---------- boot ----------
-function theme(t){if(t)document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");store.set("theme",t||"");}
-theme(store.get("theme",""));
-$("#theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme(dark?"light":"dark");};
 {const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
-const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter")go("search",sIn.value);};
+const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter"){clearTimeout(st);go("search",sIn.value);}};
 const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);
 go(V[tab]&&tab!=="search"?tab:"today");
 })();
