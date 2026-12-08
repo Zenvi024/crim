@@ -293,6 +293,74 @@ mark.hl.flash{animation:hlflash 1.6s ease 2}@keyframes hlflash{50%{box-shadow:0 
 .nt-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:.85rem}.nt-f .cd-muted{margin-right:auto}
 .nt-item textarea{margin-top:6px}.nt-empty{text-align:center;padding:24px}
 @media (max-width:760px){.cd-aa{padding:4px 8px;min-width:34px}}
+
+/* ---------- finals diagrams ---------- */
+.sb{display:grid;gap:7px}.sb-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+.sb-l{font-size:.8rem;font-weight:600;text-align:right;line-height:1.2;color:var(--ink2)}
+.sb-track{position:relative;height:24px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%);border-radius:4px;background-color:var(--bg)}
+.sb-bar{position:absolute;top:3px;bottom:3px;border-radius:4px;min-width:3px}
+.sb-g{background:var(--pri)}.sb-r{background:var(--red)}.sb-y{background:var(--gold)}.sb-b{background:var(--blue)}.sb-m{background:var(--mute)}
+.sb-dash{background:repeating-linear-gradient(135deg,var(--gold) 0 5px,transparent 5px 9px);border:1.5px solid var(--gold)}
+.sb-v{position:absolute;top:50%;transform:translateY(-50%);font-size:.74rem;font-weight:600;white-space:nowrap;padding:0 6px;color:var(--ink)}
+.sb-v.in{color:var(--paper);text-shadow:0 0 2px rgba(0,0,0,.35)}
+.sb-axis .sb-track{height:16px;background:none;border-top:1px solid var(--mute);border-radius:0}
+.sb-tick{position:absolute;top:2px;transform:translateX(-50%);font-size:.68rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.sb-axis .sb-l{font:500 .66rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.sb-zoom{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}.sb-zoom .mono{margin:0 0 6px}
+.ps-h{margin-bottom:6px}.ps .sb-row{grid-template-columns:104px minmax(0,1fr)}
+.tf-r{display:grid;gap:3px}.tf-l{font-size:.84rem}.tf-t{height:26px}.tf-v{font-size:.78rem;color:var(--mute)}
+.tf-s{position:absolute;top:3px;bottom:3px;background:var(--red);border-right:2px solid var(--card);color:var(--paper);font-size:.68rem;font-weight:700;display:grid;place-items:center;overflow:hidden}
+.tf-cap{position:absolute;top:-4px;bottom:-4px;border-left:3px solid var(--ink);z-index:2}
+.tf-over{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--card) 70%,transparent) 0 4px,transparent 4px 8px);z-index:1}
+.pl-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.pl-cap{font:700 .95rem Spectral,serif;border-bottom:4px solid var(--ink2);padding-bottom:4px;margin:0 8px}
+.pl-col{height:70px;margin:0 22%;border:1px solid var(--line);border-top:0;border-bottom:0;position:relative;background-image:repeating-linear-gradient(90deg,transparent 0 9px,color-mix(in srgb,var(--ink) 10%,transparent) 9px 11px)}
+.pl-col span{position:absolute;left:-12%;right:-12%;top:46%;height:4px;background:var(--red);transform:rotate(-12deg);box-shadow:0 0 0 2px var(--card)}
+.pl-base{border-top:4px solid var(--ink2);margin:0 8px;padding-top:6px;font:600 .66rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.pl-k{font-size:.82rem;margin-top:4px}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pd-n{font-weight:700;font-size:.88rem;margin-bottom:4px}.pd-n small{display:block;font-weight:400;color:var(--mute)}
+.pd-p{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}.pd-p span{text-align:center;padding:9px 2px;font-weight:600;font-size:.8rem;border-left:1px solid var(--line)}.pd-p span:first-child{border-left:0}
+.pd-who{font-size:.78rem;margin-top:6px;border-radius:8px;padding:6px 8px;border:1px solid var(--line)}
+.pd-key{display:grid;gap:3px;margin-top:6px;font-size:.78rem}.pd-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+.ak{display:grid;gap:6px}.ak-r{display:grid;grid-template-columns:100px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ak-k{font-family:Spectral,serif;font-size:1rem}.ak-e small{display:block;color:var(--mute);font-size:.78rem}.ak-o{text-align:center;font-weight:700}.ak-o small{display:block;font-weight:400;font-size:.68rem;color:var(--mute)}
+.nt3{display:grid;gap:8px}.nt3-in{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.nt3-ar{text-align:center;font-size:.8rem;font-weight:600;color:var(--mute)}
+.rp td small{display:block;color:var(--mute);font-size:.74rem}.rp td.y,.ca td.y{color:var(--pri);font-weight:600}.rp td.m,.ca td.m{color:var(--mute)}.ca td.n{color:var(--red)}
+.ca-res td{background:var(--pri-ss);font-weight:600}
+.tq{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:center}
+.tq-c{border:3px solid var(--red);border-radius:50%;aspect-ratio:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 22px;text-align:center;background:var(--red-s)}
+.tq-h{font:700 1.1rem Spectral,serif;margin-bottom:6px}.tq-h small{font-weight:500;font-style:italic}.tq-in{display:flex;flex-wrap:wrap;justify-content:center}
+.tq-out{border:1.5px dashed var(--line);border-radius:12px;padding:10px}.tq-out .mono{margin-bottom:4px}
+.ac{display:grid;gap:6px}.ac-r{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;align-items:stretch}.ac-m{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper)}.ac-m small{display:block;color:var(--mute);font-size:.78rem}
+.ac-e{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:600;font-size:.84rem;display:flex;align-items:center}
+.ac2{grid-template-columns:62px 1fr!important}.ac2-i{color:var(--ink2)}.ac2-i svg{width:52px;height:26px;display:block}
+.fl{display:grid;gap:8px}.fl-q{text-align:center;font-weight:700;font-family:Spectral,serif;font-size:1.02rem}.fl-q.sm{font-size:.9rem;font-family:"Libre Franklin";font-weight:600}
+.fl-col{display:grid;gap:6px;align-content:start;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}.fl-a{text-align:center;font-weight:700;color:var(--pri)}.fl-a small{font-weight:400;color:var(--mute)}
+.fl-r{border:1px solid var(--line);border-radius:9px;padding:7px 10px}.fl-r.sm{font-size:.84rem}
+.a64{display:grid;gap:10px}.a64-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a64-c{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;font-size:.86rem}
+.a64-s{display:flex;align-items:center;gap:6px}.a64-s b{min-width:16px;text-align:center;font-size:1.05rem}.a64-s .cd-btn{min-width:32px;padding:3px 8px}
+.a64-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a64-deg small{display:block;font-size:.72rem;color:var(--mute);margin-bottom:3px}
+.a64-deg>div{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}.a64-deg span{text-align:center;padding:9px 0;font-size:.8rem;font-weight:600;color:var(--mute);border-left:1px solid var(--line)}.a64-deg span:first-child{border-left:0}
+.a64-deg span.on{background:var(--pri);color:var(--paper)}.a64-deg.on>div{background:var(--blue-s);outline:2px solid var(--blue)}.a64-deg.on span{color:var(--blue)}
+.rd{margin:4px 0 6px;padding-left:20px}.rd li{margin:3px 0}.rd-end{border-top:1px dashed var(--line);padding-top:6px;font-size:.86rem}
+.wp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;text-align:center}.wp-c{position:relative}
+.wp-b{border:1px solid var(--line);border-radius:10px 10px 4px 4px;display:flex;align-items:flex-end;justify-content:center;padding:6px;font-size:.76rem;font-weight:600;margin-bottom:6px}
+.wp-c small{display:block;color:var(--mute);font-size:.74rem}.wp-o{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.74rem;font-weight:700;display:grid;place-items:center}
+@media (max-width:760px){
+ .sb-row{grid-template-columns:92px minmax(0,1fr);gap:6px}.sb-l{font-size:.7rem}.sb-v{font-size:.66rem}.ps .sb-row{grid-template-columns:84px minmax(0,1fr)}
+ .pl-wrap{gap:6px}.pl-cap{font-size:.82rem;margin:0}.pl-k{font-size:.72rem}.pd,.a64-bar{grid-template-columns:1fr}
+ .ak-r{grid-template-columns:1fr auto}.ak-e{grid-column:1/-1;grid-row:2}.tq{grid-template-columns:1fr}.tq-c{aspect-ratio:auto;border-radius:40px}
+ .ac-r{grid-template-columns:1fr}.a64-in{grid-template-columns:1fr}
+}
+.sb-cell{min-width:0}.sb-cap{font-size:.74rem;font-weight:600;color:var(--ink2);margin-top:2px;line-height:1.25}
+@media (max-width:760px){.sb-cap{font-size:.68rem}}
+.pt{display:grid;gap:4px}.pt-g{display:grid;grid-template-columns:150px repeat(3,1fr);gap:4px;align-items:center}
+.pt-hd span{font:600 .68rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:center}
+.pt-l small{display:block;color:var(--mute);font-size:.74rem}.pt-c{height:34px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--ink2);font-size:.8rem}
+.pt-c.pt-cr{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--red) 35%,transparent)}.pt-hd .pt-cr{color:var(--red)}
+.pt-d{grid-column:2/-1;font-size:.8rem;color:var(--ink2);margin:0 0 8px}
+@media (max-width:760px){.pt-g{grid-template-columns:88px repeat(3,1fr)}.pt-hd span{font-size:.58rem}.pt-l{font-size:.84rem}.pt-l small{font-size:.66rem}.pt-d{grid-column:1/-1}}
+@media (max-width:760px){table.tb-t.ca{min-width:0;font-size:.78rem}.ca th,.ca td{padding:6px 5px}}
 </style>
 </head>
 <body>
@@ -2164,6 +2232,7 @@ S("a12-1","The provision and its logic",CO("12"),
   ["12(5) Irresistible force","Freedom","Yes: the person using force, primarily"],
   ["12(6) Uncontrollable fear","Freedom","Yes: the person causing fear, primarily"],
   ["12(7) Lawful or insuperable cause","Intent","No"]]),
+ V("pillars"),
  DS("Justifying vs. exempting","<b>Justifying</b> (Art. 11): the act is lawful, so there is <b>no crime and no criminal</b>; as a rule there is no civil liability (except ¶4), and anyone who helps is also not liable. <b>Exempting</b> (Art. 12): there <b>is</b> a crime, but the actor is not punished because he did not act voluntarily; civil liability generally remains (except ¶4 and ¶7), and co-participants who acted voluntarily remain liable."),
  K("Burden","Exempting circumstances are affirmative defenses: the accused admits the act and must prove the circumstance by clear and convincing evidence. The one exception is minority, where the child is presumed a minor and the State must prove discernment (§ 4 below).")),
 S("a12-2","Insanity and imbecility (Art. 12(1))",
@@ -2241,6 +2310,7 @@ CH("a13","15","Art. 13 · Mitigating circumstances","Lowering the penalty",
 S("a13-1","The provision and the two kinds",CO("13"),
  P("Each paragraph rests on a <b>diminution</b> of one of the conditions of voluntariness (paragraphs 1–6, 8–9) or on the offender's <b>lesser perversity</b> shown by his conduct after the crime (paragraph 7). Because they only diminish, they only reduce: the crime stays the same, and only the penalty moves."),
  TB(["","Ordinary mitigating","Privileged mitigating"],[["Examples","Art. 13(1)–(10) generally","Incomplete justification or exemption with a majority of requisites (Art. 69); minority with discernment (Art. 68; RA 9344); two or more mitigating with no aggravating (Art. 64(5))"],["Offset by aggravating?","Yes","No"],["Effect","If not offset, penalty in its minimum period (divisible penalties)","Penalty lowered by one or two degrees"]]),
+ V("mitpriv"),
  UL(["<b>Privileged mitigating circumstances in particular crimes:</b> voluntary release of a person illegally detained within three days, without attaining the purpose and before criminal proceedings begin (Art. 268, 3rd par.); and the offended spouse's unjustified abandonment of the guilty spouse in adultery (Art. 333, 3rd par.)."]),
  TR("Same facts, one circumstance","Provocation, vindication and passion or obfuscation cannot all be credited when they arise from the same facts; credit only one. If they arise from distinct facts, even closely connected ones, each may be credited.")),
 S("a13-2","Incomplete justification or exemption (Art. 13(1))",
@@ -2306,6 +2376,7 @@ CH("a14","16","Art. 14 · Aggravating circumstances","Raising the penalty",
 S("a14-1","The provision, kinds and general rules",CO("14"),
  P("Aggravating circumstances increase the penalty, but only in the sense of imposing it in its <b>maximum period</b>; a generic aggravating circumstance never raises the penalty to the next degree. They rest on five things that show greater perversity: the <b>motive</b> (price, reward), the <b>place</b> (dwelling, a church), the <b>means</b> (treachery, fire, superior strength), the <b>time</b> (nighttime, calamity), and the offender's <b>personal circumstances</b> (recidivism, public position). Like the crime itself, they must be <b>proved beyond reasonable doubt</b>."),
  TB(["Kind","What it does","Examples"],[["Generic","Applies to crimes generally; raises the penalty to its maximum period; can be offset by an ordinary mitigating circumstance","Dwelling, nighttime, recidivism"],["Specific","Applies only to particular crimes","Ignominy (crimes against chastity, some others); treachery (crimes against persons)"],["Qualifying","Changes the nature and name of the crime and fixes a higher penalty; cannot be offset","Treachery, evident premeditation or fire in a killing (murder, Art. 248)"],["Inherent","Necessarily accompanies the crime, so it is not counted again","Evident premeditation in robbery; abuse of confidence in qualified theft"],["Special","Raises the penalty beyond the ordinary rule and cannot be offset","Quasi-recidivism (Art. 160); habitual delinquency (Art. 62(5))"]]),
+ V("aggkinds"),
  K("Must be alleged","Under the 2000 Rules of Criminal Procedure (Rule 110, Secs. 8–9), the information must state both <b>qualifying and aggravating</b> circumstances. One that is proved but not alleged cannot raise the penalty (People v. Antonio: evident premeditation, dwelling and unlawful entry not alleged). It may still support <b>exemplary damages</b>. Alfanta applied the same rule to an unalleged deadly weapon."),
  UL(["<b>Not counted to raise the penalty (Art. 62(1)–(2)):</b> circumstances that are themselves a crime specially punished by law, those the law already includes in defining the crime, and those inherent in it.","<b>Personal circumstances</b> (from the offender's moral attributes, private relations with the offended party, or other personal cause) aggravate only the participant in whom they are present (Art. 62(3)).","<b>Material circumstances</b> (the manner of execution or the means) aggravate only those who <b>knew</b> of them at the time of the act or their cooperation (Art. 62(4))."])),
 S("a14-2","Public position and insult to public authorities (pars. 1–2)",
@@ -2330,6 +2401,7 @@ S("a14-5","Abuse of confidence, ungratefulness and protected places (pars. 4–5
  TB(["","Par. 2 (insult to public authorities)","Par. 5 (place where authorities are at work)"],[["Where the authority is","Performing duties outside his office","Performing duties in his office"],["Can he be the victim?","No (that would be direct assault)","Yes"]])),
 S("a14-6","Nighttime, uninhabited place and band (par. 6)",
  P("These three aggravate only “<b>whenever such circumstances may facilitate the commission of the offense</b>.” None aggravates by itself. Each aggravates if it was <b>especially sought</b> by the offender, or <b>taken advantage of</b> by him (for impunity or the more successful consummation of his plan), or if it <b>facilitated</b> the crime. These are <mark>alternative tests</mark>: one is enough, so nighttime may aggravate even if not specially sought."),
+ V("nighttests"),
  C("bermas","The fishing boat was lit by two pressure lamps: no nighttime, and it would be absorbed in treachery anyway."),
  UL(["<b>Nighttime</b> runs from the end of dusk to dawn. The crime must begin and be accomplished at night; one that began by day is not aggravated. A place lit by lamps is not dark, though a matchstick or flashlight does not light it. The information must allege that it was sought or taken advantage of. It is usually <b>absorbed in treachery</b>, since darkness is part of the treacherous means.","<b>Uninhabited place</b> is judged not by the distance of the nearest house but by whether the victim had a <b>reasonable possibility of receiving help</b>. A killing at night in a tall sugarcane field 100 meters from the nearest house qualifies; one seen and heard from a nearby house does not (People v. Laoto). The solitude must be sought to better attain the purpose.","<b>Band</b> means <b>more than three armed malefactors acting together</b>: at least four, all armed, all taking direct part. Twenty men with only three armed is not a band; a principal by inducement does not count toward the four. Stones count as arms. It applies to crimes against property and persons, illegal detention and treason, but not to crimes against chastity, and it is inherent in brigandage.","<b>Casual encounters.</b> When two armed groups meet by chance at night in an uninhabited place and fight in the heat of anger, none of the three aggravates: none was sought, taken advantage of, or helpful."]),
  DS("Band vs. superior strength","Band looks at <b>number and arms</b>: four or more armed men, whatever the victim's strength. Abuse of superior strength looks at <b>relative physical might</b> and its deliberate use, whatever the number (People v. Apduhan). Both are absorbed in treachery (Sangalang).")),
@@ -2357,6 +2429,7 @@ S("a14-11","Craft, fraud, disguise; superior strength (pars. 14–15)",
  TR("Absorbed","Craft, superior strength and means to weaken the defense are absorbed in <b>treachery</b> when they are part of the treacherous attack. Abuse of superiority also absorbs band.")),
 S("a14-12","Treachery (par. 16)",
  P("There is treachery (<i>alevosía</i>) when the offender commits a crime against persons employing means, methods or forms in the execution which tend <b>directly and specially to insure its execution, without risk to himself</b> arising from the defense the offended party might make."),
+ V("treachery"),
  RQ("Treachery",[["At the time of the attack, the victim was not in a position to defend himself","Surprise, a defenseless posture, or a victim who is a child or asleep."],["The offender consciously and deliberately adopted the particular means, method or form of attack","A deliberate choice, not a chance result."]]),
  C("sangalang","Shot by five armed men while atop a coconut tree, unarmed and without warning; band was absorbed."),
  UL(["<b>Only crimes against persons.</b>","<b>The means need only tend to insure</b> the crime: hence there can be attempted and frustrated murder by treachery (People v. Parana).","<b>Continuous attack:</b> treachery must be present at the beginning. If the attack was interrupted, it is enough that it was present when the fatal blow was dealt. A sudden shooting that was only the aftermath of a mauling is not treacherous (People v. Tapeno).","<b>Not surprise alone.</b> A sudden attack is not treacherous if the meeting was casual or the decision was impulsive; there must be proof the mode was consciously chosen.","<b>Frontal attacks</b> can be treacherous if sudden and the victim was unarmed and unaware; <b>attacks from behind</b> are not always treacherous.","<b>No treachery</b> when the attack was preceded by a warning, a heated discussion, or when the victim was already defending himself.","<b>Treachery in</b> killing a child, killing an unarmed victim whose hands are raised, or a woman begging for mercy.","<b>Different victim:</b> treachery still applies (People v. Guevarra), because neither the intended nor the actual victim could defend himself.","<b>Proof:</b> it cannot be presumed; it must be proved as clearly as the crime."]),
@@ -2405,6 +2478,7 @@ CH("a16","18","Arts. 16–20 · Persons criminally liable","Principals, accompli
 [
 S("a16-1","The provisions and the treble division",CO("16"),CO("17"),CO("18"),CO("19"),CO("20"),
  TB(["Participant","When and how they act","Penalty"],[["Principal","Before or during the crime, by direct participation, inducement, or an indispensable act","The penalty for the felony"],["Accomplice","Before or during, with knowledge of the design, by a dispensable act","One degree lower (Art. 52)"],["Accessory","After the crime, with knowledge, in one of three ways","Two degrees lower (Art. 53)"]]),
+ V("participants"),
  RQ("Rules on light felonies",[["Punishable only when consummated","Except light felonies against persons or property, which are punished even if attempted or frustrated (Art. 7)."],["Only principals and accomplices are liable","Accessories are never liable for light felonies, even against persons or property (Art. 16)."]]),
  P("Every crime has an <b>active subject</b> (the offender) and a <b>passive subject</b> (the holder of the injured right). Only <b>natural persons</b> can be active subjects, since only they can act with intent and suffer personal penalties; when a corporation is involved, its <b>officers who participated</b> are liable, not the corporation. A <b>corpse or an animal</b> cannot be a passive subject, since they have no rights to injure, except that defamation may blacken the memory of the dead (Art. 353).")),
 S("a16-2","Conspiracy and collective responsibility",
@@ -2435,6 +2509,7 @@ S("a16-5","Principals by indispensable cooperation (Art. 17(3))",
 S("a16-6","Accomplices (Art. 18)",
  RQ("Accomplice",[["Community of design","He knows the principal's criminal design and concurs in it."],["Cooperation by previous or simultaneous acts","Supplying material or moral aid in an efficacious way, but not indispensable."],["Relation between his acts and the principal's","His acts must actually relate to the crime the principal committed."]]),
  P("<b>Conspirator or accomplice?</b> Both know and agree with the criminal design. But conspirators know it because they decided on it; accomplices learn of it after the principals have decided, and only then agree to help. <mark>Conspirators decide that a crime should be committed; accomplices merely concur in it</mark> (People v. De Vera). Lending a gun to a killer, knowing its intended use, is the textbook accomplice: helpful, but the killer could have found another gun."),
+ V("conspacc"),
  C("nierra","The man who brought the killer and the gun, and the distant lookout: accomplices. The spouses who hired and watched: principals."),
  C("doble","Providing the getaway banca: accomplices to robbery in band only; mere presence at the planning: acquitted."),
  C("doctolero","Brothers standing by, ready to help, without proof of conspiracy: accomplices."),
@@ -2448,7 +2523,8 @@ S("a16-7","Accessories (Art. 19)",
 S("a16-8","Accessories exempt from liability (Art. 20)",
  P("The exemption rests on the <b>ties of blood</b> and the wish to protect one's family name, which naturally move a person to conceal the crimes of near relatives. An accessory is exempt when the principal is his <b>spouse, ascendant, descendant, legitimate, natural or adopted brother or sister, or relative by affinity within the same degrees</b>. It is enough that some of the principals are such relatives (U.S. v. Abanzado). A <b>nephew or niece</b> is not covered."),
  K("The one exception","The exemption does <b>not</b> cover an accessory under <b>Art. 19(1)</b>, one who profits or helps the offender profit from the effects of the crime, because that is prompted by greed, not affection. A mother who pawned the earrings her daughter stole is liable (U.S. v. Deuda). But a son who helps his father bury the victim, or a brother who hides a brother guilty of treason, is exempt; so is a public officer who abuses his office to help his brother escape."),
- TR("Talingdan","The exemption did not help Teresa Domogma: the killers she shielded were her paramour and his companions, not relatives listed in Art. 20. (The dissent would have convicted her of parricide as a principal.)"))
+ TR("Talingdan","The exemption did not help Teresa Domogma: the killers she shielded were her paramour and his companions, not relatives listed in Art. 20. (The dissent would have convicted her of parricide as a principal.)"),
+ V("accessory"))
 ],[EXAM("“X is a principal by indispensable cooperation, not an accomplice, because (1) he shared the criminal resolution … and (2) without his act … the crime would not have been accomplished.”"),EXAM("“Y is only an accomplice: he knew of the design and helped by …, but his act was not indispensable, and no conspiracy was proved. In case of doubt, the milder liability applies.”"),EXAM("“Z is an accessory under Art. 19(3): knowing of the murder, he assisted the principals' escape by …; Art. 20 does not exempt him because ….”")]);
 
 // ═══════════════════════ 19 · COMPLEX AND CONTINUED CRIMES (penalties area) ═══════════════════════
@@ -2459,13 +2535,14 @@ CH("cx","19","Art. 48 · Complex and continued crimes","One penalty for several 
 S("cx-1","The provision and why it exists",CO("48"),
  P("Art. 48 rests on the idea that the offender had <b>one criminal intent</b>, so in law there is one crime even though several are actually committed. It is meant to <b>favor the accused</b>: instead of serving the sum of several penalties, he serves one, the gravest, in its maximum period. Only one information should be filed. If one of the component crimes is not proved, the accused may still be convicted of those that are."),
  TB(["Kind","What it is","Penalty"],[["Compound crime","A <b>single act</b> producing two or more grave or less grave felonies","Most serious crime, maximum period (Art. 48)"],["Complex crime proper","An offense that is a <b>necessary means</b> to commit another","Most serious crime, maximum period (Art. 48)"],["Special complex crime","Two crimes the law itself combines and punishes with one penalty (robbery with homicide, rape with homicide, kidnapping with murder)","The penalty the law fixes; Art. 48 does not apply"],["Continued crime","Several acts from <b>one criminal resolution</b>, violating one provision","One penalty for one crime (no rule requires the maximum period)"],["Separate crimes","Several acts with distinct intents","One penalty per crime (subject to Art. 70)"]]),
- K("Light felonies","Art. 48 speaks only of grave and less grave felonies. A light felony produced by the same act is either punished separately or absorbed in the graver crime (slight physical injuries in direct assault).")),
+ K("Light felonies","Art. 48 speaks only of grave and less grave felonies. A light felony produced by the same act is either punished separately or absorbed in the graver crime (slight physical injuries in direct assault)."),
+ V("cxflow")),
 S("cx-2","Compound crimes: one act or several?",
  RQ("Compound crime",[["A single act is performed","One act, not several, however close in time."],["It produces two or more grave or less grave felonies","At least one grave and one less grave, or two or more of either."]]),
  P("The classic example is a <b>hand grenade</b> thrown at a target in a crowd: one throw, one murder, and several attempted or frustrated murders, all one compound crime (People v. Guillen). The hard part is counting acts, and the syllabus cases teach it."),
  C("toling","Each stab of a different passenger was a separate act: eight murders, not one complex crime."),
  C("valdez","Several gunmen, several shots, four dead: separate murders, not one compound crime."),
- TB(["Weapon","How to count acts"],[["Knife, bolo, club (requires physical exertion and contact)","One blow, one act. Stabbing a second person is a new act (Toling). A spear thrust through one victim into another is one act."],["Firearm","<b>Class rule (Prof. Gutierrez): one bullet, one act</b>, even from an automatic weapon: each bullet that leaves the barrel is a separate act; one bullet that passes through one victim and hits another is a compound crime. Reyes instead treats a single pull of the trigger of a submachine gun as one act (People v. Buyco). Follow the class rule, and mention the conflict."],["Shotgun","Treated like an explosive in class: one shot, one act, however many pellets hit."],["Explosives","One throw or one detonation, one act; if each charge is set off separately, each detonation is a separate act."]]),
+ V("actcount"),
  TR("Valdez on its own terms","The decision itself stressed that there were several gunmen and several spent shells, and that no single bullet could have killed all four. Use it for the proposition that several gunmen firing several shots commit separate crimes; use the class rule for the bullet count.")),
 S("cx-3","Complex crimes proper and absorption",
  RQ("Complex crime proper",[["At least two offenses are committed","Each a distinct felony."],["One is a necessary means of committing the other","Necessary, not indispensable."],["Both are punished under the same statute","Only RPC felonies can be complexed; an RPC felony and a special-law offense cannot."]]),
@@ -2491,6 +2568,7 @@ S("apen-1","General principles (Arts. 21–24)",
  UL(["<b>Legality (Art. 21).</b> No felony is punishable by a penalty not prescribed by law before its commission (<i>nulla poena sine lege</i>).","<b>Retroactivity (Art. 22).</b> Penal laws have retroactive effect insofar as they <b>favor</b> the accused, even if he is already serving sentence, unless he is a <b>habitual criminal</b> (Art. 62). Simon got the benefit of RA 7659's lighter penalties while his appeal was pending.","<b>Pardon by the offended party (Art. 23)</b> does not extinguish criminal action, except as Art. 344 provides for crimes against chastity (an express pardon before the case is filed; marriage of the offender and offended party). The offended party may waive civil liability.","<b>Not penalties (Art. 24):</b> arrest and temporary detention of accused persons; commitment of an insane or minor offender; suspension of an employee during investigation; fines and corrective measures imposed by superiors in disciplinary cases; deprivations and reparations that civil laws impose in penal form."])),
 S("apen-2","Classification, duration and accessory penalties (Arts. 25–45)",
  TB(["Class (Art. 25)","Principal penalties","Duration (Art. 27)"],[["Capital","Death (its imposition now prohibited by RA 9346)","—"],["Afflictive","Reclusion perpetua","20 years and 1 day to 40 years"],["","Reclusion temporal","12 years and 1 day to 20 years"],["","Prision mayor; temporary disqualification","6 years and 1 day to 12 years"],["Correctional","Prision correccional; suspension; destierro","6 months and 1 day to 6 years"],["","Arresto mayor","1 month and 1 day to 6 months"],["Light","Arresto menor","1 day to 30 days"],["","Public censure","—"],["Common to all three","Fine; bond to keep the peace","Fine classified by amount (Art. 26, as amended by RA 10951): afflictive if over ₱1,200,000; correctional from ₱40,000 to ₱1,200,000; light if below ₱40,000"]]),
+ V("penscale"),
  P("<b>Accessory penalties</b> follow the principal penalty by operation of law (Arts. 40–45): perpetual absolute disqualification and civil interdiction with death (if commuted) and with reclusion perpetua and temporal; temporary absolute disqualification and perpetual special disqualification from suffrage with prision mayor; suspension from office and, if over 18 months, perpetual special disqualification from suffrage with prision correccional; suspension of the right to hold office and to vote with arresto. Every penalty carries <b>forfeiture of the proceeds and instruments</b> of the crime (Art. 45)."),
  UL(["<b>Preventive imprisonment (Art. 29, as amended by RA 10592)</b> is credited in full if the detainee agrees in writing to abide by the rules for convicted prisoners, and four-fifths if he does not; recidivists and those who failed to surrender when summoned get no credit. A detainee who has served the maximum possible penalty is released at once.","<b>Subsidiary imprisonment (Art. 39)</b> for unpaid fines is not imposed if the principal penalty is higher than prision correccional; with prision correccional or arresto, it may not exceed one-third of the sentence or one year; with a fine alone, six months for grave or less grave felonies and 15 days for light ones.","<b>Pardon by the Chief Executive (Art. 36)</b> does not restore the right to hold public office or to vote unless expressly restored, and does not cover civil indemnity."])),
 S("apen-3","Penalties by stage and participant (Arts. 46–60)",
@@ -2499,13 +2577,16 @@ S("apen-3","Penalties by stage and participant (Arts. 46–60)",
  UL(["<b>Art. 49 (crime different from that intended)</b> applies to <b>error in personae</b>: if the intended and actual crimes carry different penalties, the <b>lower</b> penalty is imposed in its maximum period (killing one's father by mistake for a stranger: the penalty for homicide, maximum period). It does not govern aberratio ictus (Art. 48) or praeter intentionem (Art. 13(3)).","<b>Art. 59 (impossible crime):</b> arresto mayor or a fine, considering the social danger and the offender's criminality.","<b>Art. 60 (exceptions):</b> the degree rules yield when the law itself fixes the penalty for a frustrated or attempted crime or for accomplices and accessories (e.g., accomplices punished as principals under Art. 346; Art. 58's added disqualification for public-officer accessories)."])),
 S("apen-4","Circumstances and the penalty (Arts. 62–69)",
  TB(["Rule","What it says"],[["Art. 62","Circumstances that are crimes in themselves, or included in or inherent in the crime, do not aggravate; personal circumstances affect only those in whom they exist; material ones only those who knew of them; habitual delinquency adds a further penalty"],["Art. 63 (indivisible penalties)","A <b>single indivisible penalty</b> (reclusion perpetua alone) is imposed regardless of circumstances. For <b>two indivisible penalties</b> (reclusion perpetua to death): one aggravating, the greater; any mitigating and no aggravating, the lesser; both present, the court offsets them"],["Art. 64 (divisible penalties of three periods)","No circumstance: medium period. Mitigating only: minimum. Aggravating only: maximum. Both: offset. Two or more mitigating and no aggravating: the penalty next lower, in the proper period. Aggravating circumstances can never raise the penalty beyond the maximum period"],["Art. 65","A penalty not composed of three periods is divided into three equal portions"],["Art. 66","Fines may be fixed anywhere within the legal limits, considering the circumstances and especially the offender's wealth"],["Art. 67","Incomplete accident (Art. 12(4)): a fixed lower penalty, since the crime becomes one of negligence"],["Arts. 68–69","Privileged mitigation: minority with discernment (one degree lower) and incomplete justification or exemption with a majority of requisites (one or two degrees lower)"]]),
+ V("art64"),
  C("formigones","Two mitigating circumstances, but parricide's penalty is reclusion perpetua to death, so Art. 63 keeps it at reclusion perpetua."),
  TR("Single indivisible penalty","Compare Alfanta: nighttime and ignominy were proved, but simple rape carried only reclusion perpetua, which no circumstance can change.")),
 S("apen-5","Several penalties: the three-fold rule (Art. 70)",
  P("A convict with several penalties serves them <b>simultaneously</b> if their nature allows (disqualification, fine and imprisonment, for example), and otherwise <b>successively</b>, in order of severity. But the total time served may not exceed <b>three times</b> the most severe penalty imposed, and in no case more than <b>40 years</b>; a perpetual penalty is computed at 30 years for this purpose. The rule limits <b>service</b>, not the penalties the court imposes: the court still sentences for each crime."),
- TR("Destierro","Destierro is the one penalty that cannot be served at the same time as imprisonment.")),
+ TR("Destierro","Destierro is the one penalty that cannot be served at the same time as imprisonment."),
+ V("threefold")),
 S("apen-6","The Indeterminate Sentence Law (Act No. 4103)",
  P("For crimes under the RPC, the court imposes a sentence with a <b>maximum</b> equal to the penalty properly imposable under the Code after considering the attending circumstances, and a <b>minimum</b> within the range of the <b>penalty next lower</b> to that prescribed for the offense, without regard to periods. For special laws, the maximum may not exceed the law's maximum and the minimum may not be less than its minimum. The prisoner may be released on parole after serving the minimum."),
+ V("isl"),
  C("ducosin","The first ISL case: the minimum may be set anywhere in the penalty next lower, considering the offender as an individual."),
  C("simon","A special law that names RPC penalties brings in the RPC's rules and the ISL."),
  UL(["<b>The ISL does not apply</b> to persons sentenced to death or life imprisonment (including reclusion perpetua); those convicted of treason, conspiracy or proposal to commit treason, misprision of treason, rebellion, sedition, espionage or piracy; habitual delinquents; those who escaped from confinement or evaded sentence; those who violated a conditional pardon; those whose maximum term does not exceed one year; and those already sentenced by final judgment when the law took effect."])),
@@ -2519,6 +2600,7 @@ CH("cicl","21","Children in conflict with the law","RA 9344, as amended by RA 10
 ["Apply the age thresholds, the discernment rule and the rule on proof of age","Know where intervention, diversion and court proceedings fit","Explain automatic suspension of sentence, Declarador, and the later rule"],
 [
 S("cicl-1","The age rules",
+ V("ages"),
  RQ("RA 9344, Sec. 6 (as amended)",[["15 years old or below at the time of the offense","Exempt from criminal liability; released to his parents and placed in an intervention program."],["Above 15 but below 18","Exempt and placed in intervention, unless he acted with discernment; if so, he undergoes diversion or, failing that, is proceeded against, with minority as a privileged mitigating circumstance."],["Civil liability","Not covered by the exemption."]]),
  K("Age","Age is reckoned at the time of the offense, not of trial or judgment. A child is <b>presumed</b> to be a minor until proved otherwise, and doubt is resolved in his favor (Sec. 7). Age is proved by the birth certificate, baptismal certificate or other pertinent documents, or by testimony and the child's physical appearance."),
  K("Discernment","The capacity to understand the difference between right and wrong and the consequences of the act, judged from the child's conduct before, during and after it (Doqueña, Navarro; Chapter 14 § 4)."),
@@ -2582,6 +2664,7 @@ S("a89-2","Death of the accused",
  P("Art. 89(1) separates two kinds of liability. <b>Personal penalties</b> (imprisonment, destierro, disqualification) end with the convict's death whenever it happens, because a penalty is personal. <b>Pecuniary penalties</b> (fine, costs) end only if he dies <b>before final judgment</b>, meaning a judgment beyond recall, one that has become final and executory. A judgment on appeal is not final, so death pending appeal extinguishes everything that rests on the conviction."),
  C("bayotas","Died pending appeal: criminal and civil liability ex delicto extinguished; other civil claims survive in a separate action."),
  RQ("The Bayotas rules",[["Death pending appeal extinguishes criminal liability and the civil liability based solely on the offense","Civil liability ex delicto rests on a conviction, and there is no longer an accused to convict. Mors omnia solvit."],["The civil claim survives if it can also rest on another source of obligation","Law, contracts, quasi-contracts or quasi-delicts (Art. 1157, Civil Code): physical injuries under Art. 33 (Belamala v. Polinar); estafa arising from a contract of sale (Torrijos v. CA)."],["The surviving claim is pursued only in a separate civil action","Against the executor or administrator if based on quasi-delict or law (Rule 87, Sec. 1); against the estate if based on contract (Rule 86, Sec. 5)."],["Prescription of that civil action is interrupted","If the civil action was instituted with the criminal action, the period stopped running while the criminal case was pending (Art. 1155, Civil Code)."]]),
+ V("bayotas"),
  TR("Sendaydiego abandoned","Bayotas expressly abandoned People v. Sendaydiego, which had let the appellate court keep jurisdiction over the civil aspect after the accused died. The 2000 Rules of Criminal Procedure follow Bayotas: death after arraignment and during the pendency of the case extinguishes the civil liability arising from the delict, while an independent civil action may continue against the estate (Rule 111, Sec. 4).")),
 S("a89-3","Service of sentence, amnesty and pardon",
  P("<b>Service of sentence.</b> Crime is a debt and the penalty is its amount; once the debt is paid, it is extinguished. Service of sentence does not extinguish civil liability."),
@@ -2600,7 +2683,8 @@ S("a89-5","Prescription of penalties (Arts. 92–93)",CO("92"),CO("93"),
  P("Prescription of the penalty is the loss of the State's right to <b>execute</b> a final sentence. The law rewards the convict who escapes and stays free for the whole period on the theory, as Montemayor, J. put it in Infante, that the life of a hunted fugitive is itself a punishment."),
  TB(["Penalty imposed by final sentence","Penalty prescribes in"],[["Death and reclusion perpetua","20 years"],["Other afflictive penalties","15 years"],["Correctional penalties","10 years"],["Arresto mayor","5 years"],["Light penalties","1 year"]]),
  RQ("Prescription of penalties",[["The penalty is imposed by final sentence","A convict who appeals and then flees cannot benefit: the sentence is not yet final."],["The convict evaded service of the sentence","By escaping while serving it. A convict out on conditional pardon who commits a new crime did not evade service, so his remitted penalty does not prescribe (Infante v. Warden)."],["The period has run from the evasion","The time that ran during an earlier escape is not forfeited by recapture; it is added to the next escape."],["Without interruption","The period is interrupted if he gives himself up, is captured, goes to a foreign country with which we have no extradition treaty, or commits another crime before the period expires."]]),
- K("Not an interruption","The evasion itself, though a crime under Art. 157, does not interrupt the period, because the period begins with the evasion. The acceptance of a conditional pardon interrupts it (People v. Puntillas).")),
+ K("Not an interruption","The evasion itself, though a crime under Art. 157, does not interrupt the period, because the period begins with the evasion. The acceptance of a conditional pardon interrupts it (People v. Puntillas)."),
+ V("prescribe")),
 S("a89-6","Marriage of the offended woman",
  P("For <b>seduction, abduction and acts of lasciviousness</b>, the marriage of the offender with the offended party extinguishes the criminal action or remits the penalty already imposed, and it benefits the co-principals, accomplices and accessories (Art. 344). For <b>rape</b>, now a crime against persons, Art. 266-C provides that a subsequent valid marriage extinguishes the criminal action or the penalty; in marital rape, the wife's forgiveness does the same, unless the marriage is void ab initio."),
  TR("Good faith","The marriage must be contracted in good faith. A marriage entered into only to escape criminal liability, with the offender abandoning the woman afterwards, has no effect (People v. Santiago).")),
@@ -2608,6 +2692,7 @@ S("a89-7","Partial extinction (Arts. 94–99)",CO("94"),
  P("<b>Conditional pardon</b> is in the nature of a contract between the Chief Executive and the convict: the convict is released upon his acceptance of conditions, usually that he will not again violate any penal law. Under Art. 95, he must comply strictly; if he violates a condition, the President may order his rearrest and reincarceration (an administrative remedy), or he may be prosecuted under Art. 159 (the judicial remedy). The condition lasts only for the unserved portion of the sentence, unless a longer period clearly appears (Infante v. Warden)."),
  P("<b>Commutation</b> reduces the degree or the length of the penalty, and the new sentence takes the place of the original (Art. 96). The convict's consent is not needed: the public welfare, not his consent, decides (Biddle v. Perovich)."),
  TB(["Good conduct allowance (Art. 97, as amended by RA 10592)","Deduction for each month of good behavior"],[["First two years of imprisonment","20 days"],["Third to fifth year","23 days"],["Sixth to tenth year","25 days"],["Eleventh year onward","30 days"],["Each month of study, teaching or mentoring, at any time","15 more days"]]),
+ V("gcta"),
  UL(["RA 10592 extended the allowances to <b>detention prisoners</b> (preventive imprisonment), and an appeal does not deprive the accused of them.","<b>Special time allowance for loyalty (Art. 98):</b> one-fifth of the sentence for a prisoner who escaped during a calamity under Art. 158 and gave himself up within 48 hours after the proclamation that it had passed; two-fifths for one who chose to stay in prison despite it. The deduction is based on the original sentence.","<b>Who grants (Art. 99):</b> the Director of the Bureau of Corrections, the Chief of the BJMP, or the warden of a provincial, district, municipal or city jail. The allowance is not automatic, but once granted it cannot be revoked."]),
  TB(["","Conditional pardon","Parole"],[["Granted by","The President","The Board of Pardons and Parole"],["When","Any time after final judgment","After the prisoner has served the minimum of his indeterminate sentence"],["Violation","Rearrest and reincarceration, or prosecution under Art. 159","Rearrest to serve the unserved portion; no prosecution under Art. 159, and the time on parole is not credited"]]))
 ],[EXAM("“The death of the accused pending appeal extinguished his criminal liability and the civil liability ex delicto (Art. 89(1); Bayotas); any civil claim based on another source survives in a separate action.”"),EXAM("“The crime has prescribed: it is punishable by prision correccional, which prescribes in 10 years (Art. 90), counted from its discovery (Art. 91), and no complaint was filed within that period.”")]);
@@ -2631,6 +2716,7 @@ S("a100-3","Subsidiary liability of innkeepers and employers (Arts. 102–103)",
  RQ("Employers (Art. 103)",[["The employer is engaged in an industry","Any business or enterprise for profit. A private car owner with no business is not covered (Steinmetz v. Valdez), nor a hospital as to its nurses (Clemente v. Foreign Mission Sisters); a person who uses a truck to carry his own products is."],["The employee committed the felony in the discharge of his duties","Not when the driver took the car without the owner's knowledge or consent (Marquez v. Castillo)."],["The employee was convicted","There is no subsidiary liability without a prior conviction that fixes the civil liability (Jamelo v. Serfino)."],["The employee is insolvent","The writ against him was returned unsatisfied."]]),
  C("carpio","The jitney owner's subsidiary liability is enforced in the same criminal case once the driver is convicted and insolvent."),
  UL(["The judgment convicting the employee binds the employer as to the existence and the <b>amount</b> of the civil liability (Yusay v. Adil; Pajarito v. Seneris). The employer may therefore take part in the employee's defense (Miranda v. Malate Garage).","The employer is liable for the <b>full amount</b> adjudged against the employee, even if the employee was held solidarily liable with another, without prejudice to contribution (Gonzales v. Halili).","The employer <b>cannot</b> invoke the diligence of a good father of a family, which is a defense only to the primary liability for quasi-delict under Art. 2180."]),
+ V("art103"),
  DS("Art. 103 vs. Art. 2180","Art. 103: <b>subsidiary</b>, arises from the employee's crime, requires conviction and insolvency, enforced in the criminal case, and no diligence defense. Art. 2180: <b>primary</b>, arises from the employer's own negligence in selecting or supervising (quasi-delict), sued in a separate civil action, and diligence is a complete defense. The offended party may pursue either, but cannot recover twice.")),
 S("a100-4","What civil liability includes (Arts. 104–107)",CO("104"),
  TB(["Item","What it means","Example"],[["Restitution (Art. 105)","Return of the thing itself, whenever possible, with allowance for deterioration; even from a third person who acquired it lawfully, who may then sue whoever is liable to him","The stolen car is returned to the owner"],["Reparation (Art. 106)","Payment of the damage caused, considering the price of the thing and its special sentimental value, when restitution is not possible","The value of a stolen watch that cannot be recovered; hospital bills for physical injuries"],["Indemnification for consequential damages (Art. 107)","Damages suffered by the injured party, his family or a third person because of the crime","Lost salary or earnings"]]),
@@ -2642,6 +2728,7 @@ S("a100-4","What civil liability includes (Arts. 104–107)",CO("104"),
 S("a100-5","Who answers, and for how much (Arts. 108–111)",CO("108"),CO("109"),CO("110"),CO("111"),
  P("The obligation to make restitution, reparation and indemnification <b>passes to the heirs</b> of the person liable (up to the value of the estate), and the right to demand it passes to the heirs of the person injured (Art. 108). This presupposes that the offender died <b>after</b> final judgment; the claim is then filed in the settlement of his estate. If he died before final judgment, Art. 89(1) and Bayotas govern."),
  TB(["Rule","Content"],[["Quotas (Art. 109)","The court fixes the share of each person civilly liable, according to his degree of participation: each principal bears more than each accomplice, and each accomplice more than each accessory (People v. Tampus)"],["Within each class (Art. 110)","Principals are solidarily liable among themselves for their quota, and so are accomplices and accessories, each class for its own"],["Between classes (Art. 110)","Each class is subsidiarily liable for the quotas of the others, enforced first against the property of the principals, then of the accomplices, and lastly of the accessories"],["Reimbursement","Whoever pays more than his share may recover from the others"]]),
+ V("whopays"),
  TR("Gratuitous participation (Art. 111)","A person who received part of the proceeds of a felony <b>for free</b> and <b>without knowing</b> their criminal origin is not criminally liable, but must restore the value of what he received. If he knew, he is an accessory and criminally liable as well. If he paid for the thing, Art. 105 on restitution applies instead.")),
 S("a100-6","Extinction and survival (Arts. 112–113)",CO("112"),CO("113"),
  P("Civil liability is extinguished in the same ways as other obligations under the Civil Code: payment or performance, loss of the thing due, condonation or remission, confusion or merger, compensation and novation, and also annulment, rescission, fulfillment of a resolutory condition and prescription (Art. 1231). It is not extinguished by the causes that end criminal liability."),
@@ -3250,6 +3337,204 @@ V.sdmeter={html:()=>fig("Toggle the requisites to see the result. Unlawful aggre
   out.className="vz-out "+c;out.innerHTML=t;};el.querySelectorAll("input").forEach(i=>i.onchange=upd);upd();}};
 
 return V;})();
+
+// Finals diagrams (Chapters 14–25). Bars marked "to scale" are drawn in true proportion.
+Object.assign(window.VIZ,(function(){
+const box=(t,b,cls="")=>`<div class="vz-box ${cls}"><div class="vz-bt">${t}</div><div>${b}</div></div>`;
+const fig=(cap,inner)=>`<figure class="vz"><div class="vz-in">${inner}</div><figcaption>${cap}</figcaption></figure>`;
+const chip=(t,tone="")=>`<span class="vz-chip ${tone}">${t}</span>`;
+const pct=(x,max)=>Math.max(0,Math.min(100,x/max*100));
+// scale bars: rows [{l,a,b,tone,v,dash}] on an axis from 0 to max
+const scale=o=>`<div class="sb">${o.rows.map(r=>{const L=pct(r.a,o.max),W=Math.max(pct(r.b,o.max)-L,.6),end=L+W,inside=end>72;
+  const long=(r.v||"").replace(/<[^>]+>/g,"").length>16;
+  return `<div class="sb-row"><div class="sb-l">${r.l}</div><div class="sb-cell"><div class="sb-track"><span class="sb-bar sb-${r.tone||"g"}${r.dash?" sb-dash":""}" style="left:${L}%;width:${W}%"></span>${long?"":`<span class="sb-v${inside?" in":""}" style="${inside?`right:${100-end}%`:`left:${end}%`}">${r.v||""}</span>`}</div>${long?`<div class="sb-cap" style="padding-left:${Math.min(L,40)}%">${r.v}</div>`:""}</div></div>`;}).join("")}
+  <div class="sb-row sb-axis"><div class="sb-l">${o.unit||""}</div><div class="sb-track">${o.ticks.map(t=>`<span class="sb-tick" style="left:${pct(t,o.max)}%">${o.fmt?o.fmt(t):t}</span>`).join("")}</div></div></div>`;
+const V={};
+
+// ---------- Chapter 14 · Art. 12 ----------
+V.pillars=()=>fig("A voluntary act stands on three pillars. Each exempting circumstance knocks one out completely; a partial knock-out is only mitigating (Art. 13(1)).",
+ `<div class="pl-wrap">${[
+  ["Freedom","12(5) Irresistible force<br>12(6) Uncontrollable fear","t-blue"],
+  ["Intelligence","12(1) Insanity, imbecility<br>12(2)–(3) Minority (RA 9344)","t-gold"],
+  ["Intent <small>or</small> negligence","12(4) Accident (neither intent nor negligence)<br>12(7) Lawful or insuperable cause","t-red"]].map(([n,k,t])=>
+  `<div class="pl"><div class="pl-cap">${n}</div><div class="pl-col ${t}"><span></span></div><div class="pl-base">Knocked out by</div><div class="pl-k">${k}</div></div>`).join("")}</div>
+ <div class="vz-note" style="text-align:center">There is still a crime, but no criminal liability. Civil liability generally remains, except under ¶4 (accident) and ¶7 (Art. 101).</div>`);
+
+// ---------- Chapter 15 · Art. 13 ----------
+V.mitpriv=()=>fig("Homicide (reclusion temporal) as the example. An ordinary mitigating circumstance moves the penalty <b>within</b> its periods; a privileged one drops it a <b>whole degree</b>.",
+ `<div class="pd">
+  <div class="pd-deg"><div class="pd-n">Prision mayor <small>one degree lower</small></div><div class="pd-p"><span class="pd-hit t-blue">min</span><span class="t-blue">med</span><span class="t-blue">max</span></div><div class="pd-who t-blue">Privileged mitigating: minority with discernment (Art. 68), incomplete justification with a majority of requisites (Art. 69); two or more mitigating and no aggravating (Art. 64(5))</div></div>
+  <div class="pd-deg"><div class="pd-n">Reclusion temporal <small>the penalty prescribed</small></div><div class="pd-p"><span class="t-green pd-hit">min</span><span class="t-mute pd-hit">med</span><span class="t-red pd-hit">max</span></div>
+   <div class="pd-key"><span><i class="t-green"></i>One ordinary mitigating, not offset</span><span><i class="t-mute"></i>None, or offset</span><span><i class="t-red"></i>Generic aggravating, not offset</span></div></div></div>
+  <div class="vz-2" style="margin-top:10px">${box("Ordinary","Art. 13(1)–(10) generally · <b>can be offset</b> by aggravating · if not offset, the minimum period","t-green")}${box("Privileged","<b>Cannot be offset</b> · lowers the penalty by one or two degrees","t-blue")}</div>`);
+
+// ---------- Chapter 16 · Art. 14 ----------
+V.aggkinds=()=>fig("The five kinds of aggravating circumstances, by what they do to the penalty.",
+ `<div class="ak">${[
+  ["Generic","Raises the penalty to its <b>maximum period</b>, never to the next degree","Dwelling, nighttime, recidivism","Yes","t-gold"],
+  ["Specific","Aggravates only particular crimes","Treachery (crimes against persons); ignominy","—","t-gold"],
+  ["Qualifying","<b>Changes the crime's name</b> and fixes a higher penalty","Treachery in a killing → murder (Art. 248)","No","t-red"],
+  ["Inherent","Already part of the crime, so <b>not counted again</b>","Evident premeditation in robbery; abuse of confidence in qualified theft","—","t-mute"],
+  ["Special","Raises the penalty beyond the ordinary rule","Quasi-recidivism (Art. 160); habitual delinquency","No","t-blue"]].map(([k,e,x,o,t])=>
+  `<div class="ak-r ${t}"><b class="ak-k">${k}</b><div class="ak-e">${e}<small>${x}</small></div><div class="ak-o"><small>Offset by mitigating?</small>${o}</div></div>`).join("")}</div>
+  <div class="vz-note" style="text-align:center">Qualifying and aggravating circumstances must be <b>alleged in the information</b> (Rule 110, Secs. 8–9); proved but not alleged, they cannot raise the penalty.</div>`);
+
+V.nighttests=()=>fig("Nighttime, uninhabited place and band never aggravate by themselves. Any one of three tests is enough.",
+ `<div class="nt3"><div class="nt3-in">${["Nighttime","Uninhabited place","Band (4+ armed)"].map(x=>`<span class="vz-pill">${x}</span>`).join("")}</div>
+  <div class="nt3-ar">↓ aggravates only if it was ↓</div>
+  <div class="vz-3">${box("① Especially sought","The offender chose it.","t-gold")}${box("② Taken advantage of","For impunity or a surer success.","t-gold")}${box("③ It facilitated the crime","Objectively made it easier.","t-gold")}</div>
+  <div class="nt3-ar">one is enough ↓</div>
+  <div class="vz-2">${box("Aggravating","Generic; the information must allege it. Nighttime and band are usually <b>absorbed in treachery</b>.","t-red")}${box("Not aggravating","A casual encounter of two armed groups at night, fighting in the heat of anger: none sought, used or helpful.","t-green")}</div></div>`);
+
+V.treachery=()=>fig("Treachery swallows the circumstances that are part of the same treacherous means. Those with a separate basis stay outside.",
+ `<div class="tq"><div class="tq-c"><div class="tq-h">Treachery <small>(alevosía)</small></div><div class="tq-in">${["Nighttime","Abuse of superior strength","Band","Aid of armed men","Craft","Means to weaken the defense","Age and sex"].map(x=>chip(x,"t-gold")).join("")}</div></div>
+  <div class="tq-out"><div class="mono">Not absorbed</div>${["Dwelling","Evident premeditation","Nighttime sought for another purpose (e.g., to hide)"].map(x=>chip(x,"t-blue")).join("")}</div></div>
+  <div class="vz-2" style="margin-top:10px">${box("① The victim could not defend himself","At the time of the attack: surprise, a defenseless posture, a child or a sleeper.","t-red")}${box("② The means was deliberately chosen","A conscious choice, not a chance result. Sudden alone is not enough.","t-red")}</div>`);
+
+// ---------- Chapter 18 · Arts. 16–20 ----------
+V.participants=()=>fig("The treble division by <b>when</b> they act and <b>how much</b> their act mattered.",
+ `<div class="pt"><div class="pt-g pt-hd"><span></span><span>Before</span><span class="pt-cr">During the crime</span><span>After</span></div>
+  ${[["Principal","The penalty for the felony","t-red",[1,1,0],"Direct participation · inducement · indispensable cooperation"],
+     ["Accomplice","One degree lower (Art. 52)","t-gold",[1,1,0],"Previous or simultaneous acts, <b>dispensable</b>, knowing the design"],
+     ["Accessory","Two degrees lower (Art. 53)","t-blue",[0,0,1],"After the crime, knowing of it: profit · conceal · harbor (Art. 19)"]].map(([n,pen,t,c,d])=>
+   `<div class="pt-g"><div class="pt-l"><b>${n}</b><small>${pen}</small></div>${c.map((on,i)=>`<span class="pt-c ${on?t:""} ${i===1?"pt-cr":""}">${on?"●":""}</span>`).join("")}<div class="pt-d">${d}</div></div>`).join("")}</div>
+  <div class="vz-note" style="text-align:center">Accessories are never liable for light felonies (Art. 16).</div>`);
+
+V.conspacc=()=>fig("Conspirator, accomplice or mere bystander? Three questions sort them.",
+ `<div class="tblw"><table class="tb-t ca"><thead><tr><th></th><th>Conspirator</th><th>Accomplice</th><th>Mere presence</th></tr></thead><tbody>
+  <tr><td>Knows the criminal design?</td><td class="y">✓ He helped decide it</td><td class="y">✓ Learns it after the principals decide</td><td class="n">✗ Or knows but does nothing</td></tr>
+  <tr><td>Agreed that the crime be committed?</td><td class="y">✓ Decides</td><td class="m">Only concurs</td><td class="n">✗</td></tr>
+  <tr><td>Overt act?</td><td class="y">✓ Any act, even moral support by presence at the scene</td><td class="y">✓ Material or moral aid, not indispensable</td><td class="n">✗ Knowledge, approval, silence or companionship is not enough</td></tr>
+  <tr class="ca-res"><td>Liability</td><td>Principal: “the act of one is the act of all”</td><td>One degree lower</td><td>None</td></tr></tbody></table></div>
+  <div class="vz-note">In doubt between principal and accomplice, choose the milder liability (<i>Doctolero</i>).</div>`);
+
+V.accessory=()=>fig("Art. 19's three modes, and whether Art. 20's relatives are exempt for each.",
+ `<div class="ac">${[
+  ["(1) Profiting, or helping the offender profit, from the effects","Pawning the stolen earrings","no","Not exempt: greed, not affection (<i>U.S. v. Deuda</i>)"],
+  ["(2) Concealing or destroying the body, effects or instruments","Burying the body; hiding the weapon","yes","Exempt"],
+  ["(3a) Harboring or helping the principal escape: a public officer abusing his functions","Any crime except a light felony","yes","Exempt"],
+  ["(3b) Harboring or helping the principal escape: a private person","Only treason, parricide, murder, an attempt on the President's life, or a known habitual criminal","yes","Exempt"]].map(([m,x,e,t])=>
+  `<div class="ac-r"><div class="ac-m"><b>${m}</b><small>${x}</small></div><div class="ac-e ${e==="yes"?"t-green":"t-red"}"><span>${e==="yes"?"✓":"✗"} ${t}</span></div></div>`).join("")}</div>
+  <div class="vz-note">Relatives covered (Art. 20): spouse, ascendants, descendants, legitimate, natural or adopted brothers and sisters, and relatives by affinity within the same degrees. <b>Not</b> nephews or nieces.</div>`);
+
+// ---------- Chapter 19 · Art. 48 ----------
+const ico={
+ knife:`<svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 14 L30 9 L44 12 L30 15 Z" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="2" y="11" width="10" height="6" rx="2" fill="currentColor"/></svg>`,
+ gun:`<svg viewBox="0 0 48 24" aria-hidden="true"><path d="M6 6 H42 V11 H20 L17 20 H9 L12 11 H6 Z" fill="currentColor"/><circle cx="46" cy="8.5" r="1.6" fill="currentColor"/></svg>`,
+ shotgun:`<svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12 L10 9 H46 V13 H14 L8 18 Z" fill="currentColor"/>${[0,1,2,3,4].map(i=>`<circle cx="${44+i%2*2}" cy="${4+i*4}" r="1.2" fill="currentColor"/>`).join("")}</svg>`,
+ bomb:`<svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="20" cy="14" r="8" fill="currentColor"/><path d="M26 7 Q31 2 36 5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M38 2 L40 6 M42 4 L38 6 M40 1 V7" stroke="currentColor" stroke-width="1.6"/></svg>`};
+V.actcount=()=>fig("Counting acts decides compound crime versus separate crimes. Count by the weapon.",
+ `<div class="vz-grid">${[
+  ["knife","Knife, bolo, club","One blow, one act. Stabbing a second person is a new act (<i>Toling</i>). One spear thrust through two victims is one act."],
+  ["gun","Firearm","Class rule: <b>one bullet, one act</b>, even from an automatic. One bullet through two victims is a compound crime. (Reyes: one pull of a submachine-gun trigger is one act. Follow the class rule; mention the conflict.)"],
+  ["shotgun","Shotgun","Treated like an explosive in class: one shot, one act, however many pellets hit."],
+  ["bomb","Explosives","One throw or detonation, one act (the grenade in <i>Guillen</i>). Charges set off separately are separate acts."]].map(([i,w,r])=>
+  `<div class="vz-row ac2"><span class="ac2-i">${ico[i]}</span><div><b>${w}</b><div class="cd-muted" style="font-size:.86rem">${r}</div></div></div>`).join("")}</div>`);
+
+V.cxflow=()=>fig("Art. 48 as a flowchart. Complexing gives one crime, punished with the most serious penalty in its maximum period.",
+ `<div class="fl">
+  <div class="fl-q">How many acts?</div>
+  <div class="vz-2">
+   <div class="fl-col"><div class="fl-a">One act</div><div class="fl-q sm">Two or more grave or less grave felonies?</div><div class="fl-r t-gold"><b>Compound crime</b>: the grenade in a crowd (<i>Guillen</i>)</div><div class="fl-r t-mute sm">A light felony too? Not complexed; it is a separate crime.</div></div>
+   <div class="fl-col"><div class="fl-a">Two or more acts</div><div class="fl-q sm">Is one the <b>necessary means</b> of the other, both under the RPC?</div><div class="fl-r t-gold"><b>Complex crime proper</b>: falsification to commit estafa; abduction to commit rape</div>
+    <div class="fl-r t-blue sm">An <b>indispensable element</b> of the other? <b>Absorbed</b>: trespass in robbery with force upon things</div>
+    <div class="fl-r t-mute sm">Done to <b>conceal</b> the first, or one is under a special law? <b>Separate crimes</b></div></div></div>
+  <div class="fl-r t-green" style="margin-top:8px;text-align:center">Several acts from <b>one criminal resolution</b>, one victim or one property? Consider a <b>continued crime</b> (Chapter 19.4).</div></div>`);
+
+// ---------- Chapter 20 · penalties ----------
+V.penscale=()=>fig("The principal penalties drawn to scale. Notice how small everything below prision mayor is; the inset zooms into the first six years.",
+ scale({max:40,unit:"years",ticks:[0,5,10,15,20,25,30,35,40],rows:[
+  {l:"Reclusion perpetua",a:20,b:40,tone:"r",v:"20 yrs 1 day – 40 yrs"},
+  {l:"Reclusion temporal",a:12,b:20,tone:"r",v:"12 yrs 1 day – 20 yrs"},
+  {l:"Prision mayor",a:6,b:12,tone:"r",v:"6 yrs 1 day – 12 yrs"},
+  {l:"Prision correccional",a:.5,b:6,tone:"y",v:"6 mos 1 day – 6 yrs"},
+  {l:"Arresto mayor",a:1/12,b:.5,tone:"y",v:"1 mo 1 day – 6 mos"},
+  {l:"Arresto menor",a:1/365,b:30/365,tone:"g",v:"1–30 days"}]})+
+ `<div class="sb-zoom"><div class="mono">Inset · the first six years, in months</div>`+scale({max:72,unit:"months",ticks:[0,6,12,24,36,48,60,72],rows:[
+  {l:"Prision correccional",a:6,b:72,tone:"y",v:"6 mos 1 day – 6 yrs"},
+  {l:"Arresto mayor",a:1,b:6,tone:"y",v:"1 mo 1 day – 6 mos"},
+  {l:"Arresto menor",a:1/30,b:1,tone:"g",v:"1–30 days"}]})+`</div>
+ <div class="vz-note" style="text-align:center">Afflictive in red, correctional in gold, light in green (Art. 25). Destierro runs with prision correccional's duration.</div>`);
+
+V.art64={html:()=>fig("Art. 64 for a divisible penalty of three periods. Count the ordinary circumstances, then see where the penalty lands.",
+ `<div class="a64"><div class="a64-in">${[["m","Ordinary mitigating"],["a","Generic aggravating"]].map(([k,l])=>`<div class="a64-c"><span>${l}</span><div class="a64-s"><button class="cd-btn sm" data-d="${k}:-1" aria-label="Fewer">−</button><b data-v="${k}">0</b><button class="cd-btn sm" data-d="${k}:1" aria-label="More">+</button></div></div>`).join("")}</div>
+  <div class="a64-bar"><div class="a64-deg" data-lo><small>Next lower degree</small><div><span>min</span><span>med</span><span>max</span></div></div><div class="a64-deg"><small>Penalty prescribed</small><div><span data-p="0">min</span><span data-p="1">med</span><span data-p="2">max</span></div></div></div>
+  <div class="vz-out" aria-live="polite"></div></div>`),
+ init:el=>{const st={m:0,a:0};const out=el.querySelector(".vz-out");
+  const upd=()=>{el.querySelector('[data-v="m"]').textContent=st.m;el.querySelector('[data-v="a"]').textContent=st.a;
+   el.querySelectorAll("[data-p]").forEach(s=>s.className="");el.querySelector("[data-lo]").classList.remove("on");
+   let t,p=null;
+   if(st.m>=2&&st.a===0){el.querySelector("[data-lo]").classList.add("on");t="<b>Two or more mitigating and no aggravating</b>: the penalty next lower in degree, in the period the court finds proper according to their number and nature (Art. 64(5)).";}
+   else{const n=st.m-st.a;if(n===0){p=1;t=st.m?"<b>Offset</b> one for one: the <b>medium</b> period (Art. 64(4)).":"<b>No circumstances</b>: the <b>medium</b> period (Art. 64(1)).";}
+    else if(n>0){p=0;t=`<b>Mitigating only</b>${st.a?", after offsetting":""}: the <b>minimum</b> period (Art. 64(2)).${st.m>=2?" Art. 64(5) speaks of no aggravating at all, so this tool does not apply it here.":""}`;}
+    else{p=2;t=`<b>Aggravating only</b>${st.m?", after offsetting":""}: the <b>maximum</b> period (Art. 64(3)).${-n>=2?" However many remain, a generic aggravating never goes beyond the maximum period (Art. 64(6)).":""}`;}}
+   if(p!==null)el.querySelector(`[data-p="${p}"]`).className="on";out.innerHTML=t;};
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const[k,d]=b.dataset.d.split(":");st[k]=Math.max(0,Math.min(4,st[k]+ +d));upd();});upd();}};
+
+V.threefold=()=>fig("The three-fold rule (Art. 70), to scale. The convict serves the sentences one after another, up to three times the most severe, and never more than 40 years.",
+ (()=>{const max=90,rows=[["A","Four sentences: 6, 4, 4 and 2 years",[6,4,4,2],18],["B","Four sentences: 12, 10, 10 and 8 years",[12,10,10,8],36],["C","Three reclusion perpetua terms, each computed at 30 years",[30,30,30],40]];
+  return `<div class="sb tf">${rows.map(([k,l,s,cap])=>{const tot=s.reduce((a,b)=>a+b,0);let x=0;const served=Math.min(tot,cap);
+   return `<div class="tf-r"><div class="tf-l"><b>${k}</b> ${l}</div><div class="sb-track tf-t">${s.map(v=>{const seg=`<span class="tf-s" style="left:${pct(x,max)}%;width:${pct(v,max)}%">${v}</span>`;x+=v;return seg;}).join("")}<span class="tf-cap" style="left:${pct(cap,max)}%"></span><span class="tf-over" style="left:${pct(served,max)}%;width:${pct(Math.max(0,tot-served),max)}%"></span></div>
+   <div class="tf-v">Total ${tot} · cap ${cap===40&&3*s[0]>40?`3 × ${s[0]} = ${3*s[0]}, but 40 at most`:`3 × ${Math.max(...s)} = ${cap}`} · <b>serves ${served} years</b></div></div>`;}).join("")}
+   <div class="sb-axis"><div class="sb-track">${[0,10,20,30,40,50,60,70,80,90].map(t=>`<span class="sb-tick" style="left:${pct(t,max)}%">${t}</span>`).join("")}</div></div></div>
+   <div class="vz-note" style="text-align:center">Hatched: time imposed but never served. The court still sentences for every crime; Art. 70 limits only the service.</div>`;})());
+
+V.isl=()=>fig("The Indeterminate Sentence Law on homicide with no modifying circumstance, to scale.",
+ scale({max:20,unit:"years",ticks:[0,2,4,6,8,10,12,14,16,18,20],rows:[
+  {l:"Penalty prescribed",a:12,b:20,tone:"m",v:"Reclusion temporal"},
+  {l:"<b>Maximum</b> term",a:14+8/12,b:17+4/12,tone:"r",v:"RT medium: 14 yrs 8 mos 1 day – 17 yrs 4 mos"},
+  {l:"<b>Minimum</b> term",a:6,b:12,tone:"b",v:"Anywhere in prision mayor (next lower)"},
+  {l:"A valid sentence",a:8,b:14+8/12,tone:"g",v:"8 yrs 1 day to 14 yrs 8 mos 1 day"}]})+
+ `<div class="vz-note" style="text-align:center">Maximum: the penalty properly imposable after the circumstances (Art. 64). Minimum: within the penalty next lower, <b>without regard to periods</b>. Parole is possible after the minimum.</div>`);
+
+// ---------- Chapter 21 · RA 9344 ----------
+V.ages=()=>fig("RA 9344 by age at the time of the offense, to scale.",
+ scale({max:21,unit:"age",ticks:[0,3,6,9,12,15,18,21],rows:[
+  {l:"Liability",a:0,b:15,tone:"g",v:"15 or below: exempt; intervention"},
+  {l:"",a:15,b:18,tone:"y",v:"Over 15, under 18"},
+  {l:"",a:18,b:21,tone:"r",v:"Adult"},
+  {l:"RA 10630",a:12,b:15,tone:"b",v:"Over 12 to 15, serious crime: still exempt; Bahay Pag-asa"},
+  {l:"Suspended sentence",a:15,b:18,tone:"y",v:"With discernment: Sec. 38"},
+  {l:"",a:18,b:21,tone:"y",dash:1,v:"May be extended to 21 (Sec. 40)"}]})+
+ `<div class="vz-note" style="text-align:center">Over 15 and under 18: exempt <b>unless</b> he acted with discernment; then diversion or trial, with minority as a privileged mitigating circumstance. Civil liability is never exempted.</div>`);
+
+// ---------- Chapter 24 · extinction ----------
+V.bayotas=()=>fig("<i>Bayotas</i> as a flowchart: when the accused dies decides what survives.",
+ `<div class="fl"><div class="fl-q">When did the accused die?</div><div class="vz-2">
+  <div class="fl-col"><div class="fl-a">Before final judgment <small>(including pending appeal)</small></div>
+   <div class="fl-r t-red">Criminal liability <b>and</b> civil liability <b>ex delicto</b> are extinguished. <i>Mors omnia solvit.</i></div>
+   <div class="fl-q sm">Can the claim also rest on law, contract, quasi-contract or quasi-delict?</div>
+   <div class="vz-2"><div class="fl-r t-green sm"><b>Yes</b>: a separate civil action against the executor or administrator, or the estate. If the civil action was filed with the criminal case, prescription stopped running while it was pending.</div><div class="fl-r t-mute sm"><b>No</b>: the claim ends.</div></div></div>
+  <div class="fl-col"><div class="fl-a">After final judgment</div>
+   <div class="fl-r t-gold">Personal penalties end (imprisonment, disqualification).</div>
+   <div class="fl-r t-blue">Pecuniary penalties and civil liability <b>survive</b>, charged against the estate (Art. 108).</div></div></div></div>`);
+
+V.prescribe=()=>fig("Prescription to scale. The crime looks at the penalty the law <b>prescribes</b> (Art. 90); the penalty looks at the penalty actually <b>imposed</b> (Art. 92).",
+ `<div class="vz-2 ps">`+`<div><div class="mono ps-h">Crimes (Art. 90)</div>`+scale({max:20,unit:"years",ticks:[0,5,10,15,20],rows:[
+  {l:"Death, RP, RT",a:0,b:20,tone:"r",v:"20 yrs"},{l:"Other afflictive",a:0,b:15,tone:"r",v:"15 yrs"},{l:"Correctional",a:0,b:10,tone:"y",v:"10 yrs"},{l:"Arresto mayor",a:0,b:5,tone:"y",v:"5 yrs"},
+  {l:"Libel",a:0,b:1,tone:"b",v:"1 yr"},{l:"Oral defamation",a:0,b:.5,tone:"b",v:"6 mos"},{l:"Light offenses",a:0,b:2/12,tone:"g",v:"2 mos"}]})+`</div>`+
+ `<div><div class="mono ps-h">Penalties (Art. 92)</div>`+scale({max:20,unit:"years",ticks:[0,5,10,15,20],rows:[
+  {l:"Death, RP",a:0,b:20,tone:"r",v:"20 yrs"},{l:"Other afflictive",a:0,b:15,tone:"r",v:"15 yrs"},{l:"Correctional",a:0,b:10,tone:"y",v:"10 yrs"},{l:"Arresto mayor",a:0,b:5,tone:"y",v:"5 yrs"},{l:"Light",a:0,b:1,tone:"g",v:"1 yr"}]})+`</div></div>
+ <div class="vz-note">Watch reclusion temporal: as a <b>crime</b> it prescribes in 20 years; as a <b>penalty</b> it is “other afflictive,” 15 years. Light offenses take 2 months; light penalties take 1 year.</div>`);
+
+V.gcta=()=>fig("Good conduct time allowance for each month of good behavior (Art. 97, as amended by RA 10592), to scale against a 30-day month.",
+ scale({max:45,unit:"days",ticks:[0,5,10,15,20,25,30,35,40,45],rows:[
+  {l:"Years 1–2",a:0,b:20,tone:"g",v:"20 days"},{l:"Years 3–5",a:0,b:23,tone:"g",v:"23 days"},{l:"Years 6–10",a:0,b:25,tone:"g",v:"25 days"},{l:"Year 11 onward",a:0,b:30,tone:"g",v:"30 days"},
+  {l:"Study, teaching, mentoring",a:0,b:15,tone:"b",v:"+15 days, at any time"}]})+
+ `<div class="vz-note" style="text-align:center">Ten years of good behavior earn 2 × 240 + 3 × 276 + 5 × 300 = <b>2,808 days</b> (about 7.7 years), before any study credit. Once granted, the allowance cannot be revoked (Art. 99).</div>`);
+
+// ---------- Chapter 25 · civil liability ----------
+V.art103=()=>fig("Two roads to the employer. Art. 103 runs through the employee's crime; Art. 2180 runs through the employer's own negligence.",
+ `<div class="vz-2">${box("Art. 103 · subsidiary",`<ol class="rd"><li>Employer in an <b>industry</b></li><li>Employee commits a felony <b>in the discharge of his duties</b></li><li>Employee <b>convicted</b></li><li>Employee <b>insolvent</b> (writ returned unsatisfied)</li></ol><div class="rd-end">Employer pays the full amount, in the criminal case. <b>No diligence defense.</b></div>`,"t-gold")}
+ ${box("Art. 2180 · primary",`<ol class="rd"><li>Employee's negligent act causes damage</li><li>Presumed negligence of the employer in selecting or supervising</li><li>Separate civil action (quasi-delict)</li></ol><div class="rd-end">Employer pays directly. <b>Diligence of a good father of a family is a complete defense.</b></div>`,"t-blue")}</div>
+ <div class="vz-note" style="text-align:center">The offended party may take either road, but cannot recover twice.</div>`);
+
+V.whopays=()=>fig("Who pays, and in what order (Arts. 109–110).",
+ `<div class="wp">${[["Principals","Largest quota",88,"t-red"],["Accomplices","Smaller quota",60,"t-gold"],["Accessories","Smallest quota",36,"t-blue"]].map(([n,q,h,t],i)=>
+  `<div class="wp-c"><div class="wp-b ${t}" style="height:${h}px"><span>${q}</span></div><b>${n}</b><small>solidary within the class</small><div class="wp-o">${i+1}</div></div>`).join("")}</div>
+  <div class="vz-note" style="text-align:center">If a class cannot pay its quota, the others answer <b>subsidiarily</b>, in order: first the principals' property, then the accomplices', lastly the accessories'. Whoever pays more than his share may recover from the rest.</div>`);
+
+return V;})());
 </script>
 <script>(function(){
 "use strict";
