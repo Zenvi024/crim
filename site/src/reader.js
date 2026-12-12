@@ -288,7 +288,7 @@ function drawPen(){
   if(!pen){dock.classList.remove("open");dock.innerHTML=`<button class="hl-fab" data-dk="on" aria-pressed="false" title="Highlighter mode (H): anything you select is highlighted at once">${ICON.pen}<span>Highlighter</span><kbd class="hl-kbd">H</kbd></button>`;return;}
   dock.classList.add("open");
   dock.innerHTML=`<span class="hl-dk-l" title="Highlighter mode is on">${ICON.pen}</span><span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===penTool?" last":""}" data-dk="c:${c}" aria-pressed="${c===penTool}" aria-label="${esc(n)} (${i+1})" title="${esc(n)} (${i+1})"><span class="hl-k">${i+1}</span></button>`).join("")}</span>
-   <span class="hl-sep"></span><button class="hl-dk-er${penTool==="x"?" on":""}" data-dk="x" aria-pressed="${penTool==="x"}" title="Eraser (E): drag across highlighted text to erase it">${ICON.er}<span>Erase</span><kbd class="hl-kbd">E</kbd></button>
+   <span class="hl-sep"></span><button class="hl-dk-er${penTool==="x"?" on":""}" data-dk="x" aria-pressed="${penTool==="x"}" title="Eraser (E): drag across highlighted text to erase it, or tap a highlight to remove it">${ICON.er}<span>Erase</span><kbd class="hl-kbd">E</kbd></button>
    <button class="hl-pen-x" data-dk="off" title="Leave highlighter mode (Esc)">Done<kbd class="hl-kbd">Esc</kbd></button>`;
 }
 function setTool(t){penTool=t;store.set("penTool",t);if(t!=="x"){hlLast=t;store.set("hlLast",t);}drawPen();}
@@ -430,6 +430,7 @@ pop.addEventListener("click",e=>{
 document.addEventListener("click",e=>{
   if(e.target.closest(".hl-pop,.hl-bar,.hl-dock,.hl-toast,.cm-rail"))return;
   const m=e.target.closest("main.v-review mark.hl");const s=getSelection();
+  if(m&&pen&&penTool==="x"){if(!pop.hidden)hidePop();if(!s||s.isCollapsed)hlRemove(m.dataset.hl);return;} // eraser: a tap removes the highlight, no pop-up
   if(m&&(!s||s.isCollapsed)){const id=m.dataset.hl,h=HL[id];
     if(h&&h.note&&cmWide()&&$("main .cm-rail")){if(!pop.hidden)hidePop();cmSetActive(id);return;}
     openHLPop(id);return;}
