@@ -213,6 +213,8 @@ V.today=m=>{
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
   <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">12 questions (10 problems + 2 objective) · ~15 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
+  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">One PDF per chapter, for paper review</b></div><button class="cd-btn pri" data-cramk="all">All topics</button></div>
+  <div style="margin-top:8px">${TOPICS.map(t=>`<button class="cd-chip" data-cramk="${t.k}">${t.num} · ${esc(t.n.split(" · ")[0])}</button>`).join("")}</div></div>
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
   <h2 class="sec-h">How to use this desk</h2>
@@ -228,7 +230,7 @@ V.today=m=>{
   $("#start",m).onclick=()=>drill(buildRound(all,25),"Session","today",all);
   m.addEventListener("click",e=>{const u=e.target.closest("[data-unbury]");if(u){buried={};save();go(tab);}});
   m.onchange=e=>{const k=e.target.closest("[data-kit]");if(k){kit[k.dataset.kit]=k.checked;store.set("kit",kit);}};
-  m.onclick=e=>{const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
+  m.onclick=e=>{const ck=e.target.closest("[data-cramk]");if(ck)return go("cram",ck.dataset.cramk);const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
 };
 
 // ---------- REVIEWER (textbook) ----------
@@ -243,7 +245,7 @@ V.review=(m,arg)=>{
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
     <p class="tb-lead">${linkCases(T.lead)}</p>
     ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
-    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><span class="cd-muted" data-rccount></span></div></header>
+    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><button class="cd-btn sm ghost" data-cram title="One printable page set for this chapter">Cram sheet</button><span class="cd-muted" data-rccount></span></div></header>
    ${T.sec.map(secHTML).join("")}
    ${T.end.length?`<section class="tb-sec tb-review" id="review"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>
@@ -254,6 +256,7 @@ V.review=(m,arg)=>{
     const c=e.target.closest("[data-ch]");if(c){go("review",{ch:c.dataset.ch});return;}
     const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=j.dataset.jump==="__end"?$("#review",m):$("#sec-"+j.dataset.jump,m);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
     const r=e.target.closest("[data-read]");if(r){const id=r.dataset.read;read[id]=!read[id];save();r.classList.toggle("done",!!read[id]);r.textContent=read[id]?"✓ Read":"Mark section read";const a=$(`[data-jump="${id}"]`,m);if(a)a.classList.toggle("rd",!!read[id]);const q=chProg(T);$(".tb-ch-tools .pg i",m).style.width=q.p*100+"%";$(".tb-ch-tools span",m).textContent=`${q.r}/${q.n} read`;if(read[id]){const nx=r.closest(".tb-sec").nextElementSibling;}return;}
+    if(e.target.closest("[data-cram]")){go("cram",key);return;}
     if(e.target.closest("[data-recallbtn]")){setRecall(!recall);return;}
     if(e.target.closest("[data-reblur]")){$$(".rc.show",m).forEach(x=>x.classList.remove("show"));return;}
   };
@@ -379,6 +382,45 @@ CASES.forEach(c=>IDX.push({k:"Case",t:c.n,x:strip([c.h,(PICS[c.id]||[])[1]||"",c
 MAXIMS.forEach(x=>IDX.push({k:"Latin",t:strip(x.la),x:strip(x.lit+" "+x.m+" "+x.app),go:()=>go("review",{ch:"latin"})}));
 ELEMENTS.forEach(L=>IDX.push({k:"Elements",t:L.n,x:strip(L.i.join(" · ")),go:()=>go("codal")}));
 ESSAYS.forEach(e=>IDX.push({k:"Samplex",t:e.set+" · "+e.src,x:strip(e.q+" "+e.a),go:()=>go("samplex",e.id)}));
+
+// ---------- CRAM SHEETS (printable; PDFs are pre-rendered into cram/ by tools/cram_pdf.js) ----------
+const CRAM_KINDS=new Set(["cov","key","trap","dist","mt","tbl"]);
+const cramFile=T=>`cram/${/^\d+$/.test(T.num)?String(T.num).padStart(2,"0"):T.num}-${T.k}.pdf`;
+const cramName=T=>`Crim 1 cram sheet - ${T.num} ${T.n.replace(/[·:\/\\?*"<>|]+/g,"-")}.pdf`.replace(/\s+/g," ");
+function cramBlock(b){
+  if(b.k==="req")return `<div class="cr-req"><b>${b.t}</b><ol>${b.items.map(([n])=>`<li>${n}</li>`).join("")}</ol></div>`;
+  if(b.k==="viz")return /^sc_/.test(b.id)?"":vizHTML(b.id);
+  return CRAM_KINDS.has(b.k)?block(b):"";
+}
+function cramChapter(T){
+  const secs=T.sec.map((s,i)=>{const body=s.b.map(cramBlock).join(""),cs=s.b.filter(b=>b.k==="case"&&CASE[b.id]);
+    if(!body&&!cs.length)return"";
+    return `<section class="cr-sec"><h3><span>${T.num}.${i+1}</span>${esc(s.t)}</h3>${body}${cs.length?`<ul class="cr-cases">${cs.map(b=>`<li><b>${esc(CASE[b.id].n.replace(/\s*\(extra[^)]*\)$/,""))}</b>${b.why?`: ${b.why}`:""}</li>`).join("")}</ul>`:""}</section>`;}).join("");
+  const ex=T.end.filter(b=>b.k==="exam"),es=(window.ESSAYS||[]).filter(e=>e.c&&e.t[0]===T.k);
+  return `<article class="cr-ch"><header class="cr-h"><div class="cr-k">Crim 1 cram sheet · Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="cr-s">${esc(T.s)}</div></header>
+   ${ex.length?`<section class="cr-sec cr-lines"><h3>On the exam, write</h3><ul>${ex.map(b=>`<li>${b.x}</li>`).join("")}</ul></section>`:""}
+   ${secs}
+   ${es.length?`<section class="cr-sec cr-lines"><h3>Practice problems on this chapter, in one line</h3><ul>${es.map(e=>`<li><b>${esc(e.set)}</b>: ${e.c}</li>`).join("")}</ul></section>`:""}</article>`;
+}
+V.cram=(m,key)=>{
+  key=key||store.get("cramKey","all");if(key!=="all"&&!TOPIC[key])key="all";store.set("cramKey",key);
+  const T=key==="all"?null:TOPIC[key],file=T?cramFile(T):"cram/00-all-topics.pdf",fname=T?cramName(T):"Crim 1 cram sheets - all topics.pdf";
+  m.innerHTML=`<div class="cr-bar"><button class="cd-btn sm" data-back>← ${T?"Back to the chapter":"Today"}</button>
+   <select class="cd-in cr-sel" aria-label="Chapter">${[["all","All topics (one PDF)"],...TOPICS.map(t=>[t.k,t.num+" · "+t.n])].map(([k,l])=>`<option value="${k}" ${k===key?"selected":""}>${esc(l)}</option>`).join("")}</select>
+   <button class="cd-btn sm pri" data-pdf style="display:none">Download PDF</button><a class="cd-btn sm" href="${file}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn sm ghost" data-print>Print</button><span class="cd-muted cr-msg" role="status"></span></div>
+   <p class="cd-muted cr-note">Key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and the “on the exam, write” lines, nothing else. Built for A4 paper.</p>
+   <div class="cram">${linkCases((T?[T]:TOPICS).map(cramChapter).join(""))}</div>`;
+  $$("[data-viz]",m).forEach(el=>{const v=VIZ[el.dataset.viz];if(v&&v.init)v.init(el);});
+  const msg=$(".cr-msg",m);let blob=null;
+  const getBlob=async()=>{if(blob)return blob;try{const r=await fetch(file);if(r.ok)blob=await r.blob();}catch(e){}return blob;};
+  getBlob();
+  (async()=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(e){}
+    const btn=$("[data-pdf]",m);if(!d||!btn)return;btn.style.display="";
+    btn.onclick=async()=>{msg.textContent="";const b=await getBlob();if(!b){msg.textContent="The PDF isn't reachable here. Use Print, then Save as PDF.";return;}
+      try{await d.save({filename:fname,data:b});msg.textContent="Saved.";}catch(e){if(!e||e.code!=="declined")msg.textContent="Couldn't save it here. Try Open PDF or Print.";}};})();
+  m.onchange=e=>{if(e.target.matches(".cr-sel"))go("cram",e.target.value);};
+  m.onclick=e=>{if(e.target.closest("[data-back]")){T?go("review",{ch:T.k}):go("today");return;}if(e.target.closest("[data-print]"))window.print();};
+};
 V.search=(m,q)=>{
   q=(q||"").trim();const words=q.toLowerCase().split(/\s+/).filter(Boolean);
   const mine=words.length?Object.values(HL).filter(h=>words.every(w=>(h.text+" "+h.note).toLowerCase().includes(w))).map(h=>({k:"My note",t:secLabel(h.sec),x:(h.note?h.note+" · ":"")+"“"+h.text+"”",go:()=>SEC_OF[h.sec]?openSec(h.sec,h.id):go("notes")})):[];
@@ -397,5 +439,6 @@ V.search=(m,q)=>{
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter"){clearTimeout(st);go("search",sIn.value);}};
 const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);
-go(V[tab]&&tab!=="search"?tab:"today");
+const ch0=/^#cram=([\w-]+)$/.exec(location.hash);
+if(ch0)go("cram",ch0[1]);else go(V[tab]&&tab!=="search"?tab:"today");
 })();

@@ -501,7 +501,7 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
 .yn-y{background:var(--pri-s);color:var(--pri)}.yn-n{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink2)}
 .tb-mt-n{font-size:.86rem;line-height:1.55;color:var(--ink2);padding:10px 16px 12px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--gold-s) 40%,var(--card))}
 .tb-mt-nl{font:700 .68rem "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:8px}
-@media (max-width:700px){
+@media screen and (max-width:700px){
  .tb-mt{border-radius:10px;margin:16px 0}.tb-mt-h{padding:10px 12px}
  .tb-mt .tblw{overflow:visible}
  table.mt-t,.mt-t tbody,.mt-t tr,.mt-t td,.mt-t th{display:block;width:auto}
@@ -521,6 +521,41 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
 .tb-cy{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
 .tb-cy .ans{color:var(--ink);font-weight:400;line-height:1.5}
 .c-cov{background:var(--card);border-style:dashed;border-color:var(--ink2)}.c-cov .tb-call-t{color:var(--ink2)}
+
+/* ── Cram sheets ── */
+.cr-bar a.cd-btn{text-decoration:none}
+.cr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cr-sel{width:auto;max-width:100%;padding:6px 10px}
+.cr-note{font-size:.85rem;margin:8px 0 14px}
+.cram{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-size:.93rem;line-height:1.5;max-width:900px}
+.cr-ch+.cr-ch{margin-top:30px;padding-top:22px;border-top:2px solid var(--line)}
+.cr-h{border-bottom:2px solid var(--pri);padding-bottom:8px;margin-bottom:10px}
+.cr-k{font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.cr-h h2{margin:2px 0 0;font-size:1.35rem;line-height:1.2}.cr-s{color:var(--ink2);font-size:.88rem}
+.cr-sec{margin:14px 0 0}
+.cr-sec h3{font:700 .98rem/1.3 "Libre Franklin";margin:0 0 6px;color:var(--ink)}
+.cr-sec h3 span{color:var(--pri);font:600 .78rem "IBM Plex Mono",monospace;margin-right:7px}
+.cram .tb-call{margin:6px 0;padding:8px 11px;font-size:1em}.cram .tb-call-t{font-size:1em;margin-bottom:2px}.cram .tb-mt-t{font-size:1.05em}.cram .tb-mt-n{font-size:.95em}.cram .tb-exam{font-size:1em}.cram .tb-mt{margin:8px 0}.cram .tblw{margin:8px 0}.cram .vz-wrap{margin:8px 0}
+.cr-req{margin:6px 0;padding:6px 11px;border-left:3px solid var(--pri);background:var(--pri-ss);border-radius:0 8px 8px 0}
+.cr-req ol{margin:3px 0 0;padding-left:20px}.cr-req li{margin:1px 0}
+.cr-cases{margin:6px 0 0;padding-left:18px;font-size:.9em}.cr-cases li{margin:2px 0}
+.cr-lines ul{margin:4px 0 0;padding-left:18px}.cr-lines li{margin:3px 0}
+.cr-card .cd-chip{margin:3px 4px 0 0}
+@media print{
+ @page{size:A4;margin:11mm}
+ html:not(#_),html[data-theme]:not(#_){--bg:#f5f3ec;--paper:#fffdf7;--card:#fffdf7;--ink:#1c2620;--ink2:#3a463f;--mute:#66736b;--line:#e2ddcf;--pri:#1f6b4c;--pri2:#2d8a63;--pri-s:#e4f1e9;--pri-ss:#f1f8f3;--gold:#9a6a06;--gold-s:#fdf3d8;--red:#a63d32;--red-s:#fbe9e5;--blue:#2b5f9e;--blue-s:#e8eff9;--mark:#d6f0df;--hl-y:#fde68a;--hl-g:#bbf0cf;--hl-b:#c4dcfb;--hl-p:#f9cde3;--shadow:0 1px 2px rgba(20,40,30,.05),0 6px 20px rgba(20,40,30,.06);--r:14px;--serif:"Source Serif 4","Spectral",Georgia,serif}
+ html,body{background:#fff !important}
+ body>*:not(main),.cr-bar,.cr-note{display:none !important}
+ main{max-width:none !important;margin:0 !important;padding:0 !important}
+ .cram{border:0;border-radius:0;padding:0;max-width:none;font-size:8.6pt;line-height:1.42;background:#fff}
+ .cr-ch{break-before:page;margin:0 !important;padding:0 !important;border:0 !important}.cr-ch:first-child{break-before:auto}
+ .cr-h h2{font-size:15pt}.cr-sec{margin-top:9px}.cr-sec h3{font-size:9.6pt;break-after:avoid}
+ .cram .tb-call,.cram .cr-req,.cram tr,.cram .vz-wrap,.cr-cases li,.cr-lines li,.cram .tb-mt-h{break-inside:avoid}
+ .cram .tb-mt{box-shadow:none;break-inside:auto}.cram table.tb-t{font-size:7.8pt}.cram .mt-t th,.cram .mt-t td{padding:5px 8px}
+ .cram .tb-call{padding:5px 9px}
+ .cram .vz-wrap{zoom:.72;margin:4px 0}
+ .cram .cr-ch>header+.cr-sec,.cram .cr-sec{orphans:3;widows:3}
+ .cram *{box-shadow:none !important}
+}
 </style>
 </head>
 <body>
@@ -3268,7 +3303,7 @@ add("cx-1","end",MT("Compound, complex, special complex, continued, and separate
  ["Special complex crime","Two or more","The <b>law itself</b> combines the crimes into one, with one penalty","The single penalty the law fixes; Art. 48 does not apply","Robbery with homicide; rape with homicide (Art. 266-B); kidnapping with murder"],
  ["Continued crime (delito continuado)","A series","Plurality of acts, <b>one criminal resolution</b>, and one penal provision violated","One penalty for one crime; no rule requires the maximum period","Stealing two fighting cocks of different owners in one taking (<i>De Leon</i>)"],
  ["Separate crimes","Two or more","Distinct acts with <b>distinct intents</b>: nothing joins them","One penalty per crime (subject to Art. 70)","Stabbing different passengers one after another (<i>Toling</i>)"]]));
-add("cx-2","end",K("Counting acts: the rules in one place","<b>Automatic firearm:</b> each bullet that hits a victim is a separate act, so separate crimes, even with one pull of the trigger (<i>Desierto</i>). <b>Grenade or single detonation:</b> one act, so a compound crime. <b>Shotgun:</b> one shot, one act. <b>Several gunmen, several shots:</b> separate crimes (<i>Valdez</i>). <b>Reckless imprudence:</b> one negligent act is a <b>single quasi-offense</b>, whatever its consequences, and it cannot be split into separate charges (<i>Ivler v. Modesto-San Pedro</i>)."));
+add("cx-2","end",K("Reckless imprudence: one quasi-offense","One negligent act is a <b>single quasi-offense</b>, whatever its consequences (deaths, injuries, damage to property), and it cannot be split into separate charges (<i>Ivler v. Modesto-San Pedro</i>)."));
 cy("cx-1",[
  ["If a complex crime involves two felonies, are there two crimes?","No. In law there is only one crime, because there is a single criminal intent (one act, or one offense as a necessary means for another). Art. 48 imposes the penalty of the gravest crime, in its maximum period, which favors the accused compared with serving separate penalties."],
  ["What happens to light felonies produced by the same act?","They are not complexed under Art. 48. They are either charged separately or, if inherent, absorbed."]]);
@@ -7242,6 +7277,8 @@ V.today=m=>{
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
   <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">12 questions (10 problems + 2 objective) · ~15 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
+  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">One PDF per chapter, for paper review</b></div><button class="cd-btn pri" data-cramk="all">All topics</button></div>
+  <div style="margin-top:8px">${TOPICS.map(t=>`<button class="cd-chip" data-cramk="${t.k}">${t.num} · ${esc(t.n.split(" · ")[0])}</button>`).join("")}</div></div>
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
   <h2 class="sec-h">How to use this desk</h2>
@@ -7257,7 +7294,7 @@ V.today=m=>{
   $("#start",m).onclick=()=>drill(buildRound(all,25),"Session","today",all);
   m.addEventListener("click",e=>{const u=e.target.closest("[data-unbury]");if(u){buried={};save();go(tab);}});
   m.onchange=e=>{const k=e.target.closest("[data-kit]");if(k){kit[k.dataset.kit]=k.checked;store.set("kit",kit);}};
-  m.onclick=e=>{const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
+  m.onclick=e=>{const ck=e.target.closest("[data-cramk]");if(ck)return go("cram",ck.dataset.cramk);const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
 };
 
 // ---------- REVIEWER (textbook) ----------
@@ -7272,7 +7309,7 @@ V.review=(m,arg)=>{
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
     <p class="tb-lead">${linkCases(T.lead)}</p>
     ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
-    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><span class="cd-muted" data-rccount></span></div></header>
+    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><button class="cd-btn sm ghost" data-cram title="One printable page set for this chapter">Cram sheet</button><span class="cd-muted" data-rccount></span></div></header>
    ${T.sec.map(secHTML).join("")}
    ${T.end.length?`<section class="tb-sec tb-review" id="review"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>
@@ -7283,6 +7320,7 @@ V.review=(m,arg)=>{
     const c=e.target.closest("[data-ch]");if(c){go("review",{ch:c.dataset.ch});return;}
     const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=j.dataset.jump==="__end"?$("#review",m):$("#sec-"+j.dataset.jump,m);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
     const r=e.target.closest("[data-read]");if(r){const id=r.dataset.read;read[id]=!read[id];save();r.classList.toggle("done",!!read[id]);r.textContent=read[id]?"✓ Read":"Mark section read";const a=$(`[data-jump="${id}"]`,m);if(a)a.classList.toggle("rd",!!read[id]);const q=chProg(T);$(".tb-ch-tools .pg i",m).style.width=q.p*100+"%";$(".tb-ch-tools span",m).textContent=`${q.r}/${q.n} read`;if(read[id]){const nx=r.closest(".tb-sec").nextElementSibling;}return;}
+    if(e.target.closest("[data-cram]")){go("cram",key);return;}
     if(e.target.closest("[data-recallbtn]")){setRecall(!recall);return;}
     if(e.target.closest("[data-reblur]")){$$(".rc.show",m).forEach(x=>x.classList.remove("show"));return;}
   };
@@ -7408,6 +7446,45 @@ CASES.forEach(c=>IDX.push({k:"Case",t:c.n,x:strip([c.h,(PICS[c.id]||[])[1]||"",c
 MAXIMS.forEach(x=>IDX.push({k:"Latin",t:strip(x.la),x:strip(x.lit+" "+x.m+" "+x.app),go:()=>go("review",{ch:"latin"})}));
 ELEMENTS.forEach(L=>IDX.push({k:"Elements",t:L.n,x:strip(L.i.join(" · ")),go:()=>go("codal")}));
 ESSAYS.forEach(e=>IDX.push({k:"Samplex",t:e.set+" · "+e.src,x:strip(e.q+" "+e.a),go:()=>go("samplex",e.id)}));
+
+// ---------- CRAM SHEETS (printable; PDFs are pre-rendered into cram/ by tools/cram_pdf.js) ----------
+const CRAM_KINDS=new Set(["cov","key","trap","dist","mt","tbl"]);
+const cramFile=T=>`cram/${/^\d+$/.test(T.num)?String(T.num).padStart(2,"0"):T.num}-${T.k}.pdf`;
+const cramName=T=>`Crim 1 cram sheet - ${T.num} ${T.n.replace(/[·:\/\\?*"<>|]+/g,"-")}.pdf`.replace(/\s+/g," ");
+function cramBlock(b){
+  if(b.k==="req")return `<div class="cr-req"><b>${b.t}</b><ol>${b.items.map(([n])=>`<li>${n}</li>`).join("")}</ol></div>`;
+  if(b.k==="viz")return /^sc_/.test(b.id)?"":vizHTML(b.id);
+  return CRAM_KINDS.has(b.k)?block(b):"";
+}
+function cramChapter(T){
+  const secs=T.sec.map((s,i)=>{const body=s.b.map(cramBlock).join(""),cs=s.b.filter(b=>b.k==="case"&&CASE[b.id]);
+    if(!body&&!cs.length)return"";
+    return `<section class="cr-sec"><h3><span>${T.num}.${i+1}</span>${esc(s.t)}</h3>${body}${cs.length?`<ul class="cr-cases">${cs.map(b=>`<li><b>${esc(CASE[b.id].n.replace(/\s*\(extra[^)]*\)$/,""))}</b>${b.why?`: ${b.why}`:""}</li>`).join("")}</ul>`:""}</section>`;}).join("");
+  const ex=T.end.filter(b=>b.k==="exam"),es=(window.ESSAYS||[]).filter(e=>e.c&&e.t[0]===T.k);
+  return `<article class="cr-ch"><header class="cr-h"><div class="cr-k">Crim 1 cram sheet · Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="cr-s">${esc(T.s)}</div></header>
+   ${ex.length?`<section class="cr-sec cr-lines"><h3>On the exam, write</h3><ul>${ex.map(b=>`<li>${b.x}</li>`).join("")}</ul></section>`:""}
+   ${secs}
+   ${es.length?`<section class="cr-sec cr-lines"><h3>Practice problems on this chapter, in one line</h3><ul>${es.map(e=>`<li><b>${esc(e.set)}</b>: ${e.c}</li>`).join("")}</ul></section>`:""}</article>`;
+}
+V.cram=(m,key)=>{
+  key=key||store.get("cramKey","all");if(key!=="all"&&!TOPIC[key])key="all";store.set("cramKey",key);
+  const T=key==="all"?null:TOPIC[key],file=T?cramFile(T):"cram/00-all-topics.pdf",fname=T?cramName(T):"Crim 1 cram sheets - all topics.pdf";
+  m.innerHTML=`<div class="cr-bar"><button class="cd-btn sm" data-back>← ${T?"Back to the chapter":"Today"}</button>
+   <select class="cd-in cr-sel" aria-label="Chapter">${[["all","All topics (one PDF)"],...TOPICS.map(t=>[t.k,t.num+" · "+t.n])].map(([k,l])=>`<option value="${k}" ${k===key?"selected":""}>${esc(l)}</option>`).join("")}</select>
+   <button class="cd-btn sm pri" data-pdf style="display:none">Download PDF</button><a class="cd-btn sm" href="${file}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn sm ghost" data-print>Print</button><span class="cd-muted cr-msg" role="status"></span></div>
+   <p class="cd-muted cr-note">Key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and the “on the exam, write” lines, nothing else. Built for A4 paper.</p>
+   <div class="cram">${linkCases((T?[T]:TOPICS).map(cramChapter).join(""))}</div>`;
+  $$("[data-viz]",m).forEach(el=>{const v=VIZ[el.dataset.viz];if(v&&v.init)v.init(el);});
+  const msg=$(".cr-msg",m);let blob=null;
+  const getBlob=async()=>{if(blob)return blob;try{const r=await fetch(file);if(r.ok)blob=await r.blob();}catch(e){}return blob;};
+  getBlob();
+  (async()=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(e){}
+    const btn=$("[data-pdf]",m);if(!d||!btn)return;btn.style.display="";
+    btn.onclick=async()=>{msg.textContent="";const b=await getBlob();if(!b){msg.textContent="The PDF isn't reachable here. Use Print, then Save as PDF.";return;}
+      try{await d.save({filename:fname,data:b});msg.textContent="Saved.";}catch(e){if(!e||e.code!=="declined")msg.textContent="Couldn't save it here. Try Open PDF or Print.";}};})();
+  m.onchange=e=>{if(e.target.matches(".cr-sel"))go("cram",e.target.value);};
+  m.onclick=e=>{if(e.target.closest("[data-back]")){T?go("review",{ch:T.k}):go("today");return;}if(e.target.closest("[data-print]"))window.print();};
+};
 V.search=(m,q)=>{
   q=(q||"").trim();const words=q.toLowerCase().split(/\s+/).filter(Boolean);
   const mine=words.length?Object.values(HL).filter(h=>words.every(w=>(h.text+" "+h.note).toLowerCase().includes(w))).map(h=>({k:"My note",t:secLabel(h.sec),x:(h.note?h.note+" · ":"")+"“"+h.text+"”",go:()=>SEC_OF[h.sec]?openSec(h.sec,h.id):go("notes")})):[];
@@ -8131,7 +8208,8 @@ document.addEventListener("keydown",e=>{
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter"){clearTimeout(st);go("search",sIn.value);}};
 const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);
-go(V[tab]&&tab!=="search"?tab:"today");
+const ch0=/^#cram=([\w-]+)$/.exec(location.hash);
+if(ch0)go("cram",ch0[1]);else go(V[tab]&&tab!=="search"?tab:"today");
 })();
 </script>
 </body>

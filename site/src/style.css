@@ -491,7 +491,7 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
 .yn-y{background:var(--pri-s);color:var(--pri)}.yn-n{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink2)}
 .tb-mt-n{font-size:.86rem;line-height:1.55;color:var(--ink2);padding:10px 16px 12px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--gold-s) 40%,var(--card))}
 .tb-mt-nl{font:700 .68rem "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:8px}
-@media (max-width:700px){
+@media screen and (max-width:700px){
  .tb-mt{border-radius:10px;margin:16px 0}.tb-mt-h{padding:10px 12px}
  .tb-mt .tblw{overflow:visible}
  table.mt-t,.mt-t tbody,.mt-t tr,.mt-t td,.mt-t th{display:block;width:auto}
@@ -511,3 +511,38 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
 .tb-cy{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
 .tb-cy .ans{color:var(--ink);font-weight:400;line-height:1.5}
 .c-cov{background:var(--card);border-style:dashed;border-color:var(--ink2)}.c-cov .tb-call-t{color:var(--ink2)}
+
+/* ── Cram sheets ── */
+.cr-bar a.cd-btn{text-decoration:none}
+.cr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cr-sel{width:auto;max-width:100%;padding:6px 10px}
+.cr-note{font-size:.85rem;margin:8px 0 14px}
+.cram{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-size:.93rem;line-height:1.5;max-width:900px}
+.cr-ch+.cr-ch{margin-top:30px;padding-top:22px;border-top:2px solid var(--line)}
+.cr-h{border-bottom:2px solid var(--pri);padding-bottom:8px;margin-bottom:10px}
+.cr-k{font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.cr-h h2{margin:2px 0 0;font-size:1.35rem;line-height:1.2}.cr-s{color:var(--ink2);font-size:.88rem}
+.cr-sec{margin:14px 0 0}
+.cr-sec h3{font:700 .98rem/1.3 "Libre Franklin";margin:0 0 6px;color:var(--ink)}
+.cr-sec h3 span{color:var(--pri);font:600 .78rem "IBM Plex Mono",monospace;margin-right:7px}
+.cram .tb-call{margin:6px 0;padding:8px 11px;font-size:1em}.cram .tb-call-t{font-size:1em;margin-bottom:2px}.cram .tb-mt-t{font-size:1.05em}.cram .tb-mt-n{font-size:.95em}.cram .tb-exam{font-size:1em}.cram .tb-mt{margin:8px 0}.cram .tblw{margin:8px 0}.cram .vz-wrap{margin:8px 0}
+.cr-req{margin:6px 0;padding:6px 11px;border-left:3px solid var(--pri);background:var(--pri-ss);border-radius:0 8px 8px 0}
+.cr-req ol{margin:3px 0 0;padding-left:20px}.cr-req li{margin:1px 0}
+.cr-cases{margin:6px 0 0;padding-left:18px;font-size:.9em}.cr-cases li{margin:2px 0}
+.cr-lines ul{margin:4px 0 0;padding-left:18px}.cr-lines li{margin:3px 0}
+.cr-card .cd-chip{margin:3px 4px 0 0}
+@media print{
+ @page{size:A4;margin:11mm}
+ html:not(#_),html[data-theme]:not(#_){--bg:#f5f3ec;--paper:#fffdf7;--card:#fffdf7;--ink:#1c2620;--ink2:#3a463f;--mute:#66736b;--line:#e2ddcf;--pri:#1f6b4c;--pri2:#2d8a63;--pri-s:#e4f1e9;--pri-ss:#f1f8f3;--gold:#9a6a06;--gold-s:#fdf3d8;--red:#a63d32;--red-s:#fbe9e5;--blue:#2b5f9e;--blue-s:#e8eff9;--mark:#d6f0df;--hl-y:#fde68a;--hl-g:#bbf0cf;--hl-b:#c4dcfb;--hl-p:#f9cde3;--shadow:0 1px 2px rgba(20,40,30,.05),0 6px 20px rgba(20,40,30,.06);--r:14px;--serif:"Source Serif 4","Spectral",Georgia,serif}
+ html,body{background:#fff !important}
+ body>*:not(main),.cr-bar,.cr-note{display:none !important}
+ main{max-width:none !important;margin:0 !important;padding:0 !important}
+ .cram{border:0;border-radius:0;padding:0;max-width:none;font-size:8.6pt;line-height:1.42;background:#fff}
+ .cr-ch{break-before:page;margin:0 !important;padding:0 !important;border:0 !important}.cr-ch:first-child{break-before:auto}
+ .cr-h h2{font-size:15pt}.cr-sec{margin-top:9px}.cr-sec h3{font-size:9.6pt;break-after:avoid}
+ .cram .tb-call,.cram .cr-req,.cram tr,.cram .vz-wrap,.cr-cases li,.cr-lines li,.cram .tb-mt-h{break-inside:avoid}
+ .cram .tb-mt{box-shadow:none;break-inside:auto}.cram table.tb-t{font-size:7.8pt}.cram .mt-t th,.cram .mt-t td{padding:5px 8px}
+ .cram .tb-call{padding:5px 9px}
+ .cram .vz-wrap{zoom:.72;margin:4px 0}
+ .cram .cr-ch>header+.cr-sec,.cram .cr-sec{orphans:3;widows:3}
+ .cram *{box-shadow:none !important}
+}
