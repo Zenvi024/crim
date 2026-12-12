@@ -859,3 +859,15 @@ body:not(:has(main.v-review)) .hl-legend{display:none}
 .hl-tocd b{font:600 .66rem/1 "Libre Franklin",sans-serif;color:var(--mute);margin-left:3px;align-self:center}
 .hl-tocd{align-items:center}
 .hl-tocn{align-self:center;flex:none;font:600 .66rem/1.5 "Libre Franklin",sans-serif;background:color-mix(in srgb,#eab308 22%,transparent);color:var(--ink2);border-radius:999px;padding:0 6px;margin-left:4px}
+
+/* ---------- highlight strength (legend slider) ---------- */
+mark.hl.hl-y{background:color-mix(in srgb,var(--hl-y) var(--hl-pct,100%),transparent)}
+mark.hl.hl-g{background:color-mix(in srgb,var(--hl-g) var(--hl-pct,100%),transparent)}
+mark.hl.hl-b{background:color-mix(in srgb,var(--hl-b) var(--hl-pct,100%),transparent)}
+mark.hl.hl-p{background:color-mix(in srgb,var(--hl-p) var(--hl-pct,100%),transparent)}
+mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transparent)}
+.hl-lg-op{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 10px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.hl-lg-op label{font-weight:600;font-size:.82rem}
+.hl-lg-op output{font:600 .74rem "JetBrains Mono",ui-monospace,monospace;color:rgba(243,241,234,.75);min-width:34px;text-align:right}
+.hl-lg-pv{display:flex;gap:3px}.hl-lg-pv i{width:12px;height:12px;border-radius:3px}.hl-legend .hl-lg-pv .hl-y{background:color-mix(in srgb,#fde68a var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-g{background:color-mix(in srgb,#86efac var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-b{background:color-mix(in srgb,#93c5fd var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-p{background:color-mix(in srgb,#f9a8d4 var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-o{background:color-mix(in srgb,#fdba74 var(--hl-pct,100%),transparent)}
+.hl-lg-op input{grid-column:1/-1;width:100%;accent-color:#fde68a;margin:2px 0 0}

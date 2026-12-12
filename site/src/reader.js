@@ -299,20 +299,26 @@ function drawPen(){
 }
 // legend: what each colour means, editable in place (same names as My notes → Name colours)
 let legOpen=!!store.get("legOpen",false);
+// highlight strength: how strong the colour behind highlighted text is (20–100%); text itself stays fully readable
+const hlAlpha=()=>{const v=+store.get("hlAlpha",100);return v>=20&&v<=100?v:100;};
+const applyAlpha=v=>document.documentElement.style.setProperty("--hl-pct",v+"%");applyAlpha(hlAlpha());
 const leg=document.createElement("div");leg.className="hl-ui hl-legend";leg.hidden=true;leg.setAttribute("role","dialog");leg.setAttribute("aria-label","Highlight legend");document.body.appendChild(leg);
 function drawLeg(){
-  leg.innerHTML=`<div class="hl-lg-h"><b>Legend</b><span class="hl-lg-s">Type to rename</span><button class="hl-lg-b" data-lg="reset" title="Back to Rule, Elements, Cases, Traps, Effects">Reset</button><button class="hl-lg-b hl-lg-x" data-lg="x" aria-label="Close legend">✕</button></div>
+  leg.innerHTML=`<div class="hl-lg-h"><b>Legend</b><span class="hl-lg-s">Type to rename</span><button class="hl-lg-b" data-lg="reset" title="Back to Rule, Elements, Cases, Traps, Effects at full strength">Reset</button><button class="hl-lg-b hl-lg-x" data-lg="x" aria-label="Close legend">✕</button></div>
    ${hlCols().map(([c,n,d],i)=>`<div class="hl-lg-r${c===penTool?" cur":""}"><button class="hl-dot hl-${c}" data-lg="c:${c}" aria-label="Use ${esc(n)} (${i+1})"><span class="hl-k">${i+1}</span></button>
-    <span class="hl-lg-f"><input data-lgn="${c}" maxlength="24" value="${esc(n===d?"":n)}" placeholder="${d}" aria-label="Name for colour ${i+1}"><small>${n===d?HL_DESC[c]:esc(d)+" · "+HL_DESC[c]}</small></span></div>`).join("")}`;
+    <span class="hl-lg-f"><input data-lgn="${c}" maxlength="24" value="${esc(n===d?"":n)}" placeholder="${d}" aria-label="Name for colour ${i+1}"><small>${n===d?HL_DESC[c]:esc(d)+" · "+HL_DESC[c]}</small></span></div>`).join("")}
+   <div class="hl-lg-op"><label for="hl-op">Highlight strength</label><span class="hl-lg-pv" aria-hidden="true">${HL_COLORS.map(([c])=>`<i class="hl-${c}"></i>`).join("")}</span><output for="hl-op">${hlAlpha()}%</output>
+    <input id="hl-op" type="range" min="20" max="100" step="5" value="${hlAlpha()}" data-lgop aria-label="Highlight strength"></div>`;
 }
 function placeLeg(){if(leg.hidden)return;const r=dock.getBoundingClientRect();leg.style.bottom=(innerHeight-r.top+8)+"px";
   if(innerWidth>640)leg.style.left=Math.max(8,Math.min(r.left,innerWidth-leg.offsetWidth-8))+"px";else leg.style.left="";}
 function setLeg(on){legOpen=!!on;store.set("legOpen",legOpen);leg.hidden=!(legOpen&&pen);if(!leg.hidden){drawLeg();placeLeg();}drawPen();}
 leg.addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(!b)return;const v=b.dataset.lg;
   if(v==="x")return setLeg(false);
-  if(v==="reset"){store.set("hlNames",{});drawLeg();drawPen();toast("Legend reset to the suggested names");return;}
+  if(v==="reset"){store.set("hlNames",{});store.set("hlAlpha",100);applyAlpha(100);drawLeg();drawPen();toast("Legend reset to the suggested names and full strength");return;}
   if(v.startsWith("c:")){setTool(v.slice(2));}});
-leg.addEventListener("input",e=>{const i=e.target.closest("[data-lgn]");if(!i)return;const o=hlNames();o[i.dataset.lgn]=i.value.trim();store.set("hlNames",o);drawPen();
+leg.addEventListener("input",e=>{const op=e.target.closest("[data-lgop]");if(op){const v=+op.value;store.set("hlAlpha",v);applyAlpha(v);$("output",leg).textContent=v+"%";return;}
+  const i=e.target.closest("[data-lgn]");if(!i)return;const o=hlNames();o[i.dataset.lgn]=i.value.trim();store.set("hlNames",o);drawPen();
   const row=i.closest(".hl-lg-r"),c=i.dataset.lgn,d=HL_COLORS.find(x=>x[0]===c)[1];const sm=$("small",row);if(sm)sm.textContent=i.value.trim()&&i.value.trim()!==d?d+" · "+HL_DESC[c]:HL_DESC[c];});
 leg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.target.blur();}});
 addEventListener("resize",placeLeg);
