@@ -235,7 +235,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-case]");if
 
 // ---------- navigation ----------
 const V={};let tab=store.get("tab","today");
-function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);ffAfterGo();}
+function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);ffAfterGo();rbSync();}
 function openSec(secId,hl){const o=SEC_OF[secId];if(!o)return;go("review",{ch:o.t.k,sec:secId,hl});}
 
 // ---------- TODAY ----------
@@ -294,7 +294,7 @@ V.today=m=>{
 let spy=null;
 function chapterHTML(T,ti,p){
   p=p||chProg(T);
-  const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}</h3>${linkCases(s.b.map(block).join(""))}
+  const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}${bmBtn(s.id)}</h3>${linkCases(s.b.map(block).join(""))}
    <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;
   return `  <article class="tb" data-ffch="${T.k}">
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>

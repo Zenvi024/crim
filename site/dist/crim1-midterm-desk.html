@@ -454,7 +454,7 @@ mark.hl.flash{animation:hlflash 1.6s ease 2}@keyframes hlflash{50%{box-shadow:0 
 .cp-nav button{width:26px;height:24px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink2);cursor:pointer;font-size:1rem;line-height:1}
 .cp-nav button:hover{background:var(--pri-ss);color:var(--pri)}
 .cp-note{margin:8px 0 2px;padding:6px 9px;border-radius:8px;background:var(--gold-s);color:var(--ink2);font-size:.82rem;line-height:1.45}
-.cp-txt{font-family:var(--rs-font,var(--serif));font-size:calc(1rem * var(--rs-fs,1));line-height:1.6;margin-top:6px}
+.cp-txt{font-family:var(--rs-font,var(--serif));font-size:1.02rem;line-height:1.6;margin-top:6px}
 .cp-txt p{margin:0 0 .55em;padding:1px 4px;border-radius:5px}
 .cp-txt p.on{background:var(--hl-y);box-shadow:inset 3px 0 0 var(--gold)}
 .cp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
@@ -493,7 +493,7 @@ mark.hl.flash{animation:hlflash 1.6s ease 2}@keyframes hlflash{50%{box-shadow:0 
 .qz-prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 10px}.qz-prog i{display:block;height:100%;background:var(--pri);transition:width .2s}
 .qz-card{animation:fade .16s ease}
 .qz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.82rem;margin-bottom:8px}
-.qz-q{font-family:var(--rs-font,var(--serif));font-size:calc(1.06rem * var(--rs-fs,1));line-height:1.6;margin:4px 0 12px}
+.qz-q{font-family:var(--rs-font,var(--serif));font-size:1.06rem;line-height:1.6;margin:4px 0 12px}
 .qz-ch{display:grid;gap:8px}
 .qz-b{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:.97rem;line-height:1.45;cursor:pointer;transition:border-color .12s,background .12s}
 .qz-b:hover:not([disabled]){border-color:var(--pri);background:var(--pri-ss)}
@@ -881,6 +881,34 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .hl-lg-op output{font:600 .74rem "JetBrains Mono",ui-monospace,monospace;color:rgba(243,241,234,.75);min-width:34px;text-align:right}
 .hl-lg-pv{display:flex;gap:3px}.hl-lg-pv i{width:12px;height:12px;border-radius:3px}.hl-legend .hl-lg-pv .hl-y{background:color-mix(in srgb,#fde68a var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-g{background:color-mix(in srgb,#86efac var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-b{background:color-mix(in srgb,#93c5fd var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-p{background:color-mix(in srgb,#f9a8d4 var(--hl-pct,100%),transparent)}.hl-legend .hl-lg-pv .hl-o{background:color-mix(in srgb,#fdba74 var(--hl-pct,100%),transparent)}
 .hl-lg-op input{grid-column:1/-1;width:100%;accent-color:#fde68a;margin:2px 0 0}
+
+/* ---------- bookmarks ---------- */
+.bm-btn{margin-left:auto;align-self:center;flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;background:none;color:var(--mute);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.bm-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.bm-btn:hover{background:var(--pri-ss);color:var(--pri);border-color:var(--pri-s)}
+.bm-btn.on{color:#c2410c}.bm-btn.on svg{fill:currentColor}
+.bm-btn.pop svg{animation:bmPop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bmPop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.bm-toc{display:inline-block;width:8px;height:10px;margin-left:5px;background:#c2410c;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);vertical-align:-1px}
+.bm-head h2{margin:0}.bm-head p{margin:6px 0 0}
+.bm-sort{display:flex;gap:6px;margin-top:10px}
+.bm-g{margin-top:18px}.bm-gh{font:600 .8rem "Libre Franklin",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.bm-item{background:var(--card);border:1px solid var(--line);border-left:4px solid #c2410c;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.bm-item h3{margin:0 0 4px;font:600 1.08rem/1.35 var(--serif);display:flex;gap:10px;align-items:baseline}
+.bm-item h3 .tb-sec-n{font-size:.8rem}
+.bm-ch{font-size:.76rem;color:var(--mute);margin-bottom:4px}
+.bm-snip{margin:0 0 8px;color:var(--ink2);font:.95rem/1.5 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bm-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bm-f .cd-muted{flex:1;font-size:.8rem;min-width:180px}
+@media print{.bm-btn{display:none}}
+
+/* ---------- reading ribbon: minutes left in the chapter ---------- */
+.rb{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:color-mix(in srgb,var(--pri) 12%,transparent);pointer-events:none}
+.rb[hidden]{display:none}
+.rb>i{display:block;height:100%;width:0;background:var(--pri);border-radius:0 2px 2px 0;transition:width .3s ease}
+.rb-t{position:absolute;right:16px;top:calc(100% + 7px);font:600 .74rem "Libre Franklin",sans-serif;color:var(--pri);background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid var(--line);border-radius:999px;padding:3px 10px;box-shadow:0 2px 10px rgba(0,0,0,.07);white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.rb.done .rb-t{background:var(--pri);color:var(--paper);border-color:var(--pri)}
+@media (max-width:640px){.rb-t{right:10px;font-size:.7rem;padding:2px 9px}}
+@media print{.rb{display:none!important}}
 </style>
 </head>
 <body>
@@ -900,6 +928,7 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
     <button class="cd-tab" data-tab="samplex">Samplex</button>
     <button class="cd-tab" data-tab="quiz">Quiz</button>
     <button class="cd-tab" data-tab="notes">My notes</button>
+    <button class="cd-tab" data-tab="marks">Bookmarks</button>
   </nav>
 </header>
 <main></main>
@@ -7762,7 +7791,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-case]");if
 
 // ---------- navigation ----------
 const V={};let tab=store.get("tab","today");
-function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);ffAfterGo();}
+function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);ffAfterGo();rbSync();}
 function openSec(secId,hl){const o=SEC_OF[secId];if(!o)return;go("review",{ch:o.t.k,sec:secId,hl});}
 
 // ---------- TODAY ----------
@@ -7821,7 +7850,7 @@ V.today=m=>{
 let spy=null;
 function chapterHTML(T,ti,p){
   p=p||chProg(T);
-  const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}</h3>${linkCases(s.b.map(block).join(""))}
+  const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}${bmBtn(s.id)}</h3>${linkCases(s.b.map(block).join(""))}
    <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;
   return `  <article class="tb" data-ffch="${T.k}">
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
@@ -8480,13 +8509,66 @@ addEventListener("scroll",()=>{
   if(!pop.hidden&&!pop.classList.contains("sheet")&&!pop.contains(document.activeElement))hidePop();
 },{passive:true});
 
+// ---------- bookmarks: save whole sections ----------
+const bmGet=()=>{const o=store.get("bm",{});return o&&typeof o==="object"?o:{};};
+const BM_ICON='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.8h9a.7.7 0 0 1 .7.7v13.7l-5.2-3.6-5.2 3.6V3.5a.7.7 0 0 1 .7-.7Z"/></svg>';
+function bmBtn(id){const on=!!bmGet()[id];return `<button class="bm-btn${on?" on":""}" data-bm="${id}" aria-pressed="${on}" title="${on?"Remove bookmark":"Bookmark this section"}" aria-label="${on?"Remove bookmark":"Bookmark this section"}">${BM_ICON}</button>`;}
+function bmToc(){const m=$("main.v-review");if(!m)return;const B=bmGet();$$(".tb-toc-secs a[data-jump]",m).forEach(a=>{const x=$(".bm-toc",a);if(x)x.remove();if(B[a.dataset.jump])a.insertAdjacentHTML("beforeend",'<span class="bm-toc" title="Bookmarked" aria-label="Bookmarked"></span>');});}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bm]");if(!b)return;e.preventDefault();
+  const id=b.dataset.bm,B=bmGet(),on=!B[id];if(on)B[id]={t:Date.now()};else Reflect.deleteProperty(B,id);store.set("bm",B);
+  $$(`[data-bm="${id}"]`).forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));const l=on?"Remove bookmark":"Bookmark this section";x.title=l;x.setAttribute("aria-label",l);x.classList.remove("pop");void x.offsetWidth;if(on)x.classList.add("pop");});
+  bmToc();toast(on?`Bookmarked ${secLabel(id)}`:"Bookmark removed");});
+V.marks=m=>{
+  const B=bmGet(),srt=store.get("bmSort","book");
+  const order=id=>{const o=SEC_OF[id];return o?TOPICS.indexOf(o.t)*1000+o.i:1e9;};
+  const ids=Object.keys(B).sort(srt==="recent"?(a,b)=>B[b].t-B[a].t:(a,b)=>order(a)-order(b));
+  const snip=o=>{const d=document.createElement("div");d.innerHTML=o.s.b.map(block).join("");$$(".wi,.gt,.vz-wrap,button,svg,.mono",d).forEach(x=>x.remove());$$("p,li,div,h4,h5,td,th,dt,dd,summary,br",d).forEach(x=>x.append(" "));return d.textContent.replace(/\s+/g," ").trim().slice(0,260);};
+  const when=t=>new Date(t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+  const card=id=>{const o=SEC_OF[id],n=Object.values(HL).filter(h=>h.sec===id).length;
+    if(!o)return `<article class="bm-item"><div class="bm-ch">Hidden chapter</div><p class="bm-snip cd-muted">Turn penalties back on to open this section.</p><div class="bm-f"><span class="cd-muted">Saved ${when(B[id].t)}</span><button class="cd-btn sm ghost" data-bmx="${id}">Remove</button></div></article>`;
+    return `<article class="bm-item">${srt==="recent"?`<div class="bm-ch">Chapter ${o.t.num} · ${esc(o.t.n)}</div>`:""}<h3><span class="tb-sec-n">${o.t.num}.${o.i+1}</span>${esc(o.s.t)}</h3><p class="bm-snip">${esc(snip(o))}</p>
+      <div class="bm-f"><span class="cd-muted">Saved ${when(B[id].t)}${n?` · ${n} highlight${n>1?"s":""}`:""}${read[id]?" · ✓ Read":""}</span><button class="cd-btn sm pri" data-bmo="${id}">Open</button><button class="cd-btn sm ghost" data-bmx="${id}">Remove</button></div></article>`;};
+  let body;
+  if(!ids.length)body=`<div class="cd-card nt-empty"><b>No bookmarks yet.</b> In the Reviewer, tap the ribbon ${BM_ICON.replace('<svg','<svg style="width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7"')} at the right of any section heading to save the whole section here.</div>`;
+  else if(srt==="recent")body=`<div class="bm-g">${ids.map(card).join("")}</div>`;
+  else{const gs=[];ids.forEach(id=>{const o=SEC_OF[id],k=o?o.t.k:"_";let g=gs[gs.length-1];if(!g||g.k!==k){g={k,t:o?`Chapter ${o.t.num} · ${o.t.n}`:"Hidden chapters",items:[]};gs.push(g);}g.items.push(id);});
+    body=gs.map(g=>`<section class="bm-g"><h3 class="bm-gh">${esc(g.t)}</h3>${g.items.map(card).join("")}</section>`).join("");}
+  m.innerHTML=`<div class="cd-card bm-head"><h2>Bookmarks <span class="cd-muted" style="font-size:1rem">${ids.length}</span></h2><p class="cd-muted">Whole sections you've saved as important. Saved only in this browser.</p>
+    ${ids.length>1?`<div class="bm-sort"><button class="cd-chip ${srt!=="recent"?"on":""}" data-bms="book">Book order</button><button class="cd-chip ${srt==="recent"?"on":""}" data-bms="recent">Recently saved</button></div>`:""}</div>${body}`;
+  m.onclick=e=>{const o=e.target.closest("[data-bmo]");if(o)return openSec(o.dataset.bmo);
+    const x=e.target.closest("[data-bmx]");if(x){const B2=bmGet();Reflect.deleteProperty(B2,x.dataset.bmx);store.set("bm",B2);V.marks(m);toast("Bookmark removed");return;}
+    const so=e.target.closest("[data-bms]");if(so){store.set("bmSort",so.dataset.bms);V.marks(m);}};
+};
+
+// ---------- reading ribbon: how many minutes of reading are left in this chapter ----------
+const rb=document.createElement("div");rb.className="rb";rb.hidden=true;rb.innerHTML='<i></i><span class="rb-t"></span>';($(".cd-top")||document.body).appendChild(rb);
+let rbS=null,rbRO=null,rbRaf=0;
+const RB_SKIP=".wi,.gt,button,.tb-sec-end,.tb-ch-tools,svg,.hl-ui,.tb-pager";
+const RB_WPM=200; // careful study reading of legal text
+function rbWords(el){let n=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest(RB_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let t;while((t=w.nextNode())){const x=t.data.match(/\S+/g);if(x)n+=x.length;}return n;}
+function rbInit(m){const art=$("article.tb",m);if(!art){rbS=null;return;}
+  const parts=[$("header.tb-ch",art),...$$(".tb-sec",art)].filter(Boolean).map(el=>({el,id:el.dataset.sec||null,w:rbWords(el)}));
+  rbS={art,parts,tot:parts.reduce((a,p)=>a+p.w,0)};
+  if(rbRO)rbRO.disconnect();if("ResizeObserver" in window){rbRO=new ResizeObserver(rbTick);rbRO.observe(art);}}
+function rbSync(){const on=tab==="review"&&!!rbS&&document.contains(rbS.art);rb.hidden=!on;if(on)rbTick();}
+function rbTick(){cancelAnimationFrame(rbRaf);rbRaf=requestAnimationFrame(rbCalc);}
+function rbCalc(){if(!rbS||rb.hidden)return;const hd=$(".cd-top"),line=(hd?hd.getBoundingClientRect().bottom:0)+innerHeight*.15;
+  let left=0;for(const p of rbS.parts){if(p.id&&read[p.id])continue;const r=p.el.getBoundingClientRect();if(!r.height||r.bottom<=line)continue;if(r.top>=line){left+=p.w;continue;}left+=p.w*(r.bottom-line)/r.height;}
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4,done=left<25||atEnd,min=left/RB_WPM;
+  rb.firstChild.style.width=done?"100%":(rbS.tot?Math.max(0,Math.min(1,1-left/rbS.tot)):1)*100+"%";
+  rb.lastChild.textContent=done?"Chapter done ✓":min<1?"Under 1 min left to read":`${Math.ceil(min)} min left to read`;
+  rb.lastChild.title=`About ${Math.max(1,Math.round(rbS.tot/RB_WPM))} min for the whole chapter, at ${RB_WPM} words a minute. Sections you've marked read don't count.`;
+  rb.classList.toggle("done",done);}
+addEventListener("scroll",()=>{if(!rb.hidden)rbTick();},{passive:true});addEventListener("resize",()=>{if(!rb.hidden)rbTick();});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-read]"))setTimeout(rbTick,30);});
+
 // after the reviewer renders: highlights, comments, recall terms, deep link to a highlight
 function afterReview(m,arg){
   cmEdit=null;cmNew=null;cmActive=arg&&arg.hl&&HL[arg.hl]&&HL[arg.hl].note?arg.hl:null;
   applyHL(m);const n=markRecall(m);
   const c=$("[data-rccount]",m);if(c)c.textContent=n?`${n} key terms`:"";
   $$("[data-pen]",m).forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});
-  cmRender();hlToc();setTimeout(cmLayout,120);
+  cmRender();hlToc();bmToc();rbInit(m);setTimeout(cmLayout,120);
   if(arg&&arg.hl){hlReveal(arg.hl);const mk=$(`mark.hl[data-hl="${arg.hl}"]`,m);if(mk)setTimeout(()=>{hlVis(mk).scrollIntoView({block:"center"});$$(`mark.hl[data-hl="${arg.hl}"]`,m).forEach(x=>x.classList.add("flash"));cmLayout();},60);}
 }
 
