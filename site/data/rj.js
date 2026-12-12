@@ -120,10 +120,6 @@ cy("a13-6",[
 cy("a13-7",[
  ["What are the requisites of passion or obfuscation?","(1) The offender acted on an impulse so powerful as naturally to produce passion or obfuscation; (2) the impulse was caused by an <b>unlawful and sufficient act</b> of the offended party; (3) the act producing it was <b>not far removed</b> in time from the commission of the crime, so that the offender could not have recovered his normal equanimity."],
  ["Can passion arise from any sentiment?","No. It must arise from <b>lawful sentiments</b>, not from a spirit of lawlessness or revenge. The act must not spring from a spirit of lawlessness or revenge."]]);
-add("a13-7","end",MT("Passion or obfuscation vs. irresistible force",SRC,["","Passion or obfuscation (Art. 13(6))","Irresistible force (Art. 12(5))"],[
- ["Kind of compulsion","Internal: the offender's own emotion","External physical force applied on the offender"],
- ["Source","An unlawful act of the offended party","A third person"],
- ["Effect","Mitigating: the will is diminished","Exempting: there is no will at all"]]));
 cy("a13-8",[
  ["What are the requisites of voluntary surrender?","(1) The offender had not been actually arrested; (2) he surrendered to a person in authority or an agent; (3) the surrender was voluntary, showing an intent to submit unconditionally, either because he acknowledges his guilt or wants to save the authorities the trouble and expense of finding him."],
  ["When is surrender not mitigating?","When the offender was already arrested, when he went to the police only to clear his name or to report the incident while denying guilt, when he surrendered only because he had no way out, or when the surrender was not spontaneous."],
@@ -181,9 +177,7 @@ cy("a15-3",[["When is intoxication mitigating?","When (1) the drinking was not h
 add("a16-1","end",MT("Principals, accomplices, and accessories side by side",SRC,["","Principal","Accomplice","Accessory"],[
  ["Knowledge of the design","Knows, and either takes part in deciding (conspiracy) or executes it","Knows of the design and concurs in it, without being part of the decision","Knows the crime was committed"],
  ["What they do","Directly participates; induces another (determining cause); or cooperates by an indispensable act","Cooperates by previous or simultaneous acts that are useful but not indispensable","(1) Profits or helps the offender profit; (2) conceals or destroys the body, effects, or instruments; (3) harbors, conceals, or helps the principal escape (limited cases)"],
- ["When","Before or during the crime","<b>Before or during</b> (previous or simultaneous acts)","<b>After</b> the crime"],
  ["Indispensable?","Indispensable cooperation makes one a principal","Not indispensable","Not applicable"],
- ["Penalty","The penalty for the felony","One degree lower (Art. 52)","Two degrees lower (Art. 53)"],
  ["Light felonies","Liable","Liable","Not liable (Art. 16)"]],
  "Special laws can change this: a person who buys stolen goods is liable as a <b>fence</b> (PD 1612), and one who obstructs the investigation commits a <b>separate offense</b> under PD 1829, each with its own penalty."));
 cy("a16-2",[
@@ -195,10 +189,10 @@ cy("a16-6",[
  ["What are the requisites to be an accomplice?","(1) Community of design: knowing the criminal design of the principal, he concurs with it; (2) he cooperates in the execution by previous or simultaneous acts that are not indispensable; (3) there is a relation between his acts and those of the principal."],
  ["Distinguish a conspirator from an accomplice.","A conspirator takes part in the <b>decision</b> to commit the crime; an accomplice only <b>concurs</b> in a decision already made by others. Conspirators are principals; accomplices get one degree lower."],
  ["Can a bystander be an accomplice?","No. Mere presence, knowledge, or even approval, without any act of cooperation, does not make one an accomplice."]]);
-add("a16-7","end",MT("The three ways of becoming an accessory, with examples",SRC,["Art. 19","What it covers","Example"],[
- ["(1) Profiting, or assisting the offender to profit, from the effects of the crime","Taking part, after the crime, in its fruits","Buying a stolen phone knowing it was stolen (also fencing under PD 1612)"],
- ["(2) Concealing or destroying the body of the crime, its effects, or instruments, to prevent its discovery","Hiding the evidence","Burying the victim's body; washing the bloodied clothes; throwing the gun into the river"],
- ["(3) Harboring, concealing, or assisting in the escape of the principal","Only if the accessory is a <b>public officer</b> who abuses his functions (any crime), or a <b>private person</b> and the principal is guilty of treason, parricide, murder, an attempt on the life of the Chief Executive, or is known to be habitually guilty of some other crime","Hiding a murderer in one's house; a police officer letting a suspect slip away"]],
+add("a16-7","end",MT("The three ways of becoming an accessory (Art. 19)",SRC,["Art. 19","What it covers","Example"],[
+ ["(1) Profiting, or assisting the offender to profit, from the effects of the crime","Taking part, after the crime, in its fruits","Buying, receiving, or pawning stolen goods, knowing they were stolen (People v. Tanchoco); this is also fencing under PD 1612"],
+ ["(2) Concealing or destroying the body of the crime, its effects, or instruments, to prevent its discovery","Hiding the evidence. There must be an attempt to hide the body of the crime","Burying the victim's body; washing the bloodied clothes; throwing the gun into the river"],
+ ["(3) Harboring, concealing, or assisting in the escape of the principal","Only if the accessory is (a) a <b>public officer</b> who abuses his public functions, for any crime except a light felony; or (b) a <b>private person</b>, and the principal is guilty of treason, parricide, murder, or an attempt on the life of the Chief Executive, or is known to be habitually guilty of some other crime","Hiding a murderer in one's house; a town president who refused to investigate a homicide (U.S. v. Yacat)"]],
  "Art. 20 exempts the spouse, ascendants, descendants, siblings, and relatives by affinity within the same degrees, <b>except</b> in case (1)."));
 cy("a16-8",[
  ["Who cannot be held liable as accessories?","(1) Accessories in light felonies (Art. 16); (2) the relatives listed in Art. 20, unless they profited or helped the principal profit."],
@@ -207,12 +201,12 @@ cy("a16-8",[
 
 /* ═════════ Penalties, complex crimes ═════════ */
 cy("apen-2",[["What are the effects of pardon under Art. 36?","A pardon does not restore the right to hold public office or the right of suffrage unless they are <b>expressly restored</b> in the pardon, and it never exempts the culprit from paying the civil indemnity imposed by the sentence."]]);
-add("cx-1","end",MT("Compound crime, complex crime proper, and continued crime",SRC,["","Compound crime","Complex crime proper","Continued crime (delito continuado)"],[
- ["Acts","One act","Two or more acts","A series of acts"],
- ["Requisites","(1) A single act; (2) it produces two or more grave or less grave felonies","(1) At least two offenses; (2) one is a necessary means of committing the other; (3) both are felonies under the Code","(1) Plurality of acts; (2) unity of criminal purpose or resolution; (3) unity of the penal provision violated"],
- ["Penalty","The most serious crime's penalty, in its maximum period (Art. 48)","Same (Art. 48)","No special rule; one penalty for one crime"],
- ["Example","One grenade kills one and wounds others (<i>Guillen</i>)","Falsifying a public document to commit estafa; forcible abduction to commit rape","Stealing two fighting cocks of different owners in one taking (<i>De Leon</i>)"]],
- "Special complex crimes (robbery with homicide, rape with homicide, kidnapping with rape) are not Art. 48 complex crimes: the law fixes a single penalty for them."));
+add("cx-1","end",MT("Compound, complex, special complex, continued, and separate crimes",SRC,["Kind","Acts","What makes it one (or not)","Penalty","Example"],[
+ ["Compound crime","One act","The single act produces two or more grave or less grave felonies","The most serious crime's penalty, in its maximum period (Art. 48)","One grenade kills one and wounds others (<i>Guillen</i>)"],
+ ["Complex crime proper","Two or more","One offense is a <b>necessary means</b> of committing the other, and both are felonies under the Code","Same (Art. 48)","Falsifying a public document to commit estafa; forcible abduction to commit rape"],
+ ["Special complex crime","Two or more","The <b>law itself</b> combines the crimes into one, with one penalty","The single penalty the law fixes; Art. 48 does not apply","Robbery with homicide; rape with homicide (Art. 266-B); kidnapping with murder"],
+ ["Continued crime (delito continuado)","A series","Plurality of acts, <b>one criminal resolution</b>, and one penal provision violated","One penalty for one crime; no rule requires the maximum period","Stealing two fighting cocks of different owners in one taking (<i>De Leon</i>)"],
+ ["Separate crimes","Two or more","Distinct acts with <b>distinct intents</b>: nothing joins them","One penalty per crime (subject to Art. 70)","Stabbing different passengers one after another (<i>Toling</i>)"]]));
 add("cx-2","end",K("Counting acts: the rules in one place","<b>Automatic firearm:</b> each bullet that hits a victim is a separate act, so separate crimes, even with one pull of the trigger (<i>Desierto</i>). <b>Grenade or single detonation:</b> one act, so a compound crime. <b>Shotgun:</b> one shot, one act. <b>Several gunmen, several shots:</b> separate crimes (<i>Valdez</i>). <b>Reckless imprudence:</b> one negligent act is a <b>single quasi-offense</b>, whatever its consequences, and it cannot be split into separate charges (<i>Ivler v. Modesto-San Pedro</i>)."));
 cy("cx-1",[
  ["If a complex crime involves two felonies, are there two crimes?","No. In law there is only one crime, because there is a single criminal intent (one act, or one offense as a necessary means for another). Art. 48 imposes the penalty of the gravest crime, in its maximum period, which favors the accused compared with serving separate penalties."],

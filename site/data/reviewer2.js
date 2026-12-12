@@ -33,7 +33,6 @@ S("a4a-4","Proximate cause, and what breaks the chain",
 S("a4a-5","The three situations: personae, ictus, praeter intentionem",
  V("sc_art4"),
  P("Art. 4(1) covers three ways a result can differ from the intent. All three make the offender liable; they differ in the <b>penalty effect</b>."),
- V("threeerrors"),
  TB(["Situation","What happened","Effect"],[
   ["<b>Error in personae</b><br>(mistake in identity)","He hits the person he aimed at, but that person is not who he thought.","Liable for the crime committed. If it differs from the crime intended, Art. 49: the lesser penalty, in its maximum period."],
   ["<b>Aberratio ictus</b><br>(mistake in the blow)","He aims at A; the blow lands on B, who is also present.","Two results from a single act: usually a <b>complex crime</b> (Art. 48), e.g., attempted homicide of A + homicide of B."],
