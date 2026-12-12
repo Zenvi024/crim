@@ -8328,7 +8328,11 @@ const WORD=/[\p{L}\p{N}]/u,WORDX=/[\p{L}\p{N}’'\-]/u;
 // Offsets where one block (paragraph, list item, table cell, heading…) ends and the next begins,
 // so snapping never glues the last word of one block to the first word of the next.
 const HL_BLK="p,li,td,th,dt,dd,h1,h2,h3,h4,h5,h6,summary,blockquote,tr,div,section,ul,ol,table,details,figure,figcaption,header";
-function blockBounds(sec){const B=new Set();let pos=0,prev=null;for(const t of tnodes(sec)){const k=t.parentElement.closest(HL_BLK);if(prev&&k!==prev)B.add(pos);prev=k;pos+=t.data.length;}return B;}
+// The "block" a text node sits in is its nearest ancestor that is laid out on its own (not display:inline), so a
+// <b> styled as a caption title counts as its own line even though its tag is inline.
+function blockBounds(sec){const B=new Set(),memo=new Map();let pos=0,prev=null;
+  const blk=el=>{const s=el;while(el&&el!==sec){if(memo.has(el))return memo.get(el);const d=getComputedStyle(el).display;if(d!=="inline"&&d!=="contents"||el.matches(HL_BLK)){memo.set(s,el);return el;}el=el.parentElement;}return sec;};
+  for(const t of tnodes(sec)){const k=blk(t.parentElement);if(prev&&k!==prev)B.add(pos);prev=k;pos+=t.data.length;}return B;}
 function snapWords(T,a,b,B){B=B||new Set();
   if(a>0&&WORD.test(T[a]||"")&&WORDX.test(T[a-1])&&!B.has(a)){while(a>0&&WORDX.test(T[a-1])&&!B.has(a))a--;while(a<b&&!WORD.test(T[a]))a++;}
   if(b<T.length&&WORD.test(T[b-1]||"")&&WORDX.test(T[b])&&!B.has(b)){while(b<T.length&&WORDX.test(T[b])&&!B.has(b))b++;while(b>a&&!WORD.test(T[b-1]))b--;}
