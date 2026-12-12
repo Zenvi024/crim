@@ -62,7 +62,7 @@ function citeKeys(m,ctx){
 const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
 function linkCites(root){
   if(!root||root.nodeType!==1||!root.isConnected||root.closest(CITE_SKIP))return;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>/\b(?:[Aa]rt(?:s?\.|icles?)|pars?\.|paragraphs?|¶)/.test(t.data)&&!(t.parentElement&&t.parentElement.closest(CITE_SKIP))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>/\b(?:[Aa]rt(?:s?\.|icles?)|pars?\.|paragraphs?)|¶/.test(t.data)&&!(t.parentElement&&t.parentElement.closest(CITE_SKIP))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const ts=[];let t;while((t=w.nextNode()))ts.push(t);
   ts.forEach(node=>{
     const s=node.data,ctx=(node.parentElement.closest("p,li,td,div")||node.parentElement).textContent;
@@ -92,7 +92,7 @@ function linkCites(root){
     }
   });
 }
-const BARE_RE=/\b(?:pars?\.|paragraphs?|¶)\s*(\d{1,2})((?:\s*(?:[–-]|to|,\s*(?:and\s+)?|and|or)\s*\d{1,2}\b)*)/g;
+const BARE_RE=/(?:\b(?:pars?\.|paragraphs?)|¶)\s*(\d{1,2})((?:\s*(?:[–-]|to|,\s*(?:and\s+)?|and|or)\s*\d{1,2}\b)*)/g;
 // the text right after a match, across the inline elements that follow (e.g. a recall term ending in "paragraph 1")
 function textAfter(node,i){
   let t=node.data.slice(i);const blk=node.parentElement.closest("p,li,td,div")||node.parentElement;
@@ -105,8 +105,21 @@ function parSpec(t){const segs=[];t.replace(/(\d{1,2})(?:\s*(?:[–-]|to)\s*(\d{
 function ctxArt(node){
   const el=node.parentElement,cod=el.closest(".tb-codal");
   if(cod){const t=$(".tb-codal-t",cod),m=t&&/Art\.\s*(\d+)/.exec(t.textContent);return m?"RPC "+m[1]:"";}
+  // a labelled box ("Exempting (Art. 12)", a card titled "Art. 13(1)") speaks for its own contents
+  for(let up=el;up&&!up.matches(".tb-sec,main,body");up=up.parentElement){
+    const head=up.firstElementChild;
+    if(head&&head!==el&&!head.contains(node)&&/(-bt|-h|-t|^b$|^h4$)/i.test(head.className||head.tagName)){
+      const m=/\bArts?\.\s*(\d{1,3})\b/.exec(head.textContent);if(m)return"RPC "+m[1];}
+  }
   const sec=el.closest(".tb-sec[data-sec]"),o=sec&&SEC_OF[sec.dataset.sec];
-  return o&&TOPIC_ART[o.t.k]?"RPC "+TOPIC_ART[o.t.k]:"";
+  if(o&&TOPIC_ART[o.t.k])return"RPC "+TOPIC_ART[o.t.k];
+  // otherwise: the last article cited before it in the same card, answer or section
+  const box=el.closest(".sx-a,.sx-q,.tb-case,.tb-sec,.md,.cd-card,li,td")||el.parentElement;
+  const prev=[...box.querySelectorAll(".cref:not(.xref)")].filter(r=>r.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING).pop();
+  if(prev){const k=prev.dataset.k.split(",")[0].split(/[#@]/)[0];return k;}
+  const box2=el.closest(".sx-card,[data-sx],.cd-card");
+  if(box2&&box2!==box){const p2=[...box2.querySelectorAll(".cref:not(.xref)")].filter(r=>r.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING).pop();if(p2)return p2.dataset.k.split(",")[0].split(/[#@]/)[0];}
+  return"";
 }
 // which paragraphs a spec points at: "16", "1-6.8-9", "~3" (3rd paragraph), "1~2" (2nd paragraph of item 1)
 function parIdx(P,spec){
