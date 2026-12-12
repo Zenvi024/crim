@@ -10,7 +10,7 @@ let QR=null; // the running quiz: {ids, i, ans:{id:choice}, after, startedAt}
 const letter=i=>"ABCDEF"[i];
 const qzTopics=()=>TOPICS.filter(t=>QZ.some(q=>q.t.includes(t.k)));
 function qzPool(sel){
-  return QZ.filter(q=>(!sel.topics.length||q.t.some(t=>sel.topics.includes(t)))&&(!sel.srcs.length||sel.srcs.includes(q.src))&&(!sel.missed||(qzHist[q.id]&&qzHist[q.id].last===false)));
+  return QZ.filter(q=>(!sel.topics.length||q.t.some(t=>sel.topics.includes(t)))&&(!sel.srcs.length||sel.srcs.includes(q.src))&&(!sel.missed||(qzHist[q.id]&&qzHist[q.id].last===false))&&(sel.comp||!q.comp));
 }
 function qzShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const tagHTML=q=>{const s=QZ_SRC.find(x=>x[0]===q.src);return `<span class="qz-tag qz-${q.src}">${s?s[1]:q.src}</span>${q.ref?`<span class="qz-ref">${esc(q.ref)}</span>`:""}`;};
@@ -26,7 +26,7 @@ function explainHTML(q,picked){
 
 V.quiz=m=>{
   if(QR&&QR.i<QR.ids.length)return runQuiz(m);
-  const sel=Object.assign({topics:[],srcs:[],n:20,order:"shuffle",after:true,missed:false},store.get("qzSel",{}));
+  const sel=Object.assign({topics:[],srcs:[],n:20,order:"shuffle",after:true,missed:false,comp:false},store.get("qzSel",{}));
   const save=()=>store.set("qzSel",sel);
   function draw(){
     const pool=qzPool(sel),tps=qzTopics();
@@ -43,6 +43,7 @@ V.quiz=m=>{
      <div class="qz-row"><span class="qz-lbl">Order</span><div class="qz-chips">${[["shuffle","Shuffled"],["topic","By topic"]].map(([k,l])=>`<button class="cd-chip ${sel.order===k?"on":""}" data-ord="${k}">${l}</button>`).join("")}</div></div>
      <label class="qz-sw"><input type="checkbox" data-opt="after" ${sel.after?"checked":""}> Show the answer after each item</label>
      <label class="qz-sw"><input type="checkbox" data-opt="missed" ${sel.missed?"checked":""}> Only items I got wrong last time</label>
+     <label class="qz-sw"><input type="checkbox" data-opt="comp" ${sel.comp?"checked":""}> Include out-of-coverage items <span class="cd-muted">(${QZ.filter(q=>q.comp).length} on computing penalties and the death penalty; per RJ's notes, Barry left these out of the finals)</span></label>
      <div class="cd-row" style="margin-top:12px"><button class="cd-btn pri" id="qzgo" ${pool.length?"":"disabled"}>▶ Start quiz (${sel.n?Math.min(sel.n,pool.length):pool.length})</button><button class="cd-btn" id="qzbrowse" ${pool.length?"":"disabled"}>Browse with answers</button><span class="cd-muted">${pool.length} item${pool.length===1?"":"s"} in this selection</span></div>
      <details class="qz-legend"><summary>About the sources</summary><ul>${QZ_SRC.map(([k,l,d])=>`<li><span class="qz-tag qz-${k}">${l}</span> ${esc(d)}.</li>`).join("")}<li>A yellow note means the published answer is outdated (for example, it predates RA 10951 or RA 9346) or debatable. Read it before relying on either answer.</li></ul></details>
     </div>

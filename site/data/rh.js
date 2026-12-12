@@ -17,5 +17,8 @@ window.RH = {
   EXAM:x=>({k:"exam",x}),
   DR:x=>({k:"drill",x}),
   G:id=>({k:"gate",id}),
+  MT:(t,src,head,rows,note)=>({k:"mt",t,src,head,rows,note}), // titled master table with a source tag
+  CY:(items,src)=>({k:"cy",items,src}), // "Check yourself": [[question, answer], …], answers hidden until tapped
+  COV:x=>({k:"cov",x}), // coverage note (what is likely in or out of the exam)
   WI:(q,o,a,why)=>({k:"wi",q,o,a,why}) // "Which is it?" two-choice check: a = index of the right option
 };

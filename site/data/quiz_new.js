@@ -409,3 +409,6 @@ N("instruction","Degree of instruction",["a15"],
  ["Not in crimes evidently wrong to anyone.","Correct.","It is considered in proper cases.","It is an alternative, not privileged, circumstance."]);
 
 }
+
+// Out of the finals per RJ's notes of Barry's coverage: applying/computing penalties, and the death penalty. Hidden unless the setup toggle is on.
+["b-isl-randy","b-isl-bruno","b-isl-special","b-threefold-n","b-threefold-court","n-isl-min","n-art64-offset","n-art63","n-cx-penalty","n-subsid-39","n-9346"].forEach(id=>{const q=window.QUIZ.find(x=>x.id===id);if(!q)throw new Error("comp flag: no quiz item "+id);q.comp=true;});
