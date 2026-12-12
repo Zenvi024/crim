@@ -966,15 +966,6 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .rb-pop>b{display:block;color:var(--ink);font-size:.9rem}
 .rb-pop p{margin:4px 0 0}.rb-pop .cd-btn{margin-top:10px}
 @media (max-width:640px){.rb-pop{right:10px}}
-/* live "reading now" badge */
-.cd-live{display:inline-flex;align-items:center;gap:6px;font:600 .78rem "Libre Franklin",sans-serif;color:var(--pri);background:var(--pri-ss);border:1px solid var(--pri-s);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}
-.cd-live[hidden]{display:none}
-.cd-live i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:livePulse 2s infinite}
-.cd-live.solo{color:var(--mute);background:none;border-color:var(--line)}.cd-live.solo i{background:var(--mute);animation:none}
-@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
-@media (max-width:900px){.cd-live-l{display:none}.cd-live{padding:3px 8px}}
-@media (prefers-reduced-motion:reduce){.cd-live i{animation:none}}
-@media print{.cd-live{display:none!important}}
 </style>
 </head>
 <body>
@@ -984,7 +975,6 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
     <input id="search" class="cd-in" type="search" placeholder="Search everything…" style="max-width:260px;padding:6px 10px" aria-label="Search">
     <button class="cd-ic cd-aa" id="aa" aria-label="Reading settings" aria-expanded="false" title="Reading settings">Aa</button>
     <span class="cd-count" id="count"></span>
-    <span class="cd-live" id="live" role="status" hidden><i aria-hidden="true"></i><b></b><span class="cd-live-l"> reading now</span></span>
     <button class="cd-pen" id="pentog" aria-pressed="false" title="Show or hide the penalties chapters (complex crimes through probation)">Penalties: shown</button>
   </div>
   <nav class="cd-tabs">
@@ -9424,15 +9414,6 @@ document.addEventListener("keydown",e=>{
 
 
 // ---------- boot ----------
-// "reading now": how many people have this reviewer open at this moment. Live only; nothing is saved or sent but an empty presence.
-(async()=>{const el=$("#live");if(!el||!window.claude||typeof window.claude.use!=="function")return;
-  let room=null;try{room=await window.claude.use("room");}catch(e){room=null;}if(!room)return;
-  const draw=()=>{if(!room.connected()){el.hidden=true;return;}const ps=room.peers().filter(p=>p.kind==="viewer");
-    const others=ps.filter(p=>!p.isMe).length,n=others+1;$("b",el).textContent=String(n);
-    el.title=others?`${n} open right now, you included (each open tab counts once). Live only: nothing is saved.`:"Just you right now. Live only: nothing is saved.";
-    el.classList.toggle("solo",!others);el.hidden=false;};
-  room.onPeers(draw,()=>{el.hidden=true;});room.onConnection(draw,()=>{el.hidden=true;});
-  room.presence({here:1}).catch(()=>{});})();
 {const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");sIn.readOnly=true;sIn.placeholder=matchMedia("(pointer:coarse)").matches?"Find on the site…":`Find on the site…  ${/Mac/.test(navigator.platform)?"⌘F":"Ctrl+F"}`;sIn.setAttribute("aria-label","Find on the site");const sOpen=e=>{e.preventDefault();sIn.blur();ffOpen(null);};sIn.addEventListener("focus",sOpen);sIn.addEventListener("click",sOpen);

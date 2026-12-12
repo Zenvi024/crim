@@ -490,15 +490,6 @@ V.cram=(m,key)=>{
 /*FIND*/
 
 // ---------- boot ----------
-// "reading now": how many people have this reviewer open at this moment. Live only; nothing is saved or sent but an empty presence.
-(async()=>{const el=$("#live");if(!el||!window.claude||typeof window.claude.use!=="function")return;
-  let room=null;try{room=await window.claude.use("room");}catch(e){room=null;}if(!room)return;
-  const draw=()=>{if(!room.connected()){el.hidden=true;return;}const ps=room.peers().filter(p=>p.kind==="viewer");
-    const others=ps.filter(p=>!p.isMe).length,n=others+1;$("b",el).textContent=String(n);
-    el.title=others?`${n} open right now, you included (each open tab counts once). Live only: nothing is saved.`:"Just you right now. Live only: nothing is saved.";
-    el.classList.toggle("solo",!others);el.hidden=false;};
-  room.onPeers(draw,()=>{el.hidden=true;});room.onConnection(draw,()=>{el.hidden=true;});
-  room.presence({here:1}).catch(()=>{});})();
 {const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");sIn.readOnly=true;sIn.placeholder=matchMedia("(pointer:coarse)").matches?"Find on the site…":`Find on the site…  ${/Mac/.test(navigator.platform)?"⌘F":"Ctrl+F"}`;sIn.setAttribute("aria-label","Find on the site");const sOpen=e=>{e.preventDefault();sIn.blur();ffOpen(null);};sIn.addEventListener("focus",sOpen);sIn.addEventListener("click",sOpen);
