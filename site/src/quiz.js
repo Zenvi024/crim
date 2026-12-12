@@ -20,7 +20,7 @@ function explainHTML(q,picked){
    ${q.note?`<div class="qz-note">⚠ ${q.note}</div>`:""}
    <div class="qz-ex-r"><span class="lbl">Rule</span> ${q.rule}</div>
    ${q.app?`<div class="qz-ex-a"><span class="lbl">Applied</span> ${q.app}</div>`:""}
-   ${q.why?`<ol class="qz-why" type="A">${q.ch.map((c,i)=>`<li class="${i===q.k?"ok":i===picked?"bad":""}"><b>${i===q.k?"Right":i===picked?"Your pick":"Not this"}.</b> ${q.why[i]||""}</li>`).join("")}</ol>`:""}
+   ${q.why?`<ol class="qz-why" type="A">${q.ch.map((c,i)=>`<li class="${i===q.k?"ok":i===picked?"bad":""}"><b>${i===q.k?"Right":i===picked?"Your pick":"Not this"}.</b> ${(q.why[i]||"").replace(/^Correct[.:]\s*/,"")}</li>`).join("")}</ol>`:""}
   </div>`;
 }
 
