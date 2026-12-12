@@ -1,7 +1,7 @@
 // RJ's reviewer ([1L] Finals Reviewer, Crim 1, UP Law B2030), integrated into the site's sections.
 // Tables are rebuilt from RJ's grids and corrected against the Code and the cases; the check-yourself
-// answers are written for this site from RJ's questions. Where RJ's text states a rule wrongly, a
-// "Heads-up" box gives the correct rule. Loaded after the reviewer files, so it patches sections by id.
+// answers are written for this site from RJ's questions. Where RJ states a rule wrongly, it is left out.
+// Loaded after the reviewer files, so it patches sections by id.
 (()=>{const {P,K,TR,UL,MT,CY,COV}=window.RH;
 const SRC="RJ's reviewer";
 const SEC={};window.TOPICS.forEach(c=>c.sec.forEach(s=>SEC[s.id]=s));
@@ -10,7 +10,6 @@ const add=(id,where,...bl)=>{const s=SEC[id];if(!s)throw new Error("rj.js: no se
   if(where==="end"){s.b.push(...bl);return;}
   let i=0;while(i<s.b.length&&s.b[i].k==="codal")i++;s.b.splice(i,0,...bl);};
 const cy=(id,items)=>add(id,"end",CY(items,SRC));
-const heads=(id,x)=>add(id,"end",TR("Heads-up if you read RJ's reviewer",x));
 
 /* ═════════ Coverage (from RJ's class notes) ═════════ */
 const COVPEN="RJ's notes say Barry left the <b>application and computation of penalties</b> out of the finals. Know the concepts (classes of penalties, accessory penalties, Art. 36 pardon, Art. 48, the three-fold rule as a rule of service) and skim the computations.";
@@ -38,7 +37,6 @@ cy("a4b-4",[
  ["Distinguish legal from physical impossibility.","<b>Legal</b>: the intended acts, even if completed, would not amount to a crime (e.g., killing a person already dead). <b>Physical</b>: an extraneous circumstance unknown to the offender prevents the crime (e.g., firing into an empty room, <i>Intod</i>)."],
  ["Distinguish inadequate from ineffectual means.","<b>Inadequate</b>: the means could work but is insufficient in quantity (too small a dose of poison). <b>Ineffectual</b>: the means cannot produce the result at all (sugar instead of arsenic)."],
  ["If the acts already constitute another crime, is the offender liable for an impossible crime?","No. The fourth requisite fails: an impossible crime exists only if the act does not constitute another felony. In <i>People v. Domasian</i>, the kidnapping was already consummated, so the claim of impossible crime failed."]]);
-heads("a5-2","RJ's reviewer says the excessive-penalty statement goes to the <b>Chief Justice</b>. Under Art. 5, the court reports to the <b>Chief Executive, through the Department (Secretary) of Justice</b>, and it does so without suspending the execution of the sentence.");
 add("a6-1","end",MT("The three stages at a glance",SRC,["","Attempted","Frustrated","Consummated"],[
  ["What is done","Offender begins the felony directly by overt acts but does not perform all the acts of execution","Offender performs all the acts of execution","All the acts of execution are performed and the felony is produced"],
  ["Why it stops","A cause or accident other than his own spontaneous desistance","Causes independent of his will (the result simply does not follow)","Nothing stops it"],
@@ -49,7 +47,7 @@ add("a6-1","end",MT("The three stages at a glance",SRC,["","Attempted","Frustrat
  "Spontaneous desistance during the attempted stage exempts from liability for the attempted felony, but not for any other crime already committed by the acts done (e.g., physical injuries, trespass)."));
 cy("a6-5",[
  ["Distinguish the subjective and objective phases.","The <b>subjective</b> phase runs from the first overt act to the point where the offender still has control over his acts, including their natural course. If it is not passed, the felony is only attempted. Once he has done all he needs to do and the result depends on forces outside him, the <b>objective</b> phase begins: the felony is frustrated, or consummated if the result follows."],
- ["Do all crimes have the three stages?","No. Formal crimes (e.g., slander, false testimony) are consummated in one act. Some crimes have no frustrated stage (rape, theft, robbery, as held in <i>Orita</i> and <i>Valenzuela</i>). Crimes by omission have no attempted stage. Light felonies are punished only when consummated, except those against persons or property (Art. 7)."],
+ ["Do all crimes have the three stages?","No. Formal crimes (e.g., slander, false testimony) are consummated in one act. Some crimes have no frustrated stage (rape and theft, as held in <i>Orita</i> and <i>Valenzuela</i>). Crimes by omission have no attempted stage. Light felonies are punished only when consummated, except those against persons or property (Art. 7)."],
  ["Can an impossible crime have stages?","No. An impossible crime is by nature never accomplished, so it is not attempted or frustrated; the offender is liable for the impossible crime itself."]]);
 cy("a7-1",[["Why are light felonies punished only when consummated, and why are those against persons or property an exception?","Their injury is so slight that the public conscience is satisfied with punishing only the completed act. Light felonies against persons or property are an exception because they presuppose moral depravity in the offender, so even the attempt deserves a penalty."]]);
 cy("a8-4",[
@@ -70,11 +68,11 @@ add("a11-1","end",MT("Justifying circumstances: requisites at a glance",SRC,["Pa
 cy("a11-3",[
  ["If the unlawful aggression came from the accused, can he claim self-defense?","No. The aggression must come from the victim. If the accused started it, the victim's response was itself lawful defense, unless the victim's response became excessive or continued after the accused had desisted, which creates a new aggression."],
  ["Are insulting words unlawful aggression?","No. Unlawful aggression requires an actual physical assault or an imminent threat of one. Words alone, however offensive, are not enough (though they may be provocation)."],
- ["When does unlawful aggression cease?","When the aggressor retreats, is disarmed, or is otherwise no longer in a position to continue the attack. Harm inflicted after that is retaliation, not defense (<i>Jaurigue</i>: no aggression in a lit church full of people, days after the earlier advance)."]]);
+ ["When does unlawful aggression cease?","When the aggressor retreats, is disarmed, or is otherwise no longer in a position to continue the attack. Harm inflicted after that is retaliation, not defense (<i>Alconga</i>: once the attacker fled, pursuing and killing him was no longer self-defense)."]]);
 cy("a11-6",[["Compare \"lack of sufficient provocation\" in self-defense with \"sufficient provocation\" as a mitigating circumstance.","They are the same idea seen from two sides. If the defender gave sufficient provocation, the third requisite of self-defense fails, though incomplete self-defense may remain. If the <i>offended party</i> gave sufficient provocation immediately before the act, the offender gets the mitigating circumstance of Art. 13(4)."]]);
 cy("a11-7",[
  ["What are the three phases of the battering cycle?","(1) <b>Tension-building</b>: minor abuse, verbal or slightly physical. (2) <b>Acute battering incident</b>: the violent explosion. (3) <b>Tranquil, loving (or at least nonviolent) phase</b>: the batterer shows remorse. <i>Genosa</i> requires proof of at least <b>two</b> complete cycles."],
- ["How does BWS work as a defense under RA 9262?","Sec. 26 makes BWS a justifying circumstance even without the elements of self-defense: the woman's belief that she was in imminent danger, shaped by the cycle, substitutes for actual unlawful aggression at the time of the act. She must prove the syndrome through expert testimony."]]);
+ ["How does BWS work as a defense under RA 9262?","Under Sec. 26, a woman found by the court to be suffering from BWS incurs <b>no criminal and no civil liability</b>, even if the elements of self-defense are absent. In deciding whether she has the syndrome, the court is assisted by expert psychiatrists or psychologists."]]);
 cy("a11-4",[["Can one invoke defense of honor or reputation against any attack on reputation?","No. Defense of rights requires unlawful aggression; mere defamatory words are not aggression that may be repelled by force. Honor in the sense of chastity is defended only against an actual physical attempt, and the means must be reasonable."]]);
 cy("a11-8",[
  ["Which relatives does defense of relatives cover?","The spouse, ascendants, descendants, legitimate, natural, or adopted brothers and sisters, relatives by affinity in the same degrees, and relatives by consanguinity within the fourth civil degree (first cousins)."],
@@ -105,7 +103,6 @@ cy("a12-4",[
  ["What does \"acting with discernment\" mean?","The child's mental capacity to understand the difference between right and wrong and the consequences of the act. It is determined from the circumstances: the manner of commission, conduct before and after the act (e.g., hiding the weapon, fleeing), and the report of the social worker."],
  ["How is the child's age determined?","By the birth certificate, baptismal certificate, or other pertinent documents; in their absence, by testimony, physical appearance, and other evidence. In case of doubt, the child is <b>presumed to be a minor</b> until proven otherwise (RA 9344, Sec. 7)."],
  ["Instead of imprisonment, what is a child who is exempt subject to?","An <b>intervention</b> program; a child above 12 to 15 who commits a serious crime is placed in a Bahay Pag-asa (Sec. 20-A). A child above 15 who acted with discernment may undergo <b>diversion</b> or, if convicted, automatic suspension of sentence."]]);
-heads("a12-4","RJ's reviewer says a child \"<b>below 15</b>\" is exempt. RA 9344 (as amended) says <b>15 years of age or under</b>: a child who is exactly 15 is exempt. It also says that at 21 the child is \"sent to jail\"; under Sec. 51, a child who is no longer covered by suspension may serve the sentence in an <b>agricultural camp or other training facility</b> instead of a regular jail (<i>People v. Sarcia</i>).");
 cy("a12-5",[
  ["What are the requisites of accident?","(1) A person is performing a lawful act; (2) with due care; (3) he causes injury to another by mere accident; (4) without fault or intention of causing it."],
  ["How does accident differ from avoidance of a greater evil?","In accident, the injury is <b>unintended</b> and there is no fault; there is no civil liability. In avoidance of a greater evil, the injury is <b>deliberately</b> caused to avoid a greater one; there is no crime, but those who benefit answer civilly (Art. 101)."]]);
@@ -119,22 +116,22 @@ cy("a13-4",[["When does Art. 13(3) (no intention to commit so grave a wrong) app
 cy("a13-5",[["What are the requisites of sufficient provocation as a mitigating circumstance?","(1) The provocation is sufficient (adequate to excite a person to commit the wrong, judged by its nature and the persons involved); (2) it originates from the <b>offended party</b>; (3) it <b>immediately precedes</b> the act."]]);
 cy("a13-6",[
  ["What are the requisites of immediate vindication of a grave offense?","(1) A grave offense was done to the offender or to his spouse, ascendants, descendants, legitimate, natural, or adopted siblings, or relatives by affinity within the same degrees; (2) the felony is committed in vindication of it. \"Immediate\" allows a reasonable interval, as long as the offender has not regained his composure."],
- ["How is the gravity of the offense determined?","By the social standing of the person offended, the place, and the time when the insult was made (<i>US v. Ampar</i>: being called \"roast pig\" at a fiesta was grave for an old man). An interval that lets the offender recover his serenity defeats the circumstance (<i>Pajarillo</i>)."]]);
+ ["How is the gravity of the offense determined?","By the social standing of the person offended, the place, and the time when the insult was made (<i>US v. Ampar</i>: being called \"roast pig\" at a fiesta was grave for an old man). An interval long enough for the offender to recover his serenity defeats the circumstance."]]);
 cy("a13-7",[
  ["What are the requisites of passion or obfuscation?","(1) The offender acted on an impulse so powerful as naturally to produce passion or obfuscation; (2) the impulse was caused by an <b>unlawful and sufficient act</b> of the offended party; (3) the act producing it was <b>not far removed</b> in time from the commission of the crime, so that the offender could not have recovered his normal equanimity."],
- ["Can passion arise from any sentiment?","No. It must arise from <b>lawful sentiments</b>, not from a spirit of lawlessness or revenge. Jealousy arising from an illicit relationship has generally not been appreciated."]]);
+ ["Can passion arise from any sentiment?","No. It must arise from <b>lawful sentiments</b>, not from a spirit of lawlessness or revenge. The act must not spring from a spirit of lawlessness or revenge."]]);
 add("a13-7","end",MT("Passion or obfuscation vs. irresistible force",SRC,["","Passion or obfuscation (Art. 13(6))","Irresistible force (Art. 12(5))"],[
  ["Kind of compulsion","Internal: the offender's own emotion","External physical force applied on the offender"],
  ["Source","An unlawful act of the offended party","A third person"],
  ["Effect","Mitigating: the will is diminished","Exempting: there is no will at all"]]));
 cy("a13-8",[
  ["What are the requisites of voluntary surrender?","(1) The offender had not been actually arrested; (2) he surrendered to a person in authority or an agent; (3) the surrender was voluntary, showing an intent to submit unconditionally, either because he acknowledges his guilt or wants to save the authorities the trouble and expense of finding him."],
- ["When is surrender not mitigating?","When the offender was already arrested, when he went to the police only to clear his name or to report the incident while denying guilt, when he surrendered only because he had no way out, or after a long period of evading arrest."],
- ["What are the requisites of a plea of guilty?","(1) Spontaneous; (2) made in open court before the competent court that is to try the case; (3) made <b>before the prosecution presents its evidence</b>. A plea to a lesser offense, accepted by the prosecution, also counts."]]);
+ ["When is surrender not mitigating?","When the offender was already arrested, when he went to the police only to clear his name or to report the incident while denying guilt, when he surrendered only because he had no way out, or when the surrender was not spontaneous."],
+ ["What are the requisites of a plea of guilty?","(1) Spontaneous; (2) made in open court before the competent court that is to try the case; (3) made <b>before the prosecution presents its evidence</b>."]]);
 cy("a13-9",[
  ["When is a physical defect mitigating (Art. 13(8))?","When the offender is deaf and dumb, blind, or otherwise suffering from a physical defect that restricts his means of action, defense, or communication with others, and the defect has a relation to the crime."],
  ["Distinguish illness (Art. 13(9)) from insanity (Art. 12(1)).","Illness that diminishes the will power without depriving the offender of consciousness of his acts is mitigating. Insanity is a complete deprivation of intelligence or will, and it exempts."]]);
-cy("a13-10",[["What are analogous circumstances?","Circumstances of a similar nature to those in Art. 13(1)–(9), e.g., extreme poverty and necessity in a crime against property (analogous to incomplete state of necessity), outraged feelings of an owner over a debtor's refusal to pay (analogous to passion), or voluntary restitution of stolen property (analogous to voluntary surrender)."]]);
+cy("a13-10",[["What are analogous circumstances?","Circumstances of a similar nature to those in Art. 13(1)–(9), e.g., extreme poverty and necessity in a crime against property (analogous to an incomplete state of necessity), or voluntary restitution of stolen property (analogous to voluntary surrender)."]]);
 
 /* ═════════ Art. 14 ═════════ */
 add("a14-1","end",MT("All of Art. 14 at a glance",SRC,["¶","Circumstance","Key requisites","Not considered, or absorbed, when"],[
@@ -188,8 +185,7 @@ add("a16-1","end",MT("Principals, accomplices, and accessories side by side",SRC
  ["Indispensable?","Indispensable cooperation makes one a principal","Not indispensable","Not applicable"],
  ["Penalty","The penalty for the felony","One degree lower (Art. 52)","Two degrees lower (Art. 53)"],
  ["Light felonies","Liable","Liable","Not liable (Art. 16)"]],
- "Special laws can change this: a person who buys stolen goods is liable as a <b>fence</b> (PD 1612), and one who obstructs the investigation as a <b>principal</b> under PD 1829, each with its own penalty."));
-heads("a16-1","RJ's comparison table says an accomplice acts \"<b>before or after</b> the commission\" of the crime. Under Art. 18, an accomplice cooperates by <b>previous or simultaneous</b> acts. Acting after the crime is what makes one an <b>accessory</b>.");
+ "Special laws can change this: a person who buys stolen goods is liable as a <b>fence</b> (PD 1612), and one who obstructs the investigation commits a <b>separate offense</b> under PD 1829, each with its own penalty."));
 cy("a16-2",[
  ["What is the difference between a principal and a co-conspirator?","A co-conspirator is a principal by reason of the conspiracy: the act of one is the act of all, so he answers for the acts of the others within the common design. A principal without conspiracy answers only for his own acts."],
  ["How is conspiracy proved?","By direct evidence of the agreement, or by inference from the acts of the accused before, during, and after the crime, showing a common design and concerted action (implied conspiracy). It must be shown as clearly as the crime itself."]]);
@@ -207,7 +203,7 @@ add("a16-7","end",MT("The three ways of becoming an accessory, with examples",SR
 cy("a16-8",[
  ["Who cannot be held liable as accessories?","(1) Accessories in light felonies (Art. 16); (2) the relatives listed in Art. 20, unless they profited or helped the principal profit."],
  ["What is fencing, and what are its elements?","PD 1612: (1) robbery or theft has been committed; (2) the accused, not a principal or accomplice, buys, receives, possesses, keeps, sells, or deals in any article derived from it; (3) he knows or should have known it came from robbery or theft; (4) intent to gain. Mere possession of stolen goods is <b>prima facie evidence</b> of fencing."],
- ["What does PD 1829 cover?","Knowingly or willfully obstructing, impeding, frustrating, or delaying the apprehension of suspects and the investigation and prosecution of criminal cases. Those who do so are liable as <b>principals</b> under PD 1829, not as accessories, for any crime."]]);
+ ["What does PD 1829 cover?","Knowingly or willfully obstructing, impeding, frustrating, or delaying the apprehension of suspects and the investigation and prosecution of criminal cases. It is a <b>separate offense</b> with its own penalty, not accessory liability, and it applies whatever the underlying crime."]]);
 
 /* ═════════ Penalties, complex crimes ═════════ */
 cy("apen-2",[["What are the effects of pardon under Art. 36?","A pardon does not restore the right to hold public office or the right of suffrage unless they are <b>expressly restored</b> in the pardon, and it never exempts the culprit from paying the civil indemnity imposed by the sentence."]]);
@@ -218,7 +214,6 @@ add("cx-1","end",MT("Compound crime, complex crime proper, and continued crime",
  ["Example","One grenade kills one and wounds others (<i>Guillen</i>)","Falsifying a public document to commit estafa; forcible abduction to commit rape","Stealing two fighting cocks of different owners in one taking (<i>De Leon</i>)"]],
  "Special complex crimes (robbery with homicide, rape with homicide, kidnapping with rape) are not Art. 48 complex crimes: the law fixes a single penalty for them."));
 add("cx-2","end",K("Counting acts: the rules in one place","<b>Automatic firearm:</b> each bullet that hits a victim is a separate act, so separate crimes, even with one pull of the trigger (<i>Desierto</i>). <b>Grenade or single detonation:</b> one act, so a compound crime. <b>Shotgun:</b> one shot, one act. <b>Several gunmen, several shots:</b> separate crimes (<i>Valdez</i>). <b>Reckless imprudence:</b> one negligent act is a <b>single quasi-offense</b>, whatever its consequences, and it cannot be split into separate charges (<i>Ivler v. Modesto-San Pedro</i>)."));
-heads("cx-1","RJ's reviewer lists \"rape with homicide\" as an Art. 48 complex crime. It is a <b>special complex crime</b> with its own penalty under Art. 266-B, so Art. 48 does not apply.");
 cy("cx-1",[
  ["If a complex crime involves two felonies, are there two crimes?","No. In law there is only one crime, because there is a single criminal intent (one act, or one offense as a necessary means for another). Art. 48 imposes the penalty of the gravest crime, in its maximum period, which favors the accused compared with serving separate penalties."],
  ["What happens to light felonies produced by the same act?","They are not complexed under Art. 48. They are either charged separately or, if inherent, absorbed."]]);
@@ -237,8 +232,6 @@ cy("prob-2",[
  ["What is the effect of probation?","It suspends the execution of the sentence. It affects only the criminal aspect: the civil liability remains. Final discharge restores the civil rights lost or suspended and totally extinguishes the criminal liability for the offense."],
  ["Is the end of the probation period itself the final discharge?","No. The court must still issue an <b>order of final discharge</b> after considering the probation officer's report. Until then, the probationer is not yet discharged."],
  ["Is probation a right?","No. It is a mere privilege, a matter of the court's discretion within the law (<i>Suyan v. People</i>). Violating the conditions justifies revocation, after which the probationer serves the original sentence."]]);
-heads("prob-1","RJ's reviewer lists as disqualified those previously convicted of an offense punished by a fine of more than <b>₱100,000</b>. PD 968, Sec. 9(c), as amended by RA 10707, says a fine of more than <b>₱1,000</b> (or imprisonment of more than six months and one day).");
 cy("a89-4",[["What is prescription of crime, and when does it start?","The loss of the State's right to prosecute after the lapse of the period in Art. 90. It runs from the day the crime is <b>discovered</b> by the offended party, the authorities, or their agents, not from its commission (Art. 91); it is interrupted by the filing of the complaint or information and does not run while the offender is absent from the Philippines."]]);
 add("a89-5","end",K("Fleeing before serving: no prescription","Prescription of the penalty presupposes that the convict <b>evaded service</b>, which means escaping while serving. A convict who flees after the judgment becomes final but before he is ever committed has not evaded service, so the period never starts (<i>Del Castillo v. Torrecampo</i>)."));
-heads("a89-4","RJ's reviewer gives two examples that are wrong: (1) a murder discovered 20 years later \"can no longer\" be punished; the period runs from <b>discovery</b>, so it has just begun. (2) A convict who \"went abroad before he could be sentenced\" and returned after 20 years cannot be made to serve; the penalty prescribes only after <b>evasion of service</b>, and going to a country with no extradition treaty <b>interrupts</b> the period anyway.");
 })();
