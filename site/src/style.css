@@ -949,3 +949,10 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .v-marks .tb-sec:has(>.tb-sec-h .bm-btn:not(.on)){opacity:.4}
 .bm-empty{max-width:640px;margin:20px auto}
 @media (max-width:900px){.bm-nav .tb-toc-in{align-items:center}.bm-nav-h{flex:none;padding:0 4px}.bm-nc{flex:none}.bm-nc>summary{white-space:nowrap;border:1px solid var(--line);background:var(--card)}.bm-nc>summary::after{display:none}.bm-nav-hid{display:none}.bm-tb .bm-chh h2{font-size:1.2rem}}
+/* ribbon label opens a small pace panel */
+.rb-t{pointer-events:auto;cursor:pointer}
+.rb-t.learned::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;opacity:.8}
+.rb-pop{pointer-events:auto;position:absolute;right:16px;top:calc(100% + 40px);width:min(300px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:12px 14px;font-size:.84rem;line-height:1.5;color:var(--ink2);z-index:5}
+.rb-pop>b{display:block;color:var(--ink);font-size:.9rem}
+.rb-pop p{margin:4px 0 0}.rb-pop .cd-btn{margin-top:10px}
+@media (max-width:640px){.rb-pop{right:10px}}
