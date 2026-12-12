@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 src, data, dist = ROOT / "src", ROOT / "data", ROOT / "dist"
 dist.mkdir(exist_ok=True)
 
-order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js"]
+order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js", "popcodal.js"]
 datajs = "\n".join((data / f).read_text(encoding="utf-8") for f in order)
 
 # --- validation (node evaluates the data and checks references) ---
@@ -46,7 +46,7 @@ html = html.replace("/*VIZ*/", vizjs)
 import base64
 fonts = [base64.b64encode((ROOT / "assets/fonts" / f).read_bytes()).decode() for f in ("opendyslexic-400.woff2", "opendyslexic-700.woff2")]
 html = html.replace("/*FONTS*/", "window.DYS_FONT=" + json.dumps(fonts) + ";")
-app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8"))
+app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8")).replace("/*CITES*/", (src / "cites.js").read_text(encoding="utf-8"))
 html = html.replace("/*APP*/", app)
 out = dist / "crim1-midterm-desk.html"
 out.write_text(html, encoding="utf-8")
