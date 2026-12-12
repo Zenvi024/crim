@@ -116,6 +116,7 @@ document.addEventListener("click",e=>{
 let HL=store.get("hl",{});const saveHL=()=>store.set("hl",HL);
 // default meanings follow an IRAC answer: 1 Rule → 2 Elements → 3 Cases → 4 Traps → 5 Effects (renameable in My notes)
 const HL_COLORS=[["y","Rule"],["g","Elements"],["b","Cases"],["p","Traps"],["o","Effects"]];
+const HL_DESC={y:"Codal text or definition",g:"Requisites to match to the facts",b:"A case and its doctrine",p:"Exceptions; facts that flip the answer",o:"Penalty, civil liability, burden"};
 // your own names for the colours ("Rule", "Element", "Case"…), set in My notes
 const hlNames=()=>{const o=store.get("hlNames",{});return o&&typeof o==="object"?o:{};};
 const hlCols=()=>{const o=hlNames();return HL_COLORS.map(([c,d])=>[c,(o[c]||"").trim()||d,d]);};
@@ -238,11 +239,12 @@ let selInfo=null,selT=null;
 const ICON={cm:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5Z"/></svg>',
   er:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 16.5h8.3M3.9 11.6l6.8-6.8a1.6 1.6 0 0 1 2.3 0l2.6 2.6a1.6 1.6 0 0 1 0 2.3l-6.4 6.4H6.7l-2.8-2.8a1.2 1.2 0 0 1 0-1.7ZM8 7.5l5 5"/></svg>',
   pen:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 3.5 4 4-8.2 8.2H4.3v-4L12.5 3.5ZM3 18h14"/></svg>',
+  tag:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 10h14M3 15.5h14"/><circle cx="5.5" cy="4.5" r=".6"/></svg>',
   eye:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10Z"/><circle cx="10" cy="10" r="2.4"/></svg>'};
 const bar=document.createElement("div");bar.className="hl-ui hl-bar";bar.hidden=true;bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Highlight");
 document.body.appendChild(bar);
 function drawBar(info){
-  bar.innerHTML=`<span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-hc="${c}" aria-label="Highlight ${n.toLowerCase()} (${i+1})" title="${n} (${i+1})"><span class="hl-k">${i+1}</span></button>`).join("")}</span><span class="hl-sep"></span>
+  bar.innerHTML=`<span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-hc="${c}" aria-label="Highlight ${n.toLowerCase()} (${i+1})" data-tip="${n} (${i+1})"><span class="hl-k">${i+1}</span></button>`).join("")}</span><span class="hl-sep"></span>
    <button class="hl-tb" data-hc="note" title="Highlight and add a comment (C)">${ICON.cm}<span>Comment</span><kbd class="hl-kbd">C</kbd></button>
    ${info.over?`<button class="hl-tb hl-er" data-hc="erase" title="Remove the highlight from the selected words (E)">${ICON.er}<span>Erase</span><kbd class="hl-kbd">E</kbd></button>`:""}
    ${info.join>1?`<span class="hl-tip">joins ${info.join}</span>`:""}`;
@@ -288,17 +290,37 @@ function drawPen(){
   document.body.dataset.pent=penTool;
   if(!pen){dock.classList.remove("open");dock.innerHTML=`<button class="hl-fab" data-dk="on" aria-pressed="false" title="Highlighter mode (H): anything you select is highlighted at once">${ICON.pen}<span>Highlighter</span><kbd class="hl-kbd">H</kbd></button>`;return;}
   dock.classList.add("open");
-  dock.innerHTML=`<span class="hl-dk-l" title="Highlighter mode is on">${ICON.pen}</span><span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===penTool?" last":""}" data-dk="c:${c}" aria-pressed="${c===penTool}" aria-label="${esc(n)} (${i+1})" title="${esc(n)} (${i+1})"><span class="hl-k">${i+1}</span></button>`).join("")}</span>
+  dock.innerHTML=`<span class="hl-dk-l" title="Highlighter mode is on">${ICON.pen}</span><span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===penTool?" last":""}" data-dk="c:${c}" aria-pressed="${c===penTool}" aria-label="${esc(n)} (${i+1})" data-tip="${esc(n)} (${i+1})"><span class="hl-k">${i+1}</span></button>`).join("")}</span>
    <span class="hl-sep"></span><button class="hl-dk-er${penTool==="x"?" on":""}" data-dk="x" aria-pressed="${penTool==="x"}" title="Eraser (E): drag across highlighted text to erase it, or tap a highlight to remove it">${ICON.er}<span>Erase</span><kbd class="hl-kbd">E</kbd></button>
+   <button class="hl-dk-lg${legOpen?" on":""}" data-dk="lg" aria-expanded="${legOpen}" title="Show and rename what each colour means (L)">${ICON.tag}<span>Legend</span><kbd class="hl-kbd">L</kbd></button>
    <button class="hl-pen-x" data-dk="off" title="Leave highlighter mode (Esc)">Done<kbd class="hl-kbd">Esc</kbd></button>`;
 }
-function setTool(t){penTool=t;store.set("penTool",t);if(t!=="x"){hlLast=t;store.set("hlLast",t);}drawPen();}
-function setPen(on){pen=!!on;document.body.classList.toggle("hl-pen-on",pen);if(pen){bar.hidden=true;if(!pop.hidden)hidePop();}drawPen();
+// legend: what each colour means, editable in place (same names as My notes → Name colours)
+let legOpen=!!store.get("legOpen",false);
+const leg=document.createElement("div");leg.className="hl-ui hl-legend";leg.hidden=true;leg.setAttribute("role","dialog");leg.setAttribute("aria-label","Highlight legend");document.body.appendChild(leg);
+function drawLeg(){
+  leg.innerHTML=`<div class="hl-lg-h"><b>Legend</b><span class="hl-lg-s">Type to rename</span><button class="hl-lg-b" data-lg="reset" title="Back to Rule, Elements, Cases, Traps, Effects">Reset</button><button class="hl-lg-b hl-lg-x" data-lg="x" aria-label="Close legend">✕</button></div>
+   ${hlCols().map(([c,n,d],i)=>`<div class="hl-lg-r${c===penTool?" cur":""}"><button class="hl-dot hl-${c}" data-lg="c:${c}" aria-label="Use ${esc(n)} (${i+1})"><span class="hl-k">${i+1}</span></button>
+    <span class="hl-lg-f"><input data-lgn="${c}" maxlength="24" value="${esc(n===d?"":n)}" placeholder="${d}" aria-label="Name for colour ${i+1}"><small>${n===d?HL_DESC[c]:esc(d)+" · "+HL_DESC[c]}</small></span></div>`).join("")}`;
+}
+function placeLeg(){if(leg.hidden)return;const r=dock.getBoundingClientRect();leg.style.bottom=(innerHeight-r.top+8)+"px";
+  if(innerWidth>640)leg.style.left=Math.max(8,Math.min(r.left,innerWidth-leg.offsetWidth-8))+"px";else leg.style.left="";}
+function setLeg(on){legOpen=!!on;store.set("legOpen",legOpen);leg.hidden=!(legOpen&&pen);if(!leg.hidden){drawLeg();placeLeg();}drawPen();}
+leg.addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(!b)return;const v=b.dataset.lg;
+  if(v==="x")return setLeg(false);
+  if(v==="reset"){store.set("hlNames",{});drawLeg();drawPen();toast("Legend reset to the suggested names");return;}
+  if(v.startsWith("c:")){setTool(v.slice(2));}});
+leg.addEventListener("input",e=>{const i=e.target.closest("[data-lgn]");if(!i)return;const o=hlNames();o[i.dataset.lgn]=i.value.trim();store.set("hlNames",o);drawPen();
+  const row=i.closest(".hl-lg-r"),c=i.dataset.lgn,d=HL_COLORS.find(x=>x[0]===c)[1];const sm=$("small",row);if(sm)sm.textContent=i.value.trim()&&i.value.trim()!==d?d+" · "+HL_DESC[c]:HL_DESC[c];});
+leg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.target.blur();}});
+addEventListener("resize",placeLeg);
+function setTool(t){penTool=t;store.set("penTool",t);if(t!=="x"){hlLast=t;store.set("hlLast",t);}drawPen();if(!leg.hidden)$$(".hl-lg-r",leg).forEach((r,i)=>r.classList.toggle("cur",HL_COLORS[i][0]===t));}
+function setPen(on){pen=!!on;document.body.classList.toggle("hl-pen-on",pen);if(pen){bar.hidden=true;if(!pop.hidden)hidePop();}drawPen();leg.hidden=!(legOpen&&pen);if(!leg.hidden){drawLeg();requestAnimationFrame(placeLeg);}
   $$("[data-pen]").forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});
   if(pen&&!store.get("penTip",0)){store.set("penTip",1);toast(coarse()?"Highlighter on. Select text to highlight it. Tap a highlight for comments and other options.":"Highlighter on. Drag across text to highlight it. Tap a highlight for comments and other options.");}}
 dock.addEventListener("pointerdown",e=>e.preventDefault());
 dock.addEventListener("click",e=>{const b=e.target.closest("[data-dk]");if(!b)return;const v=b.dataset.dk;
-  if(v==="on")return setPen(true);if(v==="off")return setPen(false);if(v==="x")return setTool(penTool==="x"?hlLast:"x");if(v.startsWith("c:"))return setTool(v.slice(2));});
+  if(v==="on")return setPen(true);if(v==="off")return setPen(false);if(v==="lg")return setLeg(!legOpen);if(v==="x")return setTool(penTool==="x"?hlLast:"x");if(v.startsWith("c:"))return setTool(v.slice(2));});
 drawPen();
 let penDown=false;
 document.addEventListener("pointerdown",e=>{penDown=!!(pen&&e.target.closest&&e.target.closest("main.v-review article.tb"));},true);
@@ -316,6 +338,7 @@ document.addEventListener("keydown",e=>{
   if(!pen)return;
   if(/^[1-5]$/.test(k)){e.preventDefault();setTool(HL_COLORS[+k-1][0]);}
   else if(k==="e"){e.preventDefault();setTool(penTool==="x"?hlLast:"x");}
+  else if(k==="l"){e.preventDefault();setLeg(!legOpen);}
   else if(k==="escape"&&!document.body.classList.contains("ff-open")){setPen(false);}
 });
 
@@ -330,7 +353,7 @@ function cmCard(h){
   return `<div class="cm${on?" on":""}${ed?" edit":""}" data-cm="${h.id}"><div class="cm-h"><span class="cm-sw hl-${h.c}"></span><span class="cm-q">${esc(cmShort(h.text,90))}</span></div>
    ${ed?`<textarea class="cm-ta" rows="3" placeholder="Add a comment…" aria-label="Comment">${esc(h.note||"")}</textarea><div class="cm-f"><span class="cm-k">${/Mac/.test(navigator.platform)?"⌘":"Ctrl"}+Enter to save</span><button class="cm-b2" data-cma="cancel">Cancel</button><button class="cm-b2 pri" data-cma="save">${h.note?"Save":"Comment"}</button></div>`
    :`<div class="cm-t">${esc(h.note).replace(/\n/g,"<br>")}</div><div class="cm-m"><span>${cmWhen(h.nt||h.t)}</span><span class="cm-acts"><button data-cma="edit" title="Edit comment" aria-label="Edit comment">✎</button><button data-cma="delnote" title="Delete comment (keeps the highlight)" aria-label="Delete comment">✕</button></span></div>
-    <div class="cm-x"><span class="hl-cols">${hlCols().map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-cmc="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="cm-rm" data-cma="rm">Remove highlight</button></div>`}</div>`;
+    <div class="cm-x"><span class="hl-cols">${hlCols().map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-cmc="${c}" aria-label="${n}" data-tip="${n}"></button>`).join("")}</span><button class="cm-rm" data-cma="rm">Remove highlight</button></div>`}</div>`;
 }
 let cmRO=null,cmRaf=0;
 function cmRender(){
@@ -413,7 +436,7 @@ function hidePop(){if(popId&&cmNew===popId&&HL[popId]&&!HL[popId].note){const id
 function openHLPop(id,focusNote){
   const h=HL[id],m=$(`mark.hl[data-hl="${id}"]`);if(!h||!m)return;popId=id;const wide=cmWide();
   pop.innerHTML=`<div class="hl-pop-h"><span class="cm-sw hl-${h.c}"></span><span class="hl-pop-q">${esc(cmShort(h.text,70))}</span><button class="cd-ic" data-hp="x" aria-label="Close">✕</button></div>
-  <div class="hl-pop-c"><span class="hl-cols">${hlCols().map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-hp="c:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span></div>
+  <div class="hl-pop-c"><span class="hl-cols">${hlCols().map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-hp="c:${c}" aria-label="${n}" data-tip="${n}"></button>`).join("")}</span></div>
   ${wide?"":`<textarea class="cd-in" rows="3" placeholder="Add a comment…" aria-label="Comment">${esc(h.note||"")}</textarea>`}
   <div class="hl-pop-f"><button class="cd-btn sm ghost hl-del" data-hp="del">Remove highlight</button>${wide?`<button class="cd-btn sm pri" data-hp="cm">${ICON.cm} ${h.note?"Edit comment":"Add comment"}</button>`:`<button class="cd-btn sm pri" data-hp="x">Done</button>`}</div>`;
   pop.hidden=false;pop.classList.toggle("sheet",innerWidth<640);
@@ -429,7 +452,7 @@ pop.addEventListener("click",e=>{
   if(v.startsWith("c:")){hlRecolor(id,v.slice(2));$$(".hl-pop-c .hl-dot",pop).forEach(b=>b.classList.toggle("last",b===a));$(".hl-pop-h .cm-sw",pop).className=`cm-sw hl-${v.slice(2)}`;}
 });
 document.addEventListener("click",e=>{
-  if(e.target.closest(".hl-pop,.hl-bar,.hl-dock,.hl-toast,.cm-rail"))return;
+  if(e.target.closest(".hl-pop,.hl-bar,.hl-dock,.hl-legend,.hl-toast,.cm-rail"))return;
   const m=e.target.closest("main.v-review mark.hl");const s=getSelection();
   if(m&&pen&&penTool==="x"){if(!pop.hidden)hidePop();if(!s||s.isCollapsed)hlRemove(m.dataset.hl);return;} // eraser: a tap removes the highlight, no pop-up
   if(m&&(!s||s.isCollapsed)){const id=m.dataset.hl,h=HL[id];
@@ -478,7 +501,7 @@ V.notes=m=>{
      <div class="nt-msg cd-muted" aria-live="polite"></div></details></div>
     <div class="nt-list">${r.html}</div>`;
     const q=$("#ntq",m);q.oninput=()=>{sel.q=q.value;store.set("ntSel",sel);$(".nt-list",m).innerHTML=list().html;};
-    $$("[data-nm]",m).forEach(i=>{i.oninput=()=>{const o=hlNames();o[i.dataset.nm]=i.value.trim();store.set("hlNames",o);drawPen();
+    $$("[data-nm]",m).forEach(i=>{i.oninput=()=>{const o=hlNames();o[i.dataset.nm]=i.value.trim();store.set("hlNames",o);drawPen();if(!leg.hidden)drawLeg();
       const ch=$(`.nt-chips [data-c="${i.dataset.nm}"]`,m);if(ch)ch.childNodes[1].textContent=(i.value.trim()||i.placeholder)+" ";};});
     const fi=$(".nt-bkbox input[type=file]",m);fi.onchange=()=>{const f=fi.files[0];if(!f)return;f.text().then(t=>{$(".nt-bkbox textarea",m).value=t;});};
   }

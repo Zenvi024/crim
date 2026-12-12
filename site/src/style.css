@@ -827,3 +827,32 @@ body.hl-pen-on[data-pent=x] main.v-review mark.hl:hover{text-decoration:line-thr
 .hl-dk-er.on .hl-kbd{border-color:rgba(58,16,16,.35)}
 .hl-toast [data-undo] .hl-kbd{border-color:currentColor;opacity:.6}
 @media (pointer:coarse){.hl-k,.hl-kbd{display:none}}
+
+/* ---------- instant colour labels on hover ---------- */
+.hl-dot[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,3px);background:#0d1410;color:#f3f1ea;font:600 .72rem/1.2 "Libre Franklin",sans-serif;padding:5px 8px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s,transform .1s;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hl-dot[data-tip]:hover::after,.hl-dot[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.cm .hl-dot[data-tip]::after{bottom:auto;top:calc(100% + 8px)}
+@media (hover:none){.hl-dot[data-tip]::after{display:none}}
+
+/* ---------- legend ---------- */
+.hl-dk-lg{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2);background:none;color:inherit;border-radius:999px;padding:5px 11px 5px 8px;font:inherit;cursor:pointer}
+.hl-dk-lg:hover{background:rgba(255,255,255,.08)}.hl-dk-lg.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.hl-legend{position:fixed;left:16px;z-index:86;width:310px;background:#1c2620;color:#f3f1ea;border-radius:16px;padding:10px 12px 12px;box-shadow:0 14px 40px rgba(0,0,0,.32);font:.84rem "Libre Franklin",sans-serif;animation:hlIn .15s ease-out}
+.hl-legend[hidden]{display:none}
+.hl-lg-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.hl-lg-h b{font-size:.9rem}.hl-lg-s{flex:1;font-size:.72rem;color:rgba(243,241,234,.55)}
+.hl-lg-b{border:1px solid rgba(255,255,255,.2);background:none;color:inherit;border-radius:8px;padding:3px 9px;font:600 .74rem "Libre Franklin",sans-serif;cursor:pointer}.hl-lg-b:hover{background:rgba(255,255,255,.08)}
+.hl-lg-x{border:0;padding:3px 7px}
+.hl-lg-r{display:flex;align-items:center;gap:10px;padding:5px 6px;margin:0 -6px;border-radius:10px}
+.hl-lg-r.cur{background:rgba(255,255,255,.07)}
+.hl-legend .hl-y{background:#fde68a}.hl-legend .hl-g{background:#86efac}.hl-legend .hl-b{background:#93c5fd}.hl-legend .hl-p{background:#f9a8d4}.hl-legend .hl-o{background:#fdba74}
+.hl-lg-r.cur .hl-dot{box-shadow:0 0 0 2px #1c2620,0 0 0 4px #f3f1ea}
+.hl-lg-f{flex:1;display:flex;flex-direction:column;min-width:0}
+.hl-lg-f input{width:100%;border:1px solid transparent;background:rgba(255,255,255,.06);color:#f3f1ea;border-radius:7px;padding:4px 8px;font:600 .88rem "Libre Franklin",sans-serif;outline:none}
+.hl-lg-f input::placeholder{color:#f3f1ea;opacity:1}
+.hl-lg-f input:hover{background:rgba(255,255,255,.1)}.hl-lg-f input:focus{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.hl-lg-f input:focus::placeholder{opacity:.4}
+.hl-lg-f small{font-size:.72rem;color:rgba(243,241,234,.6);padding:2px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.hl-legend{left:8px;right:8px;width:auto}.hl-dk-lg span{display:none}.hl-dk-lg{padding:5px 8px}}
+@media print{.hl-legend{display:none!important}}
+body:not(:has(main.v-review)) .hl-legend{display:none}
+@media (max-width:640px){body:has(.hl-legend:not([hidden])) .hl-toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}}
