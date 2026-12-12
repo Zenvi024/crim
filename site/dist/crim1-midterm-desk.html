@@ -909,6 +909,20 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .rb.done .rb-t{background:var(--pri);color:var(--paper);border-color:var(--pri)}
 @media (max-width:640px){.rb-t{right:10px;font-size:.7rem;padding:2px 9px}}
 @media print{.rb{display:none!important}}
+/* ── Mnemonic box under master tables ── */
+.tb-mn{border-top:1px dashed color-mix(in srgb,var(--pri) 45%,var(--line));padding:12px 16px 14px;background:color-mix(in srgb,var(--pri-ss,var(--pri-s)) 70%,var(--card));font-size:.9rem;line-height:1.55;color:var(--ink2)}
+.tb-mn-l{display:inline-flex;align-items:center;gap:6px;font:700 .68rem "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.tb-mn-l::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--pri);transform:rotate(45deg)}
+.tb-mn .tb-mn-h{margin:6px 0 0;font-family:var(--serif,Georgia,serif);font-size:1.08rem;line-height:1.45;color:var(--ink)}
+.tb-mn .tb-mn-s{margin:4px 0 0;font-size:.86rem}
+.mn-k{color:var(--pri);font-weight:700}
+.tb-mn-r{margin:10px 0 0;display:grid;gap:6px}
+.tb-mn-r>div{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:4px 14px;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.tb-mn-r dt{font-weight:600;color:var(--ink)}.tb-mn-r dd{margin:0}
+.tb-mn .tb-mn-t{margin:12px 0 0;font-size:.86rem;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--pri) 40%,transparent)}
+.cram .tb-mn{font-size:.95em}.cram .tb-mn-h{font-size:1.02em}
+@media screen and (max-width:700px){.tb-mn{padding:11px 12px 12px}.tb-mn-r>div{grid-template-columns:1fr;gap:2px}}
+@media print{.tb-mn{background:none}}
 </style>
 </head>
 <body>
@@ -3816,6 +3830,63 @@ cy("prob-2",[
  ["Is probation a right?","No. It is a mere privilege, a matter of the court's discretion within the law (<i>Suyan v. People</i>). Violating the conditions justifies revocation, after which the probationer serves the original sentence."]]);
 cy("a89-4",[["What is prescription of crime, and when does it start?","The loss of the State's right to prosecute after the lapse of the period in Art. 90. It runs from the day the crime is <b>discovered</b> by the offended party, the authorities, or their agents, not from its commission (Art. 91); it is interrupted by the filing of the complaint or information and does not run while the offender is absent from the Philippines."]]);
 add("a89-5","end",K("Fleeing before serving: no prescription","Prescription of the penalty presupposes that the convict <b>evaded service</b>, which means escaping while serving. A convict who flees after the judgment becomes final but before he is ever committed has not evaded service, so the period never starts (<i>Del Castillo v. Torrecampo</i>)."));
+})();
+
+// Memory hooks for the enumerations in RJ's master tables. Written for this site (study aids, not law):
+// each one only re-orders or abbreviates what the table already says. Attached as b.mn to the
+// section's "mt" block and rendered under the table's note.
+(()=>{const SEC={};window.TOPICS.forEach(c=>c.sec.forEach(s=>SEC[s.id]=s));
+const k=s=>`<b class="mn-k">${s}</b>`; // the letter or word to remember
+const MN={
+"a11-1":{h:`${k("Me")}, my ${k("family")}, a ${k("stranger")}; then the ${k("lesser evil")}, my ${k("duty")}, my ${k("boss's order")}.`,
+ sub:"Three people you may defend (¶¶1–3), then three reasons you may act (¶¶4–6).",
+ rows:[
+  [`Self-defense: ${k("URL")}`,`${k("U")}nlawful aggression, ${k("R")}easonable necessity of the means, ${k("L")}ack of sufficient provocation`],
+  ["Relatives and strangers","Same U and R; only the third requisite changes: the relative-defender took no part in the provocation; the stranger-defender had no evil motive"],
+  [`Greater evil: ${k("Real, Greater, No other way")}`,"The evil actually exists; it is greater than the injury done; there is no other practical, less harmful means"],
+  [`Duty: ${k("Duty + Necessary consequence")}`,"Due performance of a duty or lawful exercise of a right or office, and the injury is its necessary consequence"],
+  [`Obedience: ${k("Order, Lawful purpose, Lawful means")}`,"An order from a superior, for a lawful purpose, carried out by lawful means"]],
+ tip:`Only ${k("¶4")} leaves civil liability, and the people who benefited pay it (Art. 101).`},
+"a12-9":{h:`${k("Justifying")} justifies the act. ${k("Exempting")} exempts the actor. ${k("Absolutory")} absolves the penalty.`,
+ sub:"Then the three that move the penalty: Mitigating lowers it, Aggravating raises it, Alternative can go either way.",
+ rows:[
+  [`No crime`,"Only justifying: the act itself is lawful"],
+  [`Crime, no criminal liability`,"Exempting and absolutory"],
+  [`Civil liability exceptions: ${k("4 · 4 · 7")}`,"Art. 11(4) makes the beneficiaries pay; Art. 12(4) accident and Art. 12(7) insuperable cause carry no civil liability"]]},
+"a14-1":{h:`The 21 aggravating circumstances as one crime story, in order, in three acts of seven.`,
+ rows:[
+  [`${k("Act I")} · ¶¶1–7`,`A ${k("public official")} (1) ${k("insults")} the authorities (2), ignores ${k("rank, age, and sex")} and enters a ${k("dwelling")} (3), ${k("abusing confidence")} (4), even at the ${k("Palace")} or a ${k("church")} (5), at ${k("night")} with a ${k("band")} in a ${k("lonely place")} (6), during a ${k("calamity")} (7)`],
+  [`${k("Act II")} · ¶¶8–14`,`He brings ${k("armed men")} (8); he is a ${k("recidivist")} (9) and a ${k("habitual")} offender (10), ${k("paid a price")} (11), using ${k("fire or poison")} (12), after ${k("evident premeditation")} (13), in ${k("disguise")} (14)`],
+  [`${k("Act III")} · ¶¶15–21`,`He uses ${k("superior strength")} (15) and ${k("treachery")} (16), adds ${k("ignominy")} (17), ${k("enters unlawfully")} (18), ${k("breaks a window")} (19), uses ${k("minors")} and a ${k("motor vehicle")} (20), and ends with ${k("cruelty")} (21)`]],},
+"a15-1":{h:`${k("RID")}: ${k("R")}elationship, ${k("I")}ntoxication, ${k("D")}egree of instruction. Each can cut either way.`,
+ rows:[
+  [`Relationship: ${k("Property pardons, Persons punish")}`,"Generally mitigating in crimes against property and aggravating in crimes against persons (see the table for the degree rules)"],
+  [`Intoxication: say ${k("\"HI\"")} and it aggravates`,`${k("H")}abitual or ${k("I")}ntentional intoxication aggravates; otherwise it mitigates, if it impaired his will`],
+  [`Instruction: ${k("low helps, high hurts")}`,"Low instruction mitigates if it bears on the crime; high instruction aggravates when used to commit it"]]},
+"a16-1":{h:`Principals ${k("Do it")}, ${k("Induce it")}, or are ${k("Indispensable")} to it. Accomplices are ${k("useful")}. Accessories come ${k("after")}.`,
+ rows:[
+  [`${k("Before or during")}`,"Principal or accomplice: the test is indispensable versus merely useful cooperation"],
+  [`${k("After")}`,"Accessory: knows the crime was committed and acts afterward (Art. 19)"],
+  [`Light felonies: ${k("accessories walk")}`,"Principals and accomplices are liable; accessories are not (Art. 16)"]]},
+"a16-7":{h:`${k("P")}-${k("C")}-${k("H")}: ${k("Pocket")} the loot, ${k("Cover up")} the evidence, ${k("Hide")} the offender.`,
+ rows:[
+  [`${k("Hide")} is restricted`,"A public officer who abuses his functions (any crime except a light felony), or a private person only for the crimes below"],
+  [`${k("TPMA")} plus habitual`,`${k("T")}reason, ${k("P")}arricide, ${k("M")}urder, an ${k("A")}ttempt on the Chief Executive's life, or a principal known to be habitually guilty of some other crime`]]},
+"a6-1":{h:`${k("Started")}, ${k("Finished")}, ${k("Succeeded")}.`,
+ sub:"Attempted: began but did not perform all the acts. Frustrated: performed all the acts, but no result. Consummated: all the acts, and the result.",
+ rows:[
+  [`${k("Who stopped it?")}`,"Attempted: a cause other than his own spontaneous desistance. Frustrated: causes independent of his will"],
+  [`${k("Rape and Theft skip the F")}`,"No frustrated rape (Orita) and no frustrated theft (Valenzuela)"]]},
+"cx-1":{h:`What binds the crimes together? ${k("One Act")}, a ${k("Means")}, the ${k("Law")}, or ${k("One Mind")}. If nothing binds them, they are ${k("Separate")}.`,
+ rows:[
+  [`${k("One Act")}`,"Compound crime"],
+  [`${k("Means")}`,"Complex crime proper: one offense is a necessary means to commit the other"],
+  [`${k("Law")}`,"Special complex crime: the law fuses them, so Art. 48 does not apply"],
+  [`${k("One Mind")}`,"Continued crime: a series of acts from one criminal resolution, violating one penal provision"]],
+ tip:`Only the first two use ${k("Art. 48")}: the most serious crime's penalty, in its maximum period.`}
+};
+Object.entries(MN).forEach(([id,mn])=>{const s=SEC[id];if(!s)throw new Error("mnemonics.js: no section "+id);
+  const b=s.b.find(x=>x.k==="mt");if(!b)throw new Error("mnemonics.js: no table in "+id);b.mn=mn;});
 })();
 
 // Latin (and key Spanish) maxims and terms across the midterm coverage.
@@ -7694,6 +7765,7 @@ const CYS=store.get("cy",{});
 function cyKey(q){let h=0;for(let i=0;i<q.length;i++)h=(h*31+q.charCodeAt(i))|0;return (h>>>0).toString(36);}
 function cyTally(items){const n=items.length,ok=items.filter(([q])=>CYS[cyKey(q)]==="ok").length,miss=items.filter(([q])=>CYS[cyKey(q)]==="miss").length;return ok||miss?`${ok} of ${n} got${miss?` · ${miss} to redo`:""}`:`${n} question${n>1?"s":""}`;}
 function cyRefresh(box){const lis=$$("li[data-cyk]",box),n=lis.length,ok=lis.filter(l=>l.classList.contains("ok")).length,miss=lis.filter(l=>l.classList.contains("miss")).length;const el=$(".cy-n",box);if(el)el.textContent=ok||miss?`${ok} of ${n} got${miss?` · ${miss} to redo`:""}`:`${n} question${n>1?"s":""}`;const all=$(".cy-all",box);if(all)all.textContent=$$("details",box).every(d=>d.open)?"Hide all":"Reveal all";}
+const mnHTML=m=>`<div class="tb-mn"><span class="tb-mn-l">Mnemonic</span><p class="tb-mn-h">${m.h}</p>${m.sub?`<p class="tb-mn-s">${m.sub}</p>`:""}${m.rows?`<dl class="tb-mn-r">${m.rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`:""}${m.tip?`<p class="tb-mn-t">${m.tip}</p>`:""}</div>`;
 function block(b){
   switch(b.k){
    case"p":return `<p>${b.x}</p>`;
@@ -7712,7 +7784,7 @@ function block(b){
    case"mt":{const L=b.head.map(h=>h.replace(/<[^>]+>/g,"").replace(/"/g,"&quot;")),num=L[0]==="¶",cmp=!L[0];
      const yn=c=>String(c).replace(/^(Yes|No|None)(?=$|[,.;:])/,m=>`<span class="yn ${m==="Yes"?"yn-y":"yn-n"}">${m}</span>`);
      const cell=(c,j)=>num&&j===0?`<td class="mt-num">${c}</td>`:j===(num?1:0)?`<th scope="row" class="mt-rh">${c}</th>`:`<td data-l="${L[j]}">${yn(c)}</td>`;
-     return `<figure class="tb-mt${cmp?" mt-cmp":""}${num?" mt-n":""}"><figcaption class="tb-mt-h"><span class="tb-mt-t">${b.t}</span>${b.src?`<span class="src-tag">${b.src}</span>`:""}</figcaption><div class="tblw"><table class="tb-t mt-t"><colgroup>${L.map((h,j)=>`<col${num&&j===0?' class="c-num"':j===(num?1:0)?' class="c-rh"':""}>`).join("")}</colgroup><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table></div>${b.note?`<div class="tb-mt-n"><span class="tb-mt-nl">Note</span>${b.note}</div>`:""}</figure>`;}
+     return `<figure class="tb-mt${cmp?" mt-cmp":""}${num?" mt-n":""}"><figcaption class="tb-mt-h"><span class="tb-mt-t">${b.t}</span>${b.src?`<span class="src-tag">${b.src}</span>`:""}</figcaption><div class="tblw"><table class="tb-t mt-t"><colgroup>${L.map((h,j)=>`<col${num&&j===0?' class="c-num"':j===(num?1:0)?' class="c-rh"':""}>`).join("")}</colgroup><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table></div>${b.note?`<div class="tb-mt-n"><span class="tb-mt-nl">Note</span>${b.note}</div>`:""}${b.mn?mnHTML(b.mn):""}</figure>`;}
    case"cy":{const n=b.items.length;return `<section class="cy"><header class="cy-h"><span class="cy-ic" aria-hidden="true">?</span><div class="cy-hd"><div class="cy-t">Check yourself</div><div class="cy-sub">Answer in your head, then tap</div></div><div class="cy-meta">${b.src?`<span class="src-tag">${b.src}</span>`:""}<span class="cy-n" data-n="${n}">${cyTally(b.items)}</span>${n>1?`<button type="button" class="cy-all">Reveal all</button>`:""}</div></header>
      <ol class="cy-list">${b.items.map(([q,a],i)=>{const k=cyKey(q),v=CYS[k]||"";return `<li class="${v}" data-cyk="${k}"><details class="cy-q"><summary><span class="cy-num">${i+1}</span><span class="cy-qt">${q}</span><span class="cy-chev" aria-hidden="true"></span></summary><div class="cy-a"><div class="cy-al">Answer</div><div class="cy-ax">${a}</div><div class="cy-rate"><span>How did you do?</span><button type="button" data-cyr="ok" class="${v==="ok"?"on":""}">✓ Got it</button><button type="button" data-cyr="miss" class="${v==="miss"?"on":""}">✗ Missed it</button></div></div></details></li>`;}).join("")}</ol></section>`;}
    case"cov":return `<aside class="tb-call c-cov"><div class="tb-call-t">◌ Coverage</div><div>${b.x}</div></aside>`;

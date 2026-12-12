@@ -899,3 +899,17 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .rb.done .rb-t{background:var(--pri);color:var(--paper);border-color:var(--pri)}
 @media (max-width:640px){.rb-t{right:10px;font-size:.7rem;padding:2px 9px}}
 @media print{.rb{display:none!important}}
+/* ── Mnemonic box under master tables ── */
+.tb-mn{border-top:1px dashed color-mix(in srgb,var(--pri) 45%,var(--line));padding:12px 16px 14px;background:color-mix(in srgb,var(--pri-ss,var(--pri-s)) 70%,var(--card));font-size:.9rem;line-height:1.55;color:var(--ink2)}
+.tb-mn-l{display:inline-flex;align-items:center;gap:6px;font:700 .68rem "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.tb-mn-l::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--pri);transform:rotate(45deg)}
+.tb-mn .tb-mn-h{margin:6px 0 0;font-family:var(--serif,Georgia,serif);font-size:1.08rem;line-height:1.45;color:var(--ink)}
+.tb-mn .tb-mn-s{margin:4px 0 0;font-size:.86rem}
+.mn-k{color:var(--pri);font-weight:700}
+.tb-mn-r{margin:10px 0 0;display:grid;gap:6px}
+.tb-mn-r>div{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:4px 14px;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.tb-mn-r dt{font-weight:600;color:var(--ink)}.tb-mn-r dd{margin:0}
+.tb-mn .tb-mn-t{margin:12px 0 0;font-size:.86rem;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--pri) 40%,transparent)}
+.cram .tb-mn{font-size:.95em}.cram .tb-mn-h{font-size:1.02em}
+@media screen and (max-width:700px){.tb-mn{padding:11px 12px 12px}.tb-mn-r>div{grid-template-columns:1fr;gap:2px}}
+@media print{.tb-mn{background:none}}
