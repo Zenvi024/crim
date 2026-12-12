@@ -8162,10 +8162,10 @@ function hlNear(secId,T,s,e,touch){
 let hlUndoSnap=null;
 const hlSnap=()=>{hlUndoSnap=JSON.stringify(HL);};
 function hlUndo(){if(!hlUndoSnap)return;HL=JSON.parse(hlUndoSnap);hlUndoSnap=null;cmEdit=null;cmNew=null;saveHL();hlRefresh();toast("Undone");}
-// create a highlight, or join it with the highlights it overlaps or touches
+// create a highlight, or join it with the highlights it overlaps (neighbours that only touch stay separate)
 function hlCommit(si,c){
   const sec=hlSec(si.sec);if(!sec)return null;const T=secText(sec);hlSnap();
-  const hits=hlNear(si.sec,T,si.s,si.e,true);let s=si.s,e=si.e;hits.forEach(({a})=>{s=Math.min(s,a[0]);e=Math.max(e,a[1]);});
+  const hits=hlNear(si.sec,T,si.s,si.e,false);let s=si.s,e=si.e;hits.forEach(({a})=>{s=Math.min(s,a[0]);e=Math.max(e,a[1]);});
   let h,fresh=false;
   if(hits.length){hits.sort((x,y)=>(y.h.note?1:0)-(x.h.note?1:0)||x.h.t-y.h.t);h=hits[0].h;
     const notes=[...new Set(hits.map(x=>x.h.note).filter(Boolean))];h.note=notes.join("\n\n");if(notes.length>1)h.nt=Date.now();
@@ -8229,7 +8229,7 @@ function readSel(){
 }
 function checkSel(){
   if(pen)return;const si=readSel();if(!si){bar.hidden=true;selInfo=null;return;}
-  const over=hlNear(si.sec,si.T,si.s,si.e,false).length,join=hlNear(si.sec,si.T,si.s,si.e,true).length+1;
+  const over=hlNear(si.sec,si.T,si.s,si.e,false).length,join=over+1;
   selInfo=si;drawBar({over,join:over||join>1?join:0});
   bar.hidden=false;const rect=si.r.getBoundingClientRect(),bw=bar.offsetWidth,bh=bar.offsetHeight;
   let top=rect.bottom+(coarse()?30:12);if(top+bh>innerHeight-8)top=rect.top-bh-12;top=Math.min(Math.max(8,top),innerHeight-bh-8);
