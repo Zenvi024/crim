@@ -171,10 +171,12 @@ const hlArt=()=>$("main.v-review article.tb");
 // redraw every highlight in the open chapter (used after any change, so joins, splits and undo all render the same way)
 function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",art));applyHL(art);cmRender();hlToc();}
 // contents panel: coloured dots beside sections you've highlighted, and a count beside each chapter
-function hlToc(){const m=$("main.v-review");if(!m)return;const bySec={};
-  Object.values(HL).forEach(h=>{(bySec[h.sec]=bySec[h.sec]||new Set()).add(h.c);});
-  $$(".tb-toc-secs a[data-jump]",m).forEach(a=>{const x=$(".hl-tocd",a);if(x)x.remove();const c=bySec[a.dataset.jump];if(!c)return;
-    a.insertAdjacentHTML("beforeend",`<span class="hl-tocd" aria-label="Highlighted">${HL_COLORS.filter(([k])=>c.has(k)).map(([k])=>`<i class="hl-${k}"></i>`).join("")}</span>`);});
+function hlToc(){const m=$("main.v-review");if(!m)return;const bySec={},byCh={};
+  Object.values(HL).forEach(h=>{const g=bySec[h.sec]=bySec[h.sec]||{n:0,c:new Set()};g.n++;g.c.add(h.c);const o=zOf(h.sec);if(o)byCh[o.t.k]=(byCh[o.t.k]||0)+1;});
+  const lbl=n=>`${n} highlight${n>1?"s":""}`;
+  $$(".tb-toc-secs a[data-jump]",m).forEach(a=>{const x=$(".hl-tocd",a);if(x)x.remove();const g=bySec[a.dataset.jump];if(!g)return;
+    a.insertAdjacentHTML("beforeend",`<span class="hl-tocd" title="${lbl(g.n)}" aria-label="${lbl(g.n)}">${HL_COLORS.filter(([k])=>g.c.has(k)).map(([k])=>`<i class="hl-${k}"></i>`).join("")}<b>${g.n}</b></span>`);});
+  $$(".tb-toc-ch>button[data-ch]",m).forEach(b=>{const x=$(".hl-tocn",b);if(x)x.remove();const n=byCh[b.dataset.ch];if(n)b.insertAdjacentHTML("beforeend",`<span class="hl-tocn" title="${lbl(n)}" aria-label="${lbl(n)}">${n}</span>`);});
 }
 
 // ---------- editing operations ----------

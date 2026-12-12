@@ -856,3 +856,6 @@ body.hl-pen-on[data-pent=x] main.v-review mark.hl:hover{text-decoration:line-thr
 @media print{.hl-legend{display:none!important}}
 body:not(:has(main.v-review)) .hl-legend{display:none}
 @media (max-width:640px){body:has(.hl-legend:not([hidden])) .hl-toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}}
+.hl-tocd b{font:600 .66rem/1 "Libre Franklin",sans-serif;color:var(--mute);margin-left:3px;align-self:center}
+.hl-tocd{align-items:center}
+.hl-tocn{align-self:center;flex:none;font:600 .66rem/1.5 "Libre Franklin",sans-serif;background:color-mix(in srgb,#eab308 22%,transparent);color:var(--ink2);border-radius:999px;padding:0 6px;margin-left:4px}
