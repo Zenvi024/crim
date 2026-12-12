@@ -133,6 +133,11 @@ function runGate(el){
   show(G.start);
 }
 function vizHTML(id){const v=VIZ[id];if(!v)return"";return `<div class="vz-wrap" data-viz="${id}">${typeof v==="function"?v():v.html()}</div>`;}
+// "Check yourself" self-ratings, kept on this device, keyed by a hash of the question
+const CYS=store.get("cy",{});
+function cyKey(q){let h=0;for(let i=0;i<q.length;i++)h=(h*31+q.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function cyTally(items){const n=items.length,ok=items.filter(([q])=>CYS[cyKey(q)]==="ok").length,miss=items.filter(([q])=>CYS[cyKey(q)]==="miss").length;return ok||miss?`${ok} of ${n} got${miss?` · ${miss} to redo`:""}`:`${n} question${n>1?"s":""}`;}
+function cyRefresh(box){const lis=$$("li[data-cyk]",box),n=lis.length,ok=lis.filter(l=>l.classList.contains("ok")).length,miss=lis.filter(l=>l.classList.contains("miss")).length;const el=$(".cy-n",box);if(el)el.textContent=ok||miss?`${ok} of ${n} got${miss?` · ${miss} to redo`:""}`:`${n} question${n>1?"s":""}`;const all=$(".cy-all",box);if(all)all.textContent=$$("details",box).every(d=>d.open)?"Hide all":"Reveal all";}
 function block(b){
   switch(b.k){
    case"p":return `<p>${b.x}</p>`;
@@ -152,7 +157,8 @@ function block(b){
      const yn=c=>String(c).replace(/^(Yes|No|None)(?=$|[,.;:])/,m=>`<span class="yn ${m==="Yes"?"yn-y":"yn-n"}">${m}</span>`);
      const cell=(c,j)=>num&&j===0?`<td class="mt-num">${c}</td>`:j===(num?1:0)?`<th scope="row" class="mt-rh">${c}</th>`:`<td data-l="${L[j]}">${yn(c)}</td>`;
      return `<figure class="tb-mt${cmp?" mt-cmp":""}${num?" mt-n":""}"><figcaption class="tb-mt-h"><span class="tb-mt-t">${b.t}</span>${b.src?`<span class="src-tag">${b.src}</span>`:""}</figcaption><div class="tblw"><table class="tb-t mt-t"><colgroup>${L.map((h,j)=>`<col${num&&j===0?' class="c-num"':j===(num?1:0)?' class="c-rh"':""}>`).join("")}</colgroup><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table></div>${b.note?`<div class="tb-mt-n"><span class="tb-mt-nl">Note</span>${b.note}</div>`:""}</figure>`;}
-   case"cy":return `<div class="tb-drill tb-cy"><div class="tb-drill-t">Check yourself <span class="cd-muted">answer in your head, then tap</span>${b.src?` <span class="src-tag">${b.src}</span>`:""}</div>${b.items.map(([q,a])=>`<details><summary>${q}</summary><div class="ans">${a}</div></details>`).join("")}</div>`;
+   case"cy":{const n=b.items.length;return `<section class="cy"><header class="cy-h"><span class="cy-ic" aria-hidden="true">?</span><div class="cy-hd"><div class="cy-t">Check yourself</div><div class="cy-sub">Answer in your head, then tap</div></div><div class="cy-meta">${b.src?`<span class="src-tag">${b.src}</span>`:""}<span class="cy-n" data-n="${n}">${cyTally(b.items)}</span>${n>1?`<button type="button" class="cy-all">Reveal all</button>`:""}</div></header>
+     <ol class="cy-list">${b.items.map(([q,a],i)=>{const k=cyKey(q),v=CYS[k]||"";return `<li class="${v}" data-cyk="${k}"><details class="cy-q"><summary><span class="cy-num">${i+1}</span><span class="cy-qt">${q}</span><span class="cy-chev" aria-hidden="true"></span></summary><div class="cy-a"><div class="cy-al">Answer</div><div class="cy-ax">${a}</div><div class="cy-rate"><span>How did you do?</span><button type="button" data-cyr="ok" class="${v==="ok"?"on":""}">✓ Got it</button><button type="button" data-cyr="miss" class="${v==="miss"?"on":""}">✗ Missed it</button></div></div></details></li>`;}).join("")}</ol></section>`;}
    case"cov":return `<aside class="tb-call c-cov"><div class="tb-call-t">◌ Coverage</div><div>${b.x}</div></aside>`;
    case"gate":return gateHTML(b.id);
    case"wi":return `<div class="wi" data-a="${b.a}"><div class="wi-h"><span class="mono">Which is it?</span></div><div class="wi-q">${b.q}</div><div class="wi-o">${b.o.map((o,i)=>`<button class="wi-b" data-i="${i}">${o}</button>`).join("")}</div><div class="wi-why" hidden><b class="wi-v"></b> ${b.why} <button class="wi-r">Try again</button></div></div>`;
@@ -257,9 +263,12 @@ V.review=(m,arg)=>{
     const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=j.dataset.jump==="__end"?$("#review",m):$("#sec-"+j.dataset.jump,m);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
     const r=e.target.closest("[data-read]");if(r){const id=r.dataset.read;read[id]=!read[id];save();r.classList.toggle("done",!!read[id]);r.textContent=read[id]?"✓ Read":"Mark section read";const a=$(`[data-jump="${id}"]`,m);if(a)a.classList.toggle("rd",!!read[id]);const q=chProg(T);$(".tb-ch-tools .pg i",m).style.width=q.p*100+"%";$(".tb-ch-tools span",m).textContent=`${q.r}/${q.n} read`;if(read[id]){const nx=r.closest(".tb-sec").nextElementSibling;}return;}
     if(e.target.closest("[data-cram]")){go("cram",key);return;}
+    const cyr=e.target.closest("[data-cyr]");if(cyr){const li=cyr.closest("li[data-cyk]"),k=li.dataset.cyk,v=cyr.dataset.cyr;if(CYS[k]===v)delete CYS[k];else CYS[k]=v;store.set("cy",CYS);li.classList.toggle("ok",CYS[k]==="ok");li.classList.toggle("miss",CYS[k]==="miss");$$("[data-cyr]",li).forEach(x=>x.classList.toggle("on",x.dataset.cyr===CYS[k]));cyRefresh(li.closest(".cy"));return;}
+    const cya=e.target.closest(".cy-all");if(cya){const box=cya.closest(".cy"),ds=$$("details",box),open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);cyRefresh(box);return;}
     if(e.target.closest("[data-recallbtn]")){setRecall(!recall);return;}
     if(e.target.closest("[data-reblur]")){$$(".rc.show",m).forEach(x=>x.classList.remove("show"));return;}
   };
+  m.addEventListener("toggle",e=>{const box=e.target.closest&&e.target.closest(".cy");if(box)cyRefresh(box);},true);
   if(spy)spy.disconnect();
   if("IntersectionObserver" in window){spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.dataset.sec;store.set("lastSec",id);$$(".tb-toc-secs a",m).forEach(a=>a.classList.toggle("cur",a.dataset.jump===id));}});},{rootMargin:"-30% 0px -60% 0px"});$$(".tb-sec[data-sec]",m).forEach(s=>spy.observe(s));}
   if(arg.sec){const el=$("#sec-"+arg.sec,m);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30);}

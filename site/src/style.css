@@ -508,8 +508,6 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
  .tb-mt-n{padding:9px 12px 11px}
 }
 .src-tag{font-family:"Libre Franklin";font-size:.7rem;font-weight:600;letter-spacing:.02em;padding:1px 7px;border-radius:99px;background:var(--blue-s);color:var(--blue);white-space:nowrap}
-.tb-cy{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
-.tb-cy .ans{color:var(--ink);font-weight:400;line-height:1.5}
 .c-cov{background:var(--card);border-style:dashed;border-color:var(--ink2)}.c-cov .tb-call-t{color:var(--ink2)}
 
 /* ── Cram sheets ── */
@@ -546,3 +544,39 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
  .cram .cr-ch>header+.cr-sec,.cram .cr-sec{orphans:3;widows:3}
  .cram *{box-shadow:none !important}
 }
+
+/* ── Check yourself ── */
+.cy{margin:24px 0 10px;border:1px solid color-mix(in srgb,var(--pri) 22%,var(--line));border-radius:14px;background:var(--card);overflow:hidden;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent)}
+.cy-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:color-mix(in srgb,var(--pri-s) 55%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--pri) 18%,var(--line))}
+.cy-ic{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pri);color:var(--card);display:grid;place-items:center;font:800 .95rem "Libre Franklin"}
+.cy-hd{min-width:0}.cy-t{font:700 1rem/1.25 "Libre Franklin";color:var(--ink)}.cy-sub{font:500 .78rem "Libre Franklin";color:var(--mute);margin-top:1px}
+.cy-meta{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:flex-end}
+.cy-n{font:600 .72rem "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.cy-all{font:600 .76rem "Libre Franklin";border:1px solid color-mix(in srgb,var(--pri) 30%,var(--line));background:var(--card);color:var(--pri);border-radius:99px;padding:4px 11px;cursor:pointer}
+.cy-all:hover{background:var(--pri-s)}
+.cy-list{list-style:none;margin:0;padding:0}
+.cy-list>li{margin:0;padding:0}.cy-list>li+li{border-top:1px solid var(--line)}
+.cy-q>summary{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;cursor:pointer;font:500 .96rem/1.45 "Libre Franklin";color:var(--ink);transition:background .12s}
+.cy-q>summary::-webkit-details-marker{display:none}
+.cy-q>summary:hover{background:color-mix(in srgb,var(--pri-s) 45%,transparent)}
+.cy-q>summary:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+.cy-q[open]>summary{font-weight:600}
+.cy-num{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pri) 55%,transparent);color:var(--pri);font:700 .72rem/21px "IBM Plex Mono",monospace;text-align:center;margin-top:-1px;transition:background .15s,color .15s}
+.cy-qt{flex:1;min-width:0}
+.cy-chev{flex:0 0 auto;width:8px;height:8px;margin:6px 4px 0 0;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .18s}
+.cy-q[open] .cy-chev{transform:rotate(-135deg);margin-top:10px}
+.cy-a{margin:0 16px 14px 52px;padding:10px 14px 11px;border-left:3px solid var(--pri);background:var(--pri-ss);border-radius:0 10px 10px 0;line-height:1.55;animation:cyIn .18s ease-out}
+@keyframes cyIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cy-a{animation:none}.cy-chev,.cy-num{transition:none}}
+.cy-al{font:700 .66rem "Libre Franklin";letter-spacing:.09em;text-transform:uppercase;color:var(--pri);margin-bottom:3px}
+.cy-ax{color:var(--ink)}
+.cy-rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--pri) 25%,transparent);font:500 .78rem "Libre Franklin";color:var(--mute)}
+.cy-rate span{margin-right:4px}
+.cy-rate button{font:600 .78rem "Libre Franklin";border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:99px;padding:4px 12px;cursor:pointer}
+.cy-rate button:hover{border-color:var(--ink2)}
+.cy-rate button.on[data-cyr=ok]{background:var(--pri-s);color:var(--pri);border-color:color-mix(in srgb,var(--pri) 45%,transparent)}
+.cy-rate button.on[data-cyr=miss]{background:var(--red-s);color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.cy-list>li.ok .cy-num{background:var(--pri);color:var(--card);border-color:var(--pri);font-size:0}
+.cy-list>li.ok .cy-num::before{content:"✓";font-size:.78rem}
+.cy-list>li.miss .cy-num{background:var(--red-s);color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+@media (max-width:600px){.cy-h{flex-wrap:wrap;padding:11px 13px}.cy-meta{margin-left:42px;justify-content:flex-start;width:100%}.cy-q>summary{padding:12px 13px;gap:10px}.cy-a{margin:0 13px 13px 13px}.cy-rate span{flex:0 0 100%;margin:0 0 2px}}
