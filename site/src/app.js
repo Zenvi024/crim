@@ -190,6 +190,7 @@ function wiLayout(w){
   const pos=$(".wi-pos",w);if(pos)pos.textContent=cur<cards.length?`${cur+1} / ${cards.length}`:"Done";
   $$(".wi-pips i",w).forEach((p,i)=>p.classList.toggle("cur",i===cur));
   w.dataset.left=Math.max(0,Math.min(2,cards.length-cur-1));
+  clearTimeout(w._cl);w._cl=setTimeout(()=>typeof cmLayout==="function"&&cmLayout(),420);
 }
 function wiShow(card){const w=card.closest(".wi");clearTimeout(w._t);w.dataset.cur=card.dataset.i;$(".wi-end",w).hidden=true;w.classList.remove("ended");wiLayout(w);}
 function wiNext(w){
@@ -200,7 +201,7 @@ function wiNext(w){
   $(".wi-score b",end).textContent=`${ok} of ${cards.length}`;
   $(".wi-score span",end).textContent=ok===cards.length?"Clean sweep.":done<cards.length?"Some cards were skipped.":ok>=cards.length-1?"Nearly perfect. Tap a card to read it again.":"Tap a miss to read the reason again.";
   $(".wi-rev",end).innerHTML=cards.map((c,i)=>{const r=c.dataset.res,rt=$(".wi-b.right",c)||$$(".wi-b",c)[+c.dataset.a];
-    return `<li class="${r==="1"?"ok":r==="0"?"no":"sk"}"><button data-wigo="${i}"><span class="wi-rk">${r==="1"?"✓":r==="0"?"✗":"–"}</span><span class="wi-rq">${$(".wi-q",c).innerHTML}</span><small>${rt?rt.textContent:""}</small></button></li>`;}).join("");
+    return `<li class="${r==="1"?"ok":r==="0"?"no":"sk"}"><button data-wigo="${i}"><span class="wi-rk">${r==="1"?"✓":r==="0"?"✗":"–"}</span><span class="wi-rq">${(q=>{$$("mark.hl",q).forEach(m=>m.replaceWith(...m.childNodes));return q.innerHTML;})($(".wi-q",c).cloneNode(true))}</span><small>${rt?rt.textContent:""}</small></button></li>`;}).join("");
   end.hidden=false;
 }
 document.addEventListener("click",e=>{
@@ -290,11 +291,11 @@ function chapterHTML(T,ti,p){
    <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;
   return `  <article class="tb" data-ffch="${T.k}">
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
-    <p class="tb-lead">${linkCases(T.lead)}</p>
-    ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
+    <div data-hlz="${T.k}__ov"><p class="tb-lead">${linkCases(T.lead)}</p>
+    ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}</div>
     <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><button class="cd-btn sm ghost" data-cram title="One printable page set for this chapter">Cram sheet</button><button class="cd-btn sm ghost hl-penbtn" data-pen aria-pressed="false" title="Highlighter pen: anything you select is highlighted at once">🖍 Highlighter</button><button class="cd-btn sm ghost" data-cmtog hidden></button><span class="cd-muted" data-rccount></span></div></header>
    ${T.sec.map(secHTML).join("")}
-   ${T.end.length?`<section class="tb-sec tb-review" id="review"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
+   ${T.end.length?`<section class="tb-sec tb-review" id="review" data-hlz="${T.k}__rev"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>
   </article>`;
 }

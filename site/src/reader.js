@@ -115,7 +115,11 @@ document.addEventListener("click",e=>{
 // in a margin beside the text on wide screens (like comments in a document editor) and in a sheet on small screens.
 let HL=store.get("hl",{});const saveHL=()=>store.set("hl",HL);
 const HL_COLORS=[["y","Yellow"],["g","Green"],["b","Blue"],["p","Pink"]];
-const HL_EXCL=".vz-wrap,.gt,.tb-sec-end,.wi,.tb-sec-n,.hl-ui";
+const HL_EXCL=".gt,.tb-sec-n,.hl-ui,button,svg,input,select,textarea,.vz-out,[data-v],.wi-h,.wi-v,.wi-end,.wi-nx,.tb-sec-end";
+// Highlightable zones: every reviewer section, plus each chapter's overview (lead + goals) and its chapter review.
+const ZSEL="main.v-review .tb-sec[data-sec],main.v-review [data-hlz]";
+const zid=el=>el.dataset.hlz||el.dataset.sec;
+const zOf=id=>{if(SEC_OF[id])return SEC_OF[id];const m=/^(.*)__(ov|rev)$/.exec(id||"");const t=m&&TOPICS.find(x=>x.k===m[1]);return t?{t,i:m[2]==="ov"?-1:9999,s:{t:m[2]==="ov"?"Chapter overview":"Chapter review"},z:1}:null;};
 let hlLast=store.get("hlLast","y");if(!HL_COLORS.some(([c])=>c===hlLast))hlLast="y";
 function tnodes(root){
   const out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement&&t.parentElement.closest(HL_EXCL)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -148,8 +152,8 @@ function findAnchor(T,h){
   return best;
 }
 function applyHL(root){
-  $$(".tb-sec[data-sec]",root).forEach(sec=>{
-    const list=Object.values(HL).filter(h=>h.sec===sec.dataset.sec);if(!list.length)return;
+  $$(".tb-sec[data-sec],[data-hlz]",root).forEach(sec=>{
+    const list=Object.values(HL).filter(h=>h.sec===zid(sec));if(!list.length)return;
     const T=secText(sec);
     list.map(h=>[h,findAnchor(T,h)]).filter(x=>x[1]).sort((a,b)=>a[1][0]-b[1][0]).forEach(([h,a])=>wrapHL(sec,a[0],a[1],h));
   });
@@ -157,7 +161,7 @@ function applyHL(root){
 function unwrapMarks(ms){ms.forEach(m=>{const p=m.parentNode;if(!p)return;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize();});}
 function unwrapHL(id){unwrapMarks($$(`mark.hl[data-hl="${id}"]`));}
 function restyleHL(h){const ms=$$(`mark.hl[data-hl="${h.id}"]`);ms.forEach((m,i)=>{m.className=hlCls(h,i===ms.length-1,i===0);});}
-const secLabel=id=>{const o=SEC_OF[id];return o?`${o.t.num}.${o.i+1} ${o.s.t}`:"A hidden chapter";};
+const secLabel=id=>{const o=zOf(id);return o?(o.z?`${o.t.num} · ${o.s.t}`:`${o.t.num}.${o.i+1} ${o.s.t}`):"A hidden chapter";};
 const hlArt=()=>$("main.v-review article.tb");
 // redraw every highlight in the open chapter (used after any change, so joins, splits and undo all render the same way)
 function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",art));applyHL(art);cmRender();}
@@ -165,13 +169,17 @@ function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",a
 // ---------- editing operations ----------
 const WORD=/[\p{L}\p{N}]/u,WORDX=/[\p{L}\p{N}’'\-]/u;
 // a selection that starts or ends inside a word is widened to the whole word
-function snapWords(T,a,b){
-  if(a>0&&WORD.test(T[a]||"")&&WORDX.test(T[a-1])){while(a>0&&WORDX.test(T[a-1]))a--;while(a<b&&!WORD.test(T[a]))a++;}
-  if(b<T.length&&WORD.test(T[b-1]||"")&&WORDX.test(T[b])){while(b<T.length&&WORDX.test(T[b]))b++;while(b>a&&!WORD.test(T[b-1]))b--;}
+// Offsets where one block (paragraph, list item, table cell, heading…) ends and the next begins,
+// so snapping never glues the last word of one block to the first word of the next.
+const HL_BLK="p,li,td,th,dt,dd,h1,h2,h3,h4,h5,h6,summary,blockquote,tr,div,section,ul,ol,table,details,figure,figcaption,header";
+function blockBounds(sec){const B=new Set();let pos=0,prev=null;for(const t of tnodes(sec)){const k=t.parentElement.closest(HL_BLK);if(prev&&k!==prev)B.add(pos);prev=k;pos+=t.data.length;}return B;}
+function snapWords(T,a,b,B){B=B||new Set();
+  if(a>0&&WORD.test(T[a]||"")&&WORDX.test(T[a-1])&&!B.has(a)){while(a>0&&WORDX.test(T[a-1])&&!B.has(a))a--;while(a<b&&!WORD.test(T[a]))a++;}
+  if(b<T.length&&WORD.test(T[b-1]||"")&&WORDX.test(T[b])&&!B.has(b)){while(b<T.length&&WORDX.test(T[b])&&!B.has(b))b++;while(b>a&&!WORD.test(T[b-1]))b--;}
   return[a,b];
 }
 const hlNewId=()=>"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const hlSec=id=>$(`main.v-review .tb-sec[data-sec="${id}"]`);
+const hlSec=id=>$(`main.v-review .tb-sec[data-sec="${id}"],main.v-review [data-hlz="${id}"]`);
 function setSpan(h,T,s,e){while(s<e&&/\s/.test(T[s]))s++;while(e>s&&/\s/.test(T[e-1]))e--;if(e-s<1)return false;h.s=s;h.e=e;h.text=T.slice(s,e);h.pre=T.slice(Math.max(0,s-40),s);h.suf=T.slice(e,e+40);return true;}
 // highlights in this section that overlap [s,e) or, with touch, sit next to it (only spaces or punctuation between)
 function hlNear(secId,T,s,e,touch){
@@ -240,11 +248,11 @@ function barAct(c){
 function readSel(){
   const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed||tab!=="review")return null;
   const r=s.getRangeAt(0),ca=r.commonAncestorContainer,el=ca.nodeType===1?ca:ca.parentElement;
-  const sec=el&&el.closest("main.v-review .tb-sec[data-sec]");if(!sec||el.closest(".hl-ui"))return null;
+  const sec=el&&el.closest(ZSEL);if(!sec||el.closest(".hl-ui"))return null;
   const o=rangeOffsets(sec,r);if(!o)return null;
   const T=secText(sec);let[a,b]=o;while(a<b&&/\s/.test(T[a]))a++;while(b>a&&/\s/.test(T[b-1]))b--;
-  [a,b]=snapWords(T,a,b);if(b-a<2||b-a>3000)return null;
-  return {sec:sec.dataset.sec,s:a,e:b,r,T};
+  [a,b]=snapWords(T,a,b,blockBounds(sec));if(b-a<2||b-a>3000)return null;
+  return {sec:zid(sec),s:a,e:b,r,T};
 }
 function checkSel(){
   if(pen)return;const si=readSel();if(!si){bar.hidden=true;selInfo=null;return;}
@@ -305,9 +313,14 @@ function cmRender(){
 }
 const cmQueue=()=>{cancelAnimationFrame(cmRaf);cmRaf=requestAnimationFrame(cmLayout);};
 // each bubble sits level with its highlight; the active one wins, and the others make room above and below it
+// Where a mark sits on screen: a deck card that is not on top, or a closed drill answer, anchors to what is visible.
+function hlVis(m){const off=m.closest(".wi-s:not(.on)");if(off)return off.closest(".wi");let el=m;while(el&&!el.getClientRects().length)el=el.parentElement;return el||m;}
+function hlReveal(id){const m=$(`main article.tb mark.hl[data-hl="${id}"]`);if(!m)return;
+  for(let d=m.closest("details:not([open])");d;d=d.parentElement&&d.parentElement.closest("details:not([open])"))d.open=true;
+  const c=m.closest(".wi-s:not(.on)");if(c&&typeof wiShow==="function")wiShow(c);}
 function cmLayout(){
   const rail=$("main .cm-rail");if(!rail)return;const rt=rail.getBoundingClientRect().top;
-  const cs=$$(".cm",rail).map(el=>{const m=$(`main article.tb mark.hl[data-hl="${el.dataset.cm}"]`);return {el,want:m?m.getBoundingClientRect().top-rt-8:0,h:el.offsetHeight};}).sort((a,b)=>a.want-b.want);
+  const cs=$$(".cm",rail).map(el=>{const m=$(`main article.tb mark.hl[data-hl="${el.dataset.cm}"]`);return {el,want:m?hlVis(m).getBoundingClientRect().top-rt-8:0,h:el.offsetHeight};}).sort((a,b)=>a.want-b.want);
   const G=10,top=[],ai=cs.findIndex(c=>c.el.classList.contains("on"));
   if(ai<0){let y=-1e9;cs.forEach((c,i)=>{top[i]=Math.max(c.want,y);y=top[i]+c.h+G;});}
   else{top[ai]=cs[ai].want;let y=top[ai]+cs[ai].h+G;for(let i=ai+1;i<cs.length;i++){top[i]=Math.max(cs[i].want,y);y=top[i]+cs[i].h+G;}
@@ -341,7 +354,7 @@ document.addEventListener("click",e=>{
     if(v==="edit"){cmEdit=id;cmActive=id;return cmRender();}
     if(v==="delnote"){hlSnap();h.note="";saveHL();restyleHL(h);cmActive=null;cmRender();toast("Comment deleted",true);return;}
     if(v==="rm")return hlRemove(id);}
-  if(!card.classList.contains("edit"))cmSetActive(id);
+  if(!card.classList.contains("edit")){hlReveal(id);cmSetActive(id);}
 });
 document.addEventListener("keydown",e=>{
   const ta=e.target.closest&&e.target.closest(".cm-ta");if(!ta)return;const id=ta.closest(".cm").dataset.cm;
@@ -399,20 +412,20 @@ function afterReview(m,arg){
   const c=$("[data-rccount]",m);if(c)c.textContent=n?`${n} key terms`:"";
   $$("[data-pen]",m).forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});
   cmRender();setTimeout(cmLayout,120);
-  if(arg&&arg.hl){const mk=$(`mark.hl[data-hl="${arg.hl}"]`,m);if(mk)setTimeout(()=>{mk.scrollIntoView({block:"center"});$$(`mark.hl[data-hl="${arg.hl}"]`,m).forEach(x=>x.classList.add("flash"));cmLayout();},60);}
+  if(arg&&arg.hl){hlReveal(arg.hl);const mk=$(`mark.hl[data-hl="${arg.hl}"]`,m);if(mk)setTimeout(()=>{hlVis(mk).scrollIntoView({block:"center"});$$(`mark.hl[data-hl="${arg.hl}"]`,m).forEach(x=>x.classList.add("flash"));cmLayout();},60);}
 }
 
 // ---------- MY NOTES ----------
 const backup=()=>JSON.stringify({app:"crim1-barry-finals",kind:"highlights-and-notes",v:1,saved:new Date().toISOString(),hl:HL},null,1);
 V.notes=m=>{
   const sel=store.get("ntSel",{q:"",c:""});
-  const order=id=>{const o=SEC_OF[id];return o?TOPICS.indexOf(o.t)*1000+o.i:1e9;};
+  const order=id=>{const o=zOf(id);return o?TOPICS.indexOf(o.t)*1000+o.i:1e9;};
   function list(){
     const q=sel.q.toLowerCase().trim(),ws=q.split(/\s+/).filter(Boolean);
     const all=Object.values(HL),L=all.filter(h=>(!sel.c||(sel.c==="n"?!!h.note:h.c===sel.c))&&ws.every(w=>(h.text+" "+h.note+" "+secLabel(h.sec)).toLowerCase().includes(w))).sort((a,b)=>order(a.sec)-order(b.sec)||a.s-b.s);
-    const groups=[];L.forEach(h=>{const o=SEC_OF[h.sec],k=o?o.t.k:"_";let g=groups[groups.length-1];if(!g||g.k!==k){g={k,t:o?`Chapter ${o.t.num} · ${o.t.n}`:"Hidden chapters (turn penalties back on to open these)",items:[]};groups.push(g);}g.items.push(h);});
+    const groups=[];L.forEach(h=>{const o=zOf(h.sec),k=o?o.t.k:"_";let g=groups[groups.length-1];if(!g||g.k!==k){g={k,t:o?`Chapter ${o.t.num} · ${o.t.n}`:"Hidden chapters (turn penalties back on to open these)",items:[]};groups.push(g);}g.items.push(h);});
     return {all,L,html:groups.length?groups.map(g=>`<section class="nt-g"><h3 class="nt-gh">${esc(g.t)}<span class="cd-muted"> · ${g.items.length}</span></h3>${g.items.map(h=>`<article class="nt-item nt-${h.c}" data-id="${h.id}"><div class="nt-sec mono">${esc(secLabel(h.sec))}</div><blockquote class="nt-q"><mark class="hl hl-${h.c}">${esc(h.text)}</mark></blockquote>${h.note?`<div class="nt-note">✎ ${esc(h.note)}</div>`:""}
-      <div class="nt-f"><span class="cd-muted">${new Date(h.t).toLocaleDateString("en-PH",{month:"short",day:"numeric"})}</span>${SEC_OF[h.sec]?`<button class="cd-btn sm" data-nt="open:${h.id}">Open in reviewer</button>`:""}<button class="cd-btn sm ghost" data-nt="edit:${h.id}">${h.note?"Edit note":"Add note"}</button><button class="cd-btn sm ghost hl-del" data-nt="del:${h.id}">Delete</button></div></article>`).join("")}</section>`).join(""):`<div class="cd-card nt-empty">${all.length?"Nothing matches that search or color.":"<b>No highlights yet.</b> Open the Reviewer, select any text, then pick a color or ✎ Note. Your highlights and notes collect here, grouped by chapter."}</div>`};
+      <div class="nt-f"><span class="cd-muted">${new Date(h.t).toLocaleDateString("en-PH",{month:"short",day:"numeric"})}</span>${zOf(h.sec)?`<button class="cd-btn sm" data-nt="open:${h.id}">Open in reviewer</button>`:""}<button class="cd-btn sm ghost" data-nt="edit:${h.id}">${h.note?"Edit note":"Add note"}</button><button class="cd-btn sm ghost hl-del" data-nt="del:${h.id}">Delete</button></div></article>`).join("")}</section>`).join(""):`<div class="cd-card nt-empty">${all.length?"Nothing matches that search or color.":"<b>No highlights yet.</b> Open the Reviewer, select any text, then pick a color or ✎ Note. Your highlights and notes collect here, grouped by chapter."}</div>`};
   }
   function draw(){
     const r=list(),cnt=c=>r.all.filter(h=>c==="n"?h.note:h.c===c).length;
@@ -431,7 +444,7 @@ V.notes=m=>{
   m.onclick=e=>{
     const c=e.target.closest("[data-c]");if(c){sel.c=c.dataset.c;store.set("ntSel",sel);draw();return;}
     const a=e.target.closest("[data-nt]");if(a){const[k,id]=a.dataset.nt.split(":");const h=HL[id];if(!h)return;
-      if(k==="open")return openSec(h.sec,id);
+      if(k==="open"){const o=zOf(h.sec);return o&&o.z?go("review",{ch:o.t.k,hl:id}):openSec(h.sec,id);}
       if(k==="del"){if(confirm("Delete this highlight and its note?")){delete HL[id];saveHL();draw();}return;}
       if(k==="edit"){const it=a.closest(".nt-item");if($("textarea",it))return;const ta=document.createElement("textarea");ta.className="cd-in";ta.rows=3;ta.value=h.note||"";ta.placeholder="Your note…";it.insertBefore(ta,$(".nt-f",it));ta.focus();ta.oninput=()=>{h.note=ta.value.trim();saveHL();};a.textContent="Done";a.dataset.nt="done:"+id;return;}
       if(k==="done"){draw();return;}}
