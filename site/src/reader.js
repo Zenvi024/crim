@@ -109,10 +109,14 @@ document.addEventListener("click",e=>{
   if(k&&!k.classList.contains("show")){k.classList.add("show");e.preventDefault();e.stopPropagation();}
 },true);
 
-// ---------- highlights & notes ----------
+// ---------- highlights & comments ----------
+// Highlights are stored as text offsets within a reviewer section (with the quoted text and some context to re-anchor them).
+// Highlighting over or next to an existing highlight joins them; "Erase" trims or splits; notes show as comment bubbles
+// in a margin beside the text on wide screens (like comments in a document editor) and in a sheet on small screens.
 let HL=store.get("hl",{});const saveHL=()=>store.set("hl",HL);
 const HL_COLORS=[["y","Yellow"],["g","Green"],["b","Blue"],["p","Pink"]];
 const HL_EXCL=".vz-wrap,.gt,.tb-sec-end,.wi,.tb-sec-n,.hl-ui";
+let hlLast=store.get("hlLast","y");if(!HL_COLORS.some(([c])=>c===hlLast))hlLast="y";
 function tnodes(root){
   const out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement&&t.parentElement.closest(HL_EXCL)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while((n=w.nextNode()))out.push(n);return out;
@@ -126,11 +130,13 @@ function rangeOffsets(sec,r){
     pos+=L;}
   return s>=0&&e>s?[s,e]:null;
 }
+const hlCls=(h,last,first)=>`hl hl-${h.c}${h.note?" has-note":""}${first?" hl-start":""}${last?" hl-end":""}${h.id===cmActive?" hl-act":""}`;
 function wrapHL(sec,s,e,h){
   let pos=0;const segs=[];
-  for(const t of tnodes(sec)){const L=t.data.length,a=Math.max(s,pos),b=Math.min(e,pos+L);if(a<b&&t.data.slice(a-pos,b-pos).trim())segs.push([t,a-pos,b-pos]);pos+=L;}
+  for(const t of tnodes(sec)){const L=t.data.length,a=Math.max(s,pos),b=Math.min(e,pos+L);if(a<b)segs.push([t,a-pos,b-pos]);pos+=L;}
+  const blank=g=>!g[0].data.slice(g[1],g[2]).trim();while(segs.length&&blank(segs[0]))segs.splice(0,1);while(segs.length&&blank(segs[segs.length-1]))segs.length--;
   segs.forEach(([t,a,b],i)=>{let n=t;if(a>0)n=n.splitText(a);if(b-a<n.data.length)n.splitText(b-a);
-    const m=document.createElement("mark");m.className=`hl hl-${h.c}${h.note?" has-note":""}${i===segs.length-1?" hl-end":""}`;m.dataset.hl=h.id;if(h.note)m.title=h.note;
+    const m=document.createElement("mark");m.className=hlCls(h,i===segs.length-1,i===0);m.dataset.hl=h.id;
     n.parentNode.insertBefore(m,n);m.appendChild(n);});
 }
 const tailSim=(a,b)=>{let n=0;while(n<a.length&&n<b.length&&a[a.length-1-n]===b[b.length-1-n])n++;return n;};
@@ -148,77 +154,252 @@ function applyHL(root){
     list.map(h=>[h,findAnchor(T,h)]).filter(x=>x[1]).sort((a,b)=>a[1][0]-b[1][0]).forEach(([h,a])=>wrapHL(sec,a[0],a[1],h));
   });
 }
-function unwrapHL(id){$$(`mark.hl[data-hl="${id}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize();});}
-function restyleHL(h){const ms=$$(`mark.hl[data-hl="${h.id}"]`);ms.forEach((m,i)=>{m.className=`hl hl-${h.c}${h.note?" has-note":""}${i===ms.length-1?" hl-end":""}`;if(h.note)m.title=h.note;else m.removeAttribute("title");});}
+function unwrapMarks(ms){ms.forEach(m=>{const p=m.parentNode;if(!p)return;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize();});}
+function unwrapHL(id){unwrapMarks($$(`mark.hl[data-hl="${id}"]`));}
+function restyleHL(h){const ms=$$(`mark.hl[data-hl="${h.id}"]`);ms.forEach((m,i)=>{m.className=hlCls(h,i===ms.length-1,i===0);});}
 const secLabel=id=>{const o=SEC_OF[id];return o?`${o.t.num}.${o.i+1} ${o.s.t}`:"A hidden chapter";};
+const hlArt=()=>$("main.v-review article.tb");
+// redraw every highlight in the open chapter (used after any change, so joins, splits and undo all render the same way)
+function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",art));applyHL(art);cmRender();}
 
-// floating bar on a text selection
+// ---------- editing operations ----------
+const WORD=/[\p{L}\p{N}]/u,WORDX=/[\p{L}\p{N}’'\-]/u;
+// a selection that starts or ends inside a word is widened to the whole word
+function snapWords(T,a,b){
+  if(a>0&&WORD.test(T[a]||"")&&WORDX.test(T[a-1])){while(a>0&&WORDX.test(T[a-1]))a--;while(a<b&&!WORD.test(T[a]))a++;}
+  if(b<T.length&&WORD.test(T[b-1]||"")&&WORDX.test(T[b])){while(b<T.length&&WORDX.test(T[b]))b++;while(b>a&&!WORD.test(T[b-1]))b--;}
+  return[a,b];
+}
+const hlNewId=()=>"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const hlSec=id=>$(`main.v-review .tb-sec[data-sec="${id}"]`);
+function setSpan(h,T,s,e){while(s<e&&/\s/.test(T[s]))s++;while(e>s&&/\s/.test(T[e-1]))e--;if(e-s<1)return false;h.s=s;h.e=e;h.text=T.slice(s,e);h.pre=T.slice(Math.max(0,s-40),s);h.suf=T.slice(e,e+40);return true;}
+// highlights in this section that overlap [s,e) or, with touch, sit next to it (only spaces or punctuation between)
+function hlNear(secId,T,s,e,touch){
+  return Object.values(HL).filter(h=>h.sec===secId).map(h=>({h,a:findAnchor(T,h)})).filter(({a})=>{
+    if(!a)return false;if(a[0]<e&&a[1]>s)return true;if(!touch)return false;
+    const gap=a[1]<=s?T.slice(a[1],s):T.slice(e,a[0]);return gap.length<=3&&/^[\s\p{P}]*$/u.test(gap);});
+}
+let hlUndoSnap=null;
+const hlSnap=()=>{hlUndoSnap=JSON.stringify(HL);};
+function hlUndo(){if(!hlUndoSnap)return;HL=JSON.parse(hlUndoSnap);hlUndoSnap=null;cmEdit=null;cmNew=null;saveHL();hlRefresh();toast("Undone");}
+// create a highlight, or join it with the highlights it overlaps or touches
+function hlCommit(si,c){
+  const sec=hlSec(si.sec);if(!sec)return null;const T=secText(sec);hlSnap();
+  const hits=hlNear(si.sec,T,si.s,si.e,true);let s=si.s,e=si.e;hits.forEach(({a})=>{s=Math.min(s,a[0]);e=Math.max(e,a[1]);});
+  let h,fresh=false;
+  if(hits.length){hits.sort((x,y)=>(y.h.note?1:0)-(x.h.note?1:0)||x.h.t-y.h.t);h=hits[0].h;
+    const notes=[...new Set(hits.map(x=>x.h.note).filter(Boolean))];h.note=notes.join("\n\n");if(notes.length>1)h.nt=Date.now();
+    hits.slice(1).forEach(x=>{Reflect.deleteProperty(HL,x.h.id);});}
+  else{fresh=true;const id=hlNewId();h=HL[id]={id,sec:si.sec,c,note:"",t:Date.now()};}
+  const grew=hits.length&&(s!==hits[0].a[0]||e!==hits[0].a[1]||hits.length>1);
+  h.c=c;setSpan(h,T,s,e);hlLast=c;store.set("hlLast",c);saveHL();hlRefresh();
+  if(hits.length>1)toast(`Joined ${hits.length} highlights into one`,true);else if(grew)toast("Highlight extended",true);
+  return {h,fresh};
+}
+// remove the selected stretch from any highlight under it (trims the ends or splits one in two)
+function hlErase(si){
+  const sec=hlSec(si.sec);if(!sec)return;const T=secText(sec);hlSnap();let n=0;
+  hlNear(si.sec,T,si.s,si.e,false).forEach(({h,a})=>{n++;
+    if(si.s<=a[0]&&si.e>=a[1])Reflect.deleteProperty(HL,h.id);
+    else if(si.s<=a[0]){if(!setSpan(h,T,si.e,a[1]))Reflect.deleteProperty(HL,h.id);}
+    else if(si.e>=a[1]){if(!setSpan(h,T,a[0],si.s))Reflect.deleteProperty(HL,h.id);}
+    else{setSpan(h,T,a[0],si.s);const id=hlNewId(),r={id,sec:h.sec,c:h.c,note:"",t:Date.now()};if(setSpan(r,T,si.e,a[1]))HL[id]=r;}
+  });
+  saveHL();hlRefresh();if(n)toast("Erased from the highlight",true);
+}
+function hlRemove(id){if(!HL[id])return;hlSnap();Reflect.deleteProperty(HL,id);if(cmActive===id)cmActive=null;saveHL();hlRefresh();toast("Highlight removed",true);}
+function hlRecolor(id,c){const h=HL[id];if(!h)return;h.c=c;hlLast=c;store.set("hlLast",c);saveHL();restyleHL(h);cmRender();}
+
+// ---------- small toast with Undo ----------
+const tst=document.createElement("div");tst.className="hl-ui hl-toast";tst.hidden=true;tst.setAttribute("role","status");document.body.appendChild(tst);let tstT=0;
+function toast(msg,undo){tst.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo>Undo</button>':""}`;tst.hidden=false;tst.classList.remove("in");void tst.offsetWidth;tst.classList.add("in");clearTimeout(tstT);tstT=setTimeout(()=>{tst.hidden=true;},undo?6000:2200);}
+tst.addEventListener("click",e=>{if(e.target.closest("[data-undo]")){tst.hidden=true;hlUndo();}});
+
+// ---------- the selection toolbar ----------
 let selInfo=null,selT=null;
+const ICON={cm:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5Z"/></svg>',
+  er:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 16.5h8.3M3.9 11.6l6.8-6.8a1.6 1.6 0 0 1 2.3 0l2.6 2.6a1.6 1.6 0 0 1 0 2.3l-6.4 6.4H6.7l-2.8-2.8a1.2 1.2 0 0 1 0-1.7ZM8 7.5l5 5"/></svg>',
+  pen:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 3.5 4 4-8.2 8.2H4.3v-4L12.5 3.5ZM3 18h14"/></svg>'};
 const bar=document.createElement("div");bar.className="hl-ui hl-bar";bar.hidden=true;bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Highlight");
-bar.innerHTML=HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}" data-hc="${c}" aria-label="Highlight ${n.toLowerCase()}" title="${n}"></button>`).join("")+`<button class="hl-nb" data-hc="note">✎ Note</button>`;
 document.body.appendChild(bar);
+function drawBar(info){
+  bar.innerHTML=`<span class="hl-cols">${HL_COLORS.map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-hc="${c}" aria-label="Highlight ${n.toLowerCase()}" title="${n} (${i+1})"></button>`).join("")}</span><span class="hl-sep"></span>
+   <button class="hl-tb" data-hc="note" title="Highlight and add a comment (C)">${ICON.cm}<span>Comment</span></button>
+   ${info.over?`<button class="hl-tb hl-er" data-hc="erase" title="Remove the highlight from the selected words (E)">${ICON.er}<span>Erase</span></button>`:""}
+   ${info.join>1?`<span class="hl-tip">joins ${info.join}</span>`:""}`;
+}
 bar.addEventListener("pointerdown",e=>e.preventDefault());
 bar.addEventListener("mousedown",e=>e.preventDefault());
-bar.addEventListener("click",e=>{
-  const b=e.target.closest("[data-hc]");if(!b||!selInfo)return;
-  const c=b.dataset.hc,h=addHL(selInfo,c==="note"?"y":c);bar.hidden=true;selInfo=null;
-  try{getSelection().removeAllRanges();}catch(_){}
-  if(h&&c==="note")openHLPop(h.id,true);
-});
-function checkSel(){
-  const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed||tab!=="review"){bar.hidden=true;return;}
+bar.addEventListener("click",e=>{const b=e.target.closest("[data-hc]");if(b&&selInfo)barAct(b.dataset.hc);});
+function barAct(c){
+  const si=selInfo;if(!si)return;bar.hidden=true;selInfo=null;try{getSelection().removeAllRanges();}catch(_){}
+  if(c==="erase")return hlErase(si);
+  const r=hlCommit(si,c==="note"?hlLast:c);if(!r)return;
+  if(c==="note"){if(r.fresh)cmNew=r.h.id;cmCompose(r.h.id);}
+}
+function readSel(){
+  const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed||tab!=="review")return null;
   const r=s.getRangeAt(0),ca=r.commonAncestorContainer,el=ca.nodeType===1?ca:ca.parentElement;
-  const sec=el&&el.closest(".tb-sec[data-sec]");if(!sec||el.closest(".hl-ui")){bar.hidden=true;return;}
-  const o=rangeOffsets(sec,r);if(!o){bar.hidden=true;return;}
+  const sec=el&&el.closest("main.v-review .tb-sec[data-sec]");if(!sec||el.closest(".hl-ui"))return null;
+  const o=rangeOffsets(sec,r);if(!o)return null;
   const T=secText(sec);let[a,b]=o;while(a<b&&/\s/.test(T[a]))a++;while(b>a&&/\s/.test(T[b-1]))b--;
-  if(b-a<2||b-a>2000){bar.hidden=true;return;}
-  selInfo={sec:sec.dataset.sec,s:a,e:b,text:T.slice(a,b),pre:T.slice(Math.max(0,a-40),a),suf:T.slice(b,b+40)};
-  bar.hidden=false;const rect=r.getBoundingClientRect(),bw=bar.offsetWidth,bh=bar.offsetHeight;
-  let top=rect.bottom+10;if(top+bh>innerHeight-8)top=rect.top-bh-10;top=Math.min(Math.max(8,top),innerHeight-bh-8);
+  [a,b]=snapWords(T,a,b);if(b-a<2||b-a>3000)return null;
+  return {sec:sec.dataset.sec,s:a,e:b,r,T};
+}
+function checkSel(){
+  if(pen)return;const si=readSel();if(!si){bar.hidden=true;selInfo=null;return;}
+  const over=hlNear(si.sec,si.T,si.s,si.e,false).length,join=hlNear(si.sec,si.T,si.s,si.e,true).length+1;
+  selInfo=si;drawBar({over,join:over||join>1?join:0});
+  bar.hidden=false;const rect=si.r.getBoundingClientRect(),bw=bar.offsetWidth,bh=bar.offsetHeight;
+  let top=coarse()?rect.bottom+30:rect.top-bh-10;if(top<120)top=rect.bottom+10;if(top+bh>innerHeight-8)top=rect.top-bh-10;top=Math.min(Math.max(8,top),innerHeight-bh-8);
   bar.style.top=top+"px";bar.style.left=Math.min(Math.max(8,rect.left+rect.width/2-bw/2),innerWidth-bw-8)+"px";
 }
-document.addEventListener("selectionchange",()=>{clearTimeout(selT);selT=setTimeout(checkSel,240);});
-addEventListener("scroll",()=>{if(!bar.hidden){bar.hidden=true;clearTimeout(selT);selT=setTimeout(checkSel,300);}if(!pop.hidden)hidePop();},{passive:true});
-function addHL(si,c){
-  const id="h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const h=HL[id]={id,sec:si.sec,s:si.s,e:si.e,text:si.text,pre:si.pre,suf:si.suf,c,note:"",t:Date.now()};saveHL();
-  const sec=$(`.tb-sec[data-sec="${si.sec}"]`);if(sec)wrapHL(sec,si.s,si.e,h);
-  return h;
-}
+document.addEventListener("selectionchange",()=>{clearTimeout(selT);selT=setTimeout(pen?penSel:checkSel,pen?(coarse()?900:60):220);});
+document.addEventListener("keydown",e=>{
+  if(bar.hidden||!selInfo||e.metaKey||e.ctrlKey||e.altKey||e.target.closest&&e.target.closest("input,textarea,select"))return;
+  const k=e.key.toLowerCase();if(/^[1-4]$/.test(k)){e.preventDefault();barAct(HL_COLORS[+k-1][0]);}else if(k==="c"){e.preventDefault();barAct("note");}else if((k==="e"||k==="backspace")&&$("[data-hc=erase]",bar)){e.preventDefault();barAct("erase");}
+});
 
-// popover on a highlight: recolor, note, remove
+// ---------- highlighter pen: every selection is highlighted at once ----------
+const coarse=()=>matchMedia("(pointer:coarse)").matches;
+let pen=false;
+const penPill=document.createElement("div");penPill.className="hl-ui hl-pen";penPill.hidden=true;document.body.appendChild(penPill);
+function drawPen(){penPill.innerHTML=`<span class="hl-pen-l">${ICON.pen}Highlighter on</span><span class="hl-cols">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-pc="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="hl-pen-x" data-pc="off">Done</button>`;}
+function setPen(on){pen=!!on;document.body.classList.toggle("hl-pen-on",pen);if(pen){drawPen();bar.hidden=true;}penPill.hidden=!pen;
+  $$("[data-pen]").forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});}
+penPill.addEventListener("pointerdown",e=>e.preventDefault());
+penPill.addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(!b)return;if(b.dataset.pc==="off")return setPen(false);hlLast=b.dataset.pc;store.set("hlLast",hlLast);drawPen();});
+let penDown=false;
+document.addEventListener("pointerdown",e=>{penDown=!!(pen&&e.target.closest&&e.target.closest("main.v-review article.tb"));},true);
+document.addEventListener("pointerup",()=>{if(pen&&penDown){penDown=false;setTimeout(penSel,30);}},true);
+function penSel(){if(!pen||(penDown&&!coarse()))return;const si=readSel();if(!si)return;hlCommit(si,hlLast);try{getSelection().removeAllRanges();}catch(_){}}
+
+// ---------- comment bubbles in the margin ----------
+let cmActive=null,cmEdit=null,cmNew=null;
+const cmWide=()=>innerWidth>=1240;
+const cmOn=()=>store.get("cmShow",true);
+const cmWhen=t=>new Date(t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+const cmShort=(s,n)=>{s=s.replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).trimEnd()+"…":s;};
+function cmCard(h){
+  const ed=h.id===cmEdit,on=h.id===cmActive||ed;
+  return `<div class="cm${on?" on":""}${ed?" edit":""}" data-cm="${h.id}"><div class="cm-h"><span class="cm-sw hl-${h.c}"></span><span class="cm-q">${esc(cmShort(h.text,90))}</span></div>
+   ${ed?`<textarea class="cm-ta" rows="3" placeholder="Add a comment…" aria-label="Comment">${esc(h.note||"")}</textarea><div class="cm-f"><span class="cm-k">${/Mac/.test(navigator.platform)?"⌘":"Ctrl"}+Enter to save</span><button class="cm-b2" data-cma="cancel">Cancel</button><button class="cm-b2 pri" data-cma="save">${h.note?"Save":"Comment"}</button></div>`
+   :`<div class="cm-t">${esc(h.note).replace(/\n/g,"<br>")}</div><div class="cm-m"><span>${cmWhen(h.nt||h.t)}</span><span class="cm-acts"><button data-cma="edit" title="Edit comment" aria-label="Edit comment">✎</button><button data-cma="delnote" title="Delete comment (keeps the highlight)" aria-label="Delete comment">✕</button></span></div>
+    <div class="cm-x"><span class="hl-cols">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-cmc="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="cm-rm" data-cma="rm">Remove highlight</button></div>`}</div>`;
+}
+let cmRO=null,cmRaf=0;
+function cmRender(){
+  const art=hlArt(),wrap=art&&art.closest(".tb-wrap");if(!wrap)return;
+  const ids=[...new Set($$("mark.hl",art).map(m=>m.dataset.hl))].filter(id=>HL[id]&&(HL[id].note||id===cmEdit));
+  const nAll=ids.filter(id=>HL[id].note).length;
+  $$("[data-cmtog]").forEach(b=>{b.hidden=!cmWide()||!nAll;b.textContent=`${cmOn()?"Hide":"Show"} comments (${nAll})`;b.setAttribute("aria-pressed",String(cmOn()));});
+  const show=cmWide()&&(cmOn()||cmEdit)&&ids.length>0;let rail=$(".cm-rail",wrap);
+  wrap.classList.toggle("has-rail",show);
+  if(!show){if(rail)rail.remove();return;}
+  if(!rail){rail=document.createElement("aside");rail.className="cm-rail hl-ui";rail.setAttribute("aria-label","Comments");wrap.appendChild(rail);}
+  rail.innerHTML=ids.map(id=>cmCard(HL[id])).join("");
+  if(!cmRO&&"ResizeObserver" in window)cmRO=new ResizeObserver(()=>cmQueue());
+  if(cmRO){cmRO.disconnect();cmRO.observe(art);}
+  cmLayout();
+  const ta=$(".cm.edit textarea",rail);if(ta){ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length);}
+}
+const cmQueue=()=>{cancelAnimationFrame(cmRaf);cmRaf=requestAnimationFrame(cmLayout);};
+// each bubble sits level with its highlight; the active one wins, and the others make room above and below it
+function cmLayout(){
+  const rail=$("main .cm-rail");if(!rail)return;const rt=rail.getBoundingClientRect().top;
+  const cs=$$(".cm",rail).map(el=>{const m=$(`main article.tb mark.hl[data-hl="${el.dataset.cm}"]`);return {el,want:m?m.getBoundingClientRect().top-rt-8:0,h:el.offsetHeight};}).sort((a,b)=>a.want-b.want);
+  const G=10,top=[],ai=cs.findIndex(c=>c.el.classList.contains("on"));
+  if(ai<0){let y=-1e9;cs.forEach((c,i)=>{top[i]=Math.max(c.want,y);y=top[i]+c.h+G;});}
+  else{top[ai]=cs[ai].want;let y=top[ai]+cs[ai].h+G;for(let i=ai+1;i<cs.length;i++){top[i]=Math.max(cs[i].want,y);y=top[i]+cs[i].h+G;}
+    let yb=top[ai]-G;for(let i=ai-1;i>=0;i--){top[i]=Math.min(cs[i].want,yb-cs[i].h);yb=top[i]-G;}}
+  cs.forEach((c,i)=>{c.el.style.transform=`translateY(${Math.round(top[i])}px)`;});
+}
+function cmSetActive(id){
+  if(cmActive===id)return;cmActive=id;
+  $$("mark.hl.hl-act").forEach(m=>m.classList.remove("hl-act"));if(id)$$(`mark.hl[data-hl="${id}"]`).forEach(m=>m.classList.add("hl-act"));
+  $$("main .cm").forEach(c=>c.classList.toggle("on",c.dataset.cm===id||c.dataset.cm===cmEdit));cmLayout();
+}
+function cmCompose(id){
+  const h=HL[id];if(!h)return;
+  if(cmWide()&&hlArt()){cmEdit=id;cmActive=id;cmRender();restyleHL(h);return;}
+  openHLPop(id,true);
+}
+function cmSave(id,v){
+  const h=HL[id];cmEdit=null;if(!h){cmRender();return;}
+  v=(v||"").trim();
+  if(!v&&cmNew===id&&!h.note){cmNew=null;Reflect.deleteProperty(HL,id);cmActive=null;saveHL();hlRefresh();return;}
+  cmNew=null;if(v!==h.note){h.note=v;h.nt=Date.now();saveHL();}restyleHL(h);cmRender();
+}
+function cmCancel(id){const h=HL[id];cmEdit=null;if(h&&cmNew===id&&!h.note){cmNew=null;Reflect.deleteProperty(HL,id);cmActive=null;saveHL();hlRefresh();return;}cmNew=null;cmRender();}
+document.addEventListener("click",e=>{
+  const card=e.target.closest(".cm");if(!card)return;const id=card.dataset.cm,h=HL[id];if(!h)return;
+  const c=e.target.closest("[data-cmc]");if(c){hlRecolor(id,c.dataset.cmc);return;}
+  const a=e.target.closest("[data-cma]");
+  if(a){const v=a.dataset.cma;
+    if(v==="save")return cmSave(id,$(".cm-ta",card).value);
+    if(v==="cancel")return cmCancel(id);
+    if(v==="edit"){cmEdit=id;cmActive=id;return cmRender();}
+    if(v==="delnote"){hlSnap();h.note="";saveHL();restyleHL(h);cmActive=null;cmRender();toast("Comment deleted",true);return;}
+    if(v==="rm")return hlRemove(id);}
+  if(!card.classList.contains("edit"))cmSetActive(id);
+});
+document.addEventListener("keydown",e=>{
+  const ta=e.target.closest&&e.target.closest(".cm-ta");if(!ta)return;const id=ta.closest(".cm").dataset.cm;
+  if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();cmSave(id,ta.value);}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();cmCancel(id);}
+});
+document.addEventListener("mouseover",e=>{const c=e.target.closest&&e.target.closest(".cm,mark.hl");if(!c)return;const id=c.dataset.cm||c.dataset.hl;$$(".hl-hov").forEach(x=>x.classList.remove("hl-hov"));$$(`mark.hl[data-hl="${id}"],.cm[data-cm="${id}"]`).forEach(x=>x.classList.add("hl-hov"));});
+document.addEventListener("mouseout",e=>{const c=e.target.closest&&e.target.closest(".cm,mark.hl");if(c&&!(e.relatedTarget&&c.contains(e.relatedTarget)))$$(".hl-hov").forEach(x=>x.classList.remove("hl-hov"));});
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-cmtog]")){store.set("cmShow",!cmOn());cmRender();return;}
+  if(e.target.closest("[data-pen]")){setPen(!pen);return;}
+});
+addEventListener("resize",()=>{clearTimeout(cmRaf);cmRaf=setTimeout(cmRender,120);});
+addEventListener("toggle",()=>cmQueue(),true);
+
+// ---------- popover on a highlight (small screens, or a highlight with no comment) ----------
 const pop=document.createElement("div");pop.className="hl-ui hl-pop";pop.hidden=true;pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Highlight");
 document.body.appendChild(pop);let popId=null;
-function hidePop(){pop.hidden=true;popId=null;}
+function hidePop(){if(popId&&cmNew===popId&&HL[popId]&&!HL[popId].note){const id=popId;cmNew=null;Reflect.deleteProperty(HL,id);saveHL();hlRefresh();}else cmNew=null;pop.hidden=true;popId=null;}
 function openHLPop(id,focusNote){
-  const h=HL[id],m=$(`mark.hl[data-hl="${id}"]`);if(!h||!m)return;popId=id;
-  pop.innerHTML=`<div class="hl-pop-h"><span class="mono">Highlight</span><span class="hl-pop-c">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c} ${h.c===c?"on":""}" data-hp="c:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="cd-ic" data-hp="x" aria-label="Close">✕</button></div>
-  <textarea class="cd-in" rows="3" placeholder="Add a note to this highlight…">${esc(h.note||"")}</textarea>
-  <div class="hl-pop-f"><button class="cd-btn sm ghost hl-del" data-hp="del">Remove highlight</button><button class="cd-btn sm pri" data-hp="x">Done</button></div>`;
-  pop.hidden=false;
-  const r=m.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let top=r.bottom+8;if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-8);
-  pop.style.top=top+"px";pop.style.left=Math.min(Math.max(8,r.left),innerWidth-pw-8)+"px";
-  const ta=$("textarea",pop);ta.oninput=()=>{h.note=ta.value.trim();saveHL();restyleHL(h);};
-  if(focusNote)ta.focus({preventScroll:true});
+  const h=HL[id],m=$(`mark.hl[data-hl="${id}"]`);if(!h||!m)return;popId=id;const wide=cmWide();
+  pop.innerHTML=`<div class="hl-pop-h"><span class="cm-sw hl-${h.c}"></span><span class="hl-pop-q">${esc(cmShort(h.text,70))}</span><button class="cd-ic" data-hp="x" aria-label="Close">✕</button></div>
+  <div class="hl-pop-c"><span class="hl-cols">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-hp="c:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span></div>
+  ${wide?"":`<textarea class="cd-in" rows="3" placeholder="Add a comment…" aria-label="Comment">${esc(h.note||"")}</textarea>`}
+  <div class="hl-pop-f"><button class="cd-btn sm ghost hl-del" data-hp="del">Remove highlight</button>${wide?`<button class="cd-btn sm pri" data-hp="cm">${ICON.cm} ${h.note?"Edit comment":"Add comment"}</button>`:`<button class="cd-btn sm pri" data-hp="x">Done</button>`}</div>`;
+  pop.hidden=false;pop.classList.toggle("sheet",innerWidth<640);
+  if(innerWidth>=640){const r=m.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let top=r.bottom+8;if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-8);
+    pop.style.top=top+"px";pop.style.left=Math.min(Math.max(8,r.left),innerWidth-pw-8)+"px";}else{pop.style.top="";pop.style.left="";}
+  const ta=$("textarea",pop);if(ta){ta.oninput=()=>{h.note=ta.value.trim();h.nt=Date.now();if(h.note)cmNew=null;saveHL();restyleHL(h);};if(focusNote)ta.focus({preventScroll:true});}
 }
 pop.addEventListener("click",e=>{
-  const a=e.target.closest("[data-hp]");if(!a||!popId)return;const h=HL[popId],v=a.dataset.hp;
+  const a=e.target.closest("[data-hp]");if(!a||!popId)return;const id=popId,v=a.dataset.hp;
   if(v==="x")return hidePop();
-  if(v==="del"){unwrapHL(popId);delete HL[popId];saveHL();return hidePop();}
-  if(v.startsWith("c:")){h.c=v.slice(2);saveHL();restyleHL(h);$$(".hl-pop-c .hl-dot",pop).forEach(b=>b.classList.toggle("on",b===a));}
+  if(v==="del"){cmNew=null;pop.hidden=true;popId=null;return hlRemove(id);}
+  if(v==="cm"){cmNew=null;pop.hidden=true;popId=null;cmEdit=id;cmActive=id;return cmRender();}
+  if(v.startsWith("c:")){hlRecolor(id,v.slice(2));$$(".hl-pop-c .hl-dot",pop).forEach(b=>b.classList.toggle("last",b===a));$(".hl-pop-h .cm-sw",pop).className=`cm-sw hl-${v.slice(2)}`;}
 });
 document.addEventListener("click",e=>{
-  if(e.target.closest(".hl-pop,.hl-bar"))return;
-  const m=e.target.closest(".tb mark.hl");const s=getSelection();
-  if(m&&(!s||s.isCollapsed)){openHLPop(m.dataset.hl);return;}
+  if(e.target.closest(".hl-pop,.hl-bar,.hl-pen,.hl-toast,.cm-rail"))return;
+  const m=e.target.closest("main.v-review mark.hl");const s=getSelection();
+  if(m&&(!s||s.isCollapsed)&&!pen){const id=m.dataset.hl,h=HL[id];
+    if(h&&h.note&&cmWide()&&$("main .cm-rail")){if(!pop.hidden)hidePop();cmSetActive(id);return;}
+    openHLPop(id);return;}
   if(!pop.hidden)hidePop();
+  if(cmActive&&!cmEdit)cmSetActive(null);
 });
+addEventListener("scroll",()=>{
+  if(!bar.hidden){bar.hidden=true;clearTimeout(selT);selT=setTimeout(checkSel,300);}
+  if(!pop.hidden&&!pop.classList.contains("sheet")&&!pop.contains(document.activeElement))hidePop();
+},{passive:true});
 
-// after the reviewer renders: highlights, recall terms, deep link to a highlight
+// after the reviewer renders: highlights, comments, recall terms, deep link to a highlight
 function afterReview(m,arg){
+  cmEdit=null;cmNew=null;cmActive=arg&&arg.hl&&HL[arg.hl]&&HL[arg.hl].note?arg.hl:null;
   applyHL(m);const n=markRecall(m);
   const c=$("[data-rccount]",m);if(c)c.textContent=n?`${n} key terms`:"";
-  if(arg&&arg.hl){const mk=$(`mark.hl[data-hl="${arg.hl}"]`,m);if(mk)setTimeout(()=>{mk.scrollIntoView({block:"center"});$$(`mark.hl[data-hl="${arg.hl}"]`,m).forEach(x=>x.classList.add("flash"));},60);}
+  $$("[data-pen]",m).forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});
+  cmRender();setTimeout(cmLayout,120);
+  if(arg&&arg.hl){const mk=$(`mark.hl[data-hl="${arg.hl}"]`,m);if(mk)setTimeout(()=>{mk.scrollIntoView({block:"center"});$$(`mark.hl[data-hl="${arg.hl}"]`,m).forEach(x=>x.classList.add("flash"));cmLayout();},60);}
 }
 
 // ---------- MY NOTES ----------
