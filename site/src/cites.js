@@ -296,7 +296,7 @@ addEventListener("scroll",e=>{
 // ---------- keep new content linked ----------
 let citeQ=new Set(),citeT=0;
 const citeMO=new MutationObserver(recs=>{
-  recs.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.id!=="cpop"&&!n.classList.contains("cref"))citeQ.add(n);}));
+  recs.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.id!=="cpop"&&!n.classList.contains("cref")&&!n.classList.contains("ffm")&&!n.closest("#ff"))citeQ.add(n);}));
   if(citeQ.size&&!citeT)citeT=setTimeout(()=>{citeT=0;const q=[...citeQ];citeQ.clear();q.filter(n=>!q.some(o=>o!==n&&o.contains(n))).forEach(linkCites);},40);
   if(cpRef&&!cpRef.isConnected)closePop(false);
 });

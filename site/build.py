@@ -47,7 +47,7 @@ html = html.replace("/*VIZ*/", vizjs)
 import base64
 fonts = [base64.b64encode((ROOT / "assets/fonts" / f).read_bytes()).decode() for f in ("opendyslexic-400.woff2", "opendyslexic-700.woff2")]
 html = html.replace("/*FONTS*/", "window.DYS_FONT=" + json.dumps(fonts) + ";")
-app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8")).replace("/*CITES*/", (src / "cites.js").read_text(encoding="utf-8")).replace("/*QUIZ*/", (src / "quiz.js").read_text(encoding="utf-8"))
+app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8")).replace("/*CITES*/", (src / "cites.js").read_text(encoding="utf-8")).replace("/*QUIZ*/", (src / "quiz.js").read_text(encoding="utf-8")).replace("/*FIND*/", (src / "find.js").read_text(encoding="utf-8"))
 html = html.replace("/*APP*/", app)
 out = dist / "crim1-midterm-desk.html"
 out.write_text(html, encoding="utf-8")

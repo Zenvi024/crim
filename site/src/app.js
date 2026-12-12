@@ -170,10 +170,10 @@ function block(b){
 function openCase(id){
   const c=CASE[id];if(!c)return;const sec=CASE_SEC[id]&&SEC_OF[CASE_SEC[id]];
   const bg=document.createElement("div");bg.className="md-bg";
-  bg.innerHTML=`<div class="md" role="dialog" aria-label="${esc(c.n)}"><div class="cd-row" style="justify-content:space-between"><span class="mono">${esc(TOPIC_NAME[c.t]||"")} · ${esc(c.g||"")}</span><button class="cd-ic" data-x aria-label="Close">✕</button></div>${caseCard(id)}
+  bg.innerHTML=`<div class="md" role="dialog" aria-label="${esc(c.n)}" data-ffcase="${id}"><div class="cd-row" style="justify-content:space-between"><span class="mono">${esc(TOPIC_NAME[c.t]||"")} · ${esc(c.g||"")}</span><button class="cd-ic" data-x aria-label="Close">✕</button></div>${caseCard(id)}
   ${sec?`<button class="cd-btn sm" data-goto="${sec.s.id}">Read it in context: ${esc(sec.t.n)} → ${esc(sec.s.t)}</button>`:""}</div>`;
   bg.addEventListener("click",e=>{if(e.target===bg||e.target.hasAttribute("data-x")){bg.remove();return;}const g=e.target.closest("[data-goto]");if(g){bg.remove();openSec(g.dataset.goto);}});
-  document.body.appendChild(bg);
+  document.body.appendChild(bg);ffAfterGo();
 }
 document.addEventListener("click",e=>{const w=e.target.closest(".wi");if(!w)return;
   if(e.target.closest(".wi-r")){w.classList.toggle("done",false);$$(".wi-b",w).forEach(x=>{x.className="wi-b";x.disabled=false;});$(".wi-why",w).hidden=true;return;}
@@ -184,7 +184,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-case]");if
 
 // ---------- navigation ----------
 const V={};let tab=store.get("tab","today");
-function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);}
+function go(t,arg){tab=t;store.set("tab",t);$$(".cd-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));const m=$("main");m.innerHTML="";m.className="v-"+t;V[t](m,arg);if(!(t==="review"&&arg&&arg.sec))window.scrollTo(0,0);ffAfterGo();}
 function openSec(secId,hl){const o=SEC_OF[secId];if(!o)return;go("review",{ch:o.t.k,sec:secId,hl});}
 
 // ---------- TODAY ----------
@@ -241,13 +241,11 @@ V.today=m=>{
 
 // ---------- REVIEWER (textbook) ----------
 let spy=null;
-V.review=(m,arg)=>{
-  arg=arg||{};let key=arg.ch||store.get("rvTopic","method");if(!TOPIC[key])key="method";store.set("rvTopic",key);
-  const T=TOPIC[key],ti=TOPICS.indexOf(T),p=chProg(T);
+function chapterHTML(T,ti,p){
+  p=p||chProg(T);
   const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}</h3>${linkCases(s.b.map(block).join(""))}
    <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;
-  m.innerHTML=`<div class="tb-wrap"><nav class="tb-toc" aria-label="Contents"><div class="tb-toc-in">${TOPICS.map(t=>{const q=chProg(t);return `<div class="tb-toc-ch ${t.k===key?"on":""}"><button data-ch="${t.k}"><span class="n">${t.num}</span><span class="t">${esc(t.n)}</span>${q.r===q.n&&q.n?'<span class="ok">✓</span>':""}</button>${t.k===key?`<div class="tb-toc-secs">${t.sec.map((s,i)=>`<a href="#sec-${s.id}" data-jump="${s.id}" class="${read[s.id]?"rd":""}">${t.num}.${i+1} ${esc(s.t)}</a>`).join("")}${t.end.length?`<a href="#review" data-jump="__end">Chapter review</a>`:""}</div>`:""}</div>`;}).join("")}</div></nav>
-  <article class="tb">
+  return `  <article class="tb" data-ffch="${T.k}">
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
     <p class="tb-lead">${linkCases(T.lead)}</p>
     ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
@@ -255,7 +253,14 @@ V.review=(m,arg)=>{
    ${T.sec.map(secHTML).join("")}
    ${T.end.length?`<section class="tb-sec tb-review" id="review"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>
-  </article></div>`;
+  </article>`;
+}
+V.review=(m,arg)=>{
+  arg=arg||{};let key=arg.ch||store.get("rvTopic","method");if(!TOPIC[key])key="method";store.set("rvTopic",key);
+  const T=TOPIC[key],ti=TOPICS.indexOf(T),p=chProg(T);
+  m.innerHTML=`<div class="tb-wrap"><nav class="tb-toc" aria-label="Contents"><div class="tb-toc-in">${TOPICS.map(t=>{const q=chProg(t);return `<div class="tb-toc-ch ${t.k===key?"on":""}"><button data-ch="${t.k}"><span class="n">${t.num}</span><span class="t">${esc(t.n)}</span>${q.r===q.n&&q.n?'<span class="ok">✓</span>':""}</button>${t.k===key?`<div class="tb-toc-secs">${t.sec.map((s,i)=>`<a href="#sec-${s.id}" data-jump="${s.id}" class="${read[s.id]?"rd":""}">${t.num}.${i+1} ${esc(s.t)}</a>`).join("")}${t.end.length?`<a href="#review" data-jump="__end">Chapter review</a>`:""}</div>`:""}</div>`;}).join("")}</div></nav>
+  ${chapterHTML(T,ti,p)}
+  </div>`;
   $$(".gt",m).forEach(runGate);
   $$("[data-viz]",m).forEach(el=>{const v=VIZ[el.dataset.viz];if(v&&v.init)v.init(el);});
   m.onclick=e=>{
@@ -335,7 +340,7 @@ V.codal=m=>{
     <div style="margin:10px 0"><span class="cd-muted">Deck: </span>${[["codal","Codal (verbatim)"],["elements","Elements & readings lists"],["latin","Latin maxims"],["both","All three"]].map(([k,l])=>`<button class="cd-chip ${sel.deck===k?"on":""}" data-deck="${k}">${l}</button>`).join("")}</div>
     <div><span class="cd-muted">Articles: </span><button class="cd-chip ${!sel.arts.length?"on":""}" data-art="">All</button>${arts.concat("R").map(a=>`<button class="cd-chip ${sel.arts.includes(a)?"on":""}" data-art="${a}">${a==="R"?"Intro readings":"Art. "+a}</button>`).join("")}</div>
     <div class="cd-row" style="margin-top:12px"><button class="cd-btn pri" id="go">▶ Start (${Math.min(20,p.length)} cards)</button><span class="cd-muted">${p.length} cards · ${s} seen · ${d} due${p.filter(i=>buried[i]).length?` · ${p.filter(i=>buried[i]).length} buried <button class="cd-btn sm" id="unb">Restore</button>`:""}</span></div></div>
-    <div class="cd-card"><div class="mono">Read the codal first</div>${(sel.arts.length?sel.arts:arts).filter(a=>a!=="R").map(a=>codalHTML(a)).join("")}</div>`;
+    <div class="cd-card"><div class="mono">Read the codal first</div>${(sel.arts.length?sel.arts:arts).filter(a=>a!=="R").map(a=>`<div data-ffart="${a}">${codalHTML(a)}</div>`).join("")}</div>`;
     m.onclick=e=>{const dk=e.target.closest("[data-deck]");if(dk){sel.deck=dk.dataset.deck;store.set("codalSel",sel);draw();}const ar=e.target.closest("[data-art]");if(ar){const a=ar.dataset.art;sel.arts=!a?[]:(sel.arts.includes(a)?sel.arts.filter(x=>x!==a):sel.arts.concat(a));store.set("codalSel",sel);draw();}if(e.target.id==="go"){const P=pool();drill(buildRound(P,20),"Codal drill","codal",P);}if(e.target.id==="unb"){pool().forEach(i=>delete buried[i]);save();draw();}};}
   draw();
 };
@@ -358,17 +363,18 @@ V.cases=m=>{
 
 // ---------- SAMPLEX ----------
 let timer=null;
-V.samplex=(m,openId)=>{
-  const sel=store.get("sxSel",{view:"essays",set:"Mock exam A"});if(openId){const e=ESSAYS.find(x=>x.id===openId);if(e){sel.view="essays";sel.set=e.set;}}
-  const sets=[...new Set(ESSAYS.map(e=>e.set))];
-  function draw(){let body="";
-    if(sel.view==="essays"){body=ESSAYS.filter(e=>e.set===sel.set).map((e,i)=>`<div class="cd-card" id="sx-${e.id}"><div class="cd-row" style="justify-content:space-between"><span class="mono">${esc(e.src)}</span><span>${sxdone[e.id]==="ok"?'<span class="hk hk-r">got it</span>':sxdone[e.id]==="miss"?'<span class="hk hk-g">redo</span>':""}</span></div>
+function sxCard(e,i){return `<div class="cd-card" id="sx-${e.id}"><div class="cd-row" style="justify-content:space-between"><span class="mono">${esc(e.src)}</span><span>${sxdone[e.id]==="ok"?'<span class="hk hk-r">got it</span>':sxdone[e.id]==="miss"?'<span class="hk hk-g">redo</span>':""}</span></div>
       <div class="disp" style="font-size:1.05rem;margin:4px 0">Q${i+1}. ${e.t.map(t=>esc(TOPIC_NAME[t].split(" · ")[0])).join(" + ")}</div><div class="sx-q">${e.q}</div>
       <textarea class="cd-in" data-note="${e.id}" placeholder="Outline in IRAC: Issue → Rule → Analysis (why this element, why not the other) → Conclusion. Saved on this device." style="margin-top:10px">${esc(notes[e.id]||"")}</textarea>
       <div class="cd-row" style="margin-top:8px"><button class="cd-btn sm" data-timer="${e.id}">⏱ ${e.min||24}:00</button><button class="cd-btn sm pri" data-rev="${e.id}">Show issues & model answer</button></div>
       <div class="sx-a" data-ans="${e.id}" hidden><div class="mono">Issues: tick the ones you spotted</div><div class="sx-iss">${e.iss.map(x=>`<label><input type="checkbox"> ${x}</label>`).join("")}</div>
       <div class="mono" style="margin-top:10px">Model answer</div><div>${linkCases(e.a)}</div>${e.c?`<div class="tb-exam"><div class="mono">In one line</div>${e.c}</div>`:""}
-      <div class="cd-row"><button class="cd-btn sm" data-mark="ok:${e.id}">✓ Got it</button><button class="cd-btn sm" data-mark="miss:${e.id}">✗ Missed issues → redo list</button></div></div></div>`).join("");}
+      <div class="cd-row"><button class="cd-btn sm" data-mark="ok:${e.id}">✓ Got it</button><button class="cd-btn sm" data-mark="miss:${e.id}">✗ Missed issues → redo list</button></div></div></div>`;}
+V.samplex=(m,openId)=>{
+  const sel=store.get("sxSel",{view:"essays",set:"Mock exam A"});if(openId){const e=ESSAYS.find(x=>x.id===openId);if(e){sel.view="essays";sel.set=e.set;}}
+  const sets=[...new Set(ESSAYS.map(e=>e.set))];
+  function draw(){let body="";
+    if(sel.view==="essays"){body=ESSAYS.filter(e=>e.set===sel.set).map(sxCard).join("");}
     else body=MCQ.map((q,i)=>`<div class="cd-card" data-mcq="${q.id}"><div class="mono">${esc(q.src)}</div><div style="margin:6px 0"><b>${i+1}.</b> ${q.q}</div>${q.ch.map((c,j)=>`<button class="mc-ch" data-ch="${j}">(${"ABCD"[j]}) ${c}</button>`).join("")}<div class="mc-why" hidden><p><b>Answer: (${"ABCD"[q.k]})</b> ${q.why}</p>${q.note?`<p class="cd-muted">Note: ${q.note}</p>`:""}</div></div>`).join("");
     m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Samplex</h2><div>${[["essays","Problems"],["mcq","MCQ"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div></div>
     ${sel.view==="essays"?`<div style="margin-top:8px">${sets.map(s=>`<button class="cd-chip ${sel.set===s?"on":""}" data-set="${esc(s)}">${esc(s)} (${ESSAYS.filter(e=>e.set===s).length})</button>`).join("")}</div><p class="cd-muted" style="font-size:.9rem;margin:6px 0 0">Each mock follows Sir\'s format: <b>4 problems + 1 objective/enumeration question</b>, 2 hours, about 24 minutes each. Write in IRAC on the right-hand pages only, then compare. Model answers show the “why, and why not” analysis he looks for.</p>`:`<p class="cd-muted" style="margin:6px 0 0">San Beda midterm MCQs (keys checked against Reyes) + mock items.</p>`}</div>${body}`;
@@ -381,16 +387,6 @@ V.samplex=(m,openId)=>{
     if(openId){const el=$("#sx-"+openId,m);if(el)el.scrollIntoView({block:"start"});openId=null;}}
   draw();
 };
-
-// ---------- SEARCH ----------
-const IDX=[];
-const btext=b=>[b.t,b.x&&(Array.isArray(b.x)?b.x.flat().join(" "):b.x),b.items&&b.items.flat().join(" "),b.rows&&b.rows.flat().join(" "),b.why].filter(Boolean).join(" ");
-TOPICS.forEach(T=>{IDX.push({k:"Chapter",t:`${T.num} · ${T.n}`,x:strip(T.lead),go:()=>go("review",{ch:T.k})});T.sec.forEach((s,i)=>{const x=strip(s.b.filter(b=>b.k!=="case").map(btext).join(" "));IDX.push({k:"Reviewer",t:`${T.num}.${i+1} ${s.t}`,x,go:()=>openSec(s.id)});});});
-CODAL.forEach(a=>IDX.push({k:"Codal",t:`Art. ${a.a}. ${a.t}`,x:strip(a.p.join(" ").replace(/\[\[|\]\]/g,"")),go:()=>go("codal")}));
-CASES.forEach(c=>IDX.push({k:"Case",t:c.n,x:strip([c.h,(PICS[c.id]||[])[1]||"",c.f,c.r,c.w,c.d,(c.k||[]).join(" ")].join(" ")),go:()=>openCase(c.id)}));
-MAXIMS.forEach(x=>IDX.push({k:"Latin",t:strip(x.la),x:strip(x.lit+" "+x.m+" "+x.app),go:()=>go("review",{ch:"latin"})}));
-ELEMENTS.forEach(L=>IDX.push({k:"Elements",t:L.n,x:strip(L.i.join(" · ")),go:()=>go("codal")}));
-ESSAYS.forEach(e=>IDX.push({k:"Samplex",t:e.set+" · "+e.src,x:strip(e.q+" "+e.a),go:()=>go("samplex",e.id)}));
 
 // ---------- CRAM SHEETS (printable; PDFs are pre-rendered into cram/ by tools/cram_pdf.js) ----------
 const CRAM_KINDS=new Set(["cov","key","trap","dist","mt","tbl"]);
@@ -430,23 +426,15 @@ V.cram=(m,key)=>{
   m.onchange=e=>{if(e.target.matches(".cr-sel"))go("cram",e.target.value);};
   m.onclick=e=>{if(e.target.closest("[data-back]")){T?go("review",{ch:T.k}):go("today");return;}if(e.target.closest("[data-print]"))window.print();};
 };
-V.search=(m,q)=>{
-  q=(q||"").trim();const words=q.toLowerCase().split(/\s+/).filter(Boolean);
-  const mine=words.length?Object.values(HL).filter(h=>words.every(w=>(h.text+" "+h.note).toLowerCase().includes(w))).map(h=>({k:"My note",t:secLabel(h.sec),x:(h.note?h.note+" · ":"")+"“"+h.text+"”",go:()=>SEC_OF[h.sec]?openSec(h.sec,h.id):go("notes")})):[];
-  const hits=words.length?mine.concat(IDX.filter(h=>words.every(w=>(h.t+" "+h.x).toLowerCase().includes(w)))).slice(0,60):[];
-  const snip=x=>{const i=Math.max(0,x.toLowerCase().indexOf(words[0]));const s=Math.max(0,i-70);let t=esc(x.slice(s,s+220));words.forEach(w=>{t=t.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),mm=>`<mark>${mm}</mark>`);});return(s?"…":"")+t+"…";};
-  m.innerHTML=`<div class="cd-card"><h2 style="margin:0 0 6px">Search</h2><div class="cd-muted">${hits.length} result${hits.length===1?"":"s"} for “${esc(q)}”</div>${hits.map((h,i)=>`<div class="sr-hit" data-i="${i}"><span class="hk hk-b" style="margin:0 6px 0 0">${h.k}</span><b>${esc(h.t)}</b><div class="cd-muted" style="font-size:.9rem">${snip(h.x)}</div></div>`).join("")}</div>`;
-  m.onclick=e=>{const h=e.target.closest("[data-i]");if(h)hits[+h.dataset.i].go();};
-};
-
 /*READER*/
 /*CITES*/
 /*QUIZ*/
+/*FIND*/
 
 // ---------- boot ----------
 {const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
-const sIn=$("#search");let st;sIn.oninput=()=>{clearTimeout(st);st=setTimeout(()=>{if(sIn.value.trim().length>1)go("search",sIn.value);},250);};sIn.onkeydown=e=>{if(e.key==="Enter"){clearTimeout(st);go("search",sIn.value);}};
+const sIn=$("#search");sIn.readOnly=true;sIn.placeholder=matchMedia("(pointer:coarse)").matches?"Find on the site…":`Find on the site…  ${/Mac/.test(navigator.platform)?"⌘F":"Ctrl+F"}`;sIn.setAttribute("aria-label","Find on the site");const sOpen=e=>{e.preventDefault();sIn.blur();ffOpen(null);};sIn.addEventListener("focus",sOpen);sIn.addEventListener("click",sOpen);
 const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);
 const ch0=/^#cram=([\w-]+)$/.exec(location.hash);
 if(ch0)go("cram",ch0[1]);else go(V[tab]&&tab!=="search"?tab:"today");

@@ -34,8 +34,9 @@ for(const [w,h] of [[400,860],[1280,900]]) for(const scheme of ['light','dark'])
   await p.click('[data-tab=samplex]');await p.click('[data-rev]');await p.waitForSelector('.sx-a:not([hidden])');await over('samplex');
   await p.click('[data-view=mcq]');await p.click('.mc-ch');await p.waitForSelector('.mc-why:not([hidden])');
   // search
-  await p.fill('#search','unlawful aggression');await p.keyboard.press('Enter');await p.waitForSelector('.sr-hit');
-  const n=await p.$$eval('.sr-hit',x=>x.length);if(n<3)errs.push('few search hits '+n);
+  await p.click('#search');await p.fill('#ffq','unlawful aggression');await p.waitForTimeout(400);await p.keyboard.press('Enter');await p.waitForSelector('mark.ffm.cur');
+  const n=await p.evaluate(()=>+((document.querySelector('.ff-n').textContent.match(/of (\d+)/)||[])[1]||0));if(n<3)errs.push('few find matches '+n);
+  await p.keyboard.press('Escape');await p.waitForTimeout(200);if(await p.$('mark.ffm'))errs.push('find marks left after close');
   // persistence
   await p.reload();await p.waitForSelector('main');const rv=await p.evaluate(()=>localStorage.getItem('crimdesk1:read2'));if(!rv||!rv.includes('a6-'))errs.push('read not persisted');
   console.log(`${w} ${scheme}: ${errs.length?'FAIL '+errs.join(' | '):'ok'}`);fails+=errs.length;await ctx.close();}
