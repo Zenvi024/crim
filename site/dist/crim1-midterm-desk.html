@@ -8147,7 +8147,7 @@ function checkSel(){
   const over=hlNear(si.sec,si.T,si.s,si.e,false).length,join=hlNear(si.sec,si.T,si.s,si.e,true).length+1;
   selInfo=si;drawBar({over,join:over||join>1?join:0});
   bar.hidden=false;const rect=si.r.getBoundingClientRect(),bw=bar.offsetWidth,bh=bar.offsetHeight;
-  let top=coarse()?rect.bottom+30:rect.top-bh-10;if(top<120)top=rect.bottom+10;if(top+bh>innerHeight-8)top=rect.top-bh-10;top=Math.min(Math.max(8,top),innerHeight-bh-8);
+  let top=rect.bottom+(coarse()?30:12);if(top+bh>innerHeight-8)top=rect.top-bh-12;top=Math.min(Math.max(8,top),innerHeight-bh-8);
   bar.style.top=top+"px";bar.style.left=Math.min(Math.max(8,rect.left+rect.width/2-bw/2),innerWidth-bw-8)+"px";
 }
 document.addEventListener("selectionchange",()=>{clearTimeout(selT);selT=setTimeout(pen?penSel:checkSel,pen?(coarse()?900:60):220);});
