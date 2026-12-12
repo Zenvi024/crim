@@ -108,12 +108,22 @@ RA8353 = {
 
 # Hand-checked overrides where the 1930 source text is garbled or predates a key amendment.
 FIX = {
+ "RPC 25": ("Penalties which may be imposed", [
+  "The penalties which may be imposed, according to this Code, and their different classes, are those included in the following:",
+  "Scale", "Principal Penalties",
+  "Capital punishment:", "Death.",
+  "Afflictive penalties:", "Reclusion perpetua,", "Reclusion temporal,", "Perpetual or temporary absolute disqualification,", "Perpetual or temporary special disqualification,", "Prision mayor.",
+  "Correctional penalties:", "Prision correccional,", "Arresto mayor,", "Suspension,", "Destierro.",
+  "Light penalties:", "Arresto menor,", "Public censure.",
+  "Penalties common to the three preceding classes:", "Fine, and", "Bond to keep the peace.",
+  "Accessory Penalties",
+  "Perpetual or temporary absolute disqualification,", "Perpetual or temporary special disqualification,", "Suspension from public office, the right to vote and be voted for, the profession or calling,", "Civil interdiction,", "Indemnification,", "Forfeiture or confiscation of instruments and proceeds of the offense,", "Payment of costs."], None),
  "RPC 21": ("Penalties that may be imposed", ["No felony shall be punishable by any penalty not prescribed by law prior to its commission."], None),
  "RPC 70": ("Successive service of sentence", [
   "When the culprit has to serve two or more penalties, he shall serve them simultaneously if the nature of the penalties will so permit; otherwise, the following rules shall be observed:",
   "In the imposition of the penalties, the order of their respective severity shall be followed so that they may be executed successively or as nearly as may be possible, should a pardon have been granted as to the penalty or penalties first imposed, or should they have been served out.",
   "For the purpose of applying the provisions of the next preceding paragraph the respective severity of the penalties shall be determined in accordance with the following scale:",
-  "1. Death, 2. Reclusion perpetua, 3. Reclusion temporal, 4. Prision mayor, 5. Prision correccional, 6. Arresto mayor, 7. Arresto menor, 8. Destierro, 9. Perpetual absolute disqualification, 10. Temporal absolute disqualification, 11. Suspension from public office, the right to vote and be voted for, the right to follow a profession or calling, and 12. Public censure.",
+  "1. Death,", "2. Reclusion perpetua,", "3. Reclusion temporal,", "4. Prision mayor,", "5. Prision correccional,", "6. Arresto mayor,", "7. Arresto menor,", "8. Destierro,", "9. Perpetual absolute disqualification,", "10. Temporal absolute disqualification,", "11. Suspension from public office, the right to vote and be voted for, the right to follow a profession or calling, and", "12. Public censure.",
   "Notwithstanding the provisions of the rule next preceding, the maximum duration of the convict's sentence shall not be more than three-fold the length of time corresponding to the most severe of the penalties imposed upon him. No other penalty to which he may be liable shall be inflicted after the sum total of those imposed equals the same maximum period.",
   "Such maximum period shall in no case exceed forty years.",
   "In applying the provisions of this rule the duration of perpetual penalties (pena perpetua) shall be computed at thirty years."],
@@ -122,8 +132,8 @@ FIX = {
   "In the case in which the law prescribes a penalty lower or higher by one or more degrees than another given penalty, the rules prescribed in Article 61 shall be observed in graduating such penalty.",
   "The lower or higher penalty shall be taken from the graduated scale in which is comprised the given penalty.",
   "The courts, in applying such lower or higher penalty, shall observe the following graduated scales:",
-  "Scale No. 1: 1. Death, 2. Reclusion perpetua, 3. Reclusion temporal, 4. Prision mayor, 5. Prision correccional, 6. Arresto mayor, 7. Destierro, 8. Arresto menor, 9. Public censure, 10. Fine.",
-  "Scale No. 2: 1. Perpetual absolute disqualification, 2. Temporary absolute disqualification, 3. Suspension from public office, the right to vote and be voted for, the right to follow a profession or calling, 4. Public censure, 5. Fine."],
+  "Scale No. 1", "1. Death,", "2. Reclusion perpetua,", "3. Reclusion temporal,", "4. Prision mayor,", "5. Prision correccional,", "6. Arresto mayor,", "7. Destierro,", "8. Arresto menor,", "9. Public censure,", "10. Fine.",
+  "Scale No. 2", "1. Perpetual absolute disqualification,", "2. Temporary absolute disqualification,", "3. Suspension from public office, the right to vote and be voted for, the right to follow a profession or calling,", "4. Public censure,", "5. Fine."],
   "Death can no longer be imposed (RA 9346), so reclusion perpetua tops Scale No. 1 in practice."),
  "RPC 76": ("Legal period of duration of divisible penalties", [
   "The legal period of duration of divisible penalties shall be considered as divided into three parts, forming three periods, the minimum, the medium, and the maximum in the manner shown in the following table:",
