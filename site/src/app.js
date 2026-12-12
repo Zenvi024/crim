@@ -138,7 +138,7 @@ const CYS=store.get("cy",{});
 function cyKey(q){let h=0;for(let i=0;i<q.length;i++)h=(h*31+q.charCodeAt(i))|0;return (h>>>0).toString(36);}
 function cyTally(items){const n=items.length,ok=items.filter(([q])=>CYS[cyKey(q)]==="ok").length,miss=items.filter(([q])=>CYS[cyKey(q)]==="miss").length;return ok||miss?`${ok} of ${n} got${miss?` · ${miss} to redo`:""}`:`${n} question${n>1?"s":""}`;}
 function cyRefresh(box){const lis=$$("li[data-cyk]",box),n=lis.length,ok=lis.filter(l=>l.classList.contains("ok")).length,miss=lis.filter(l=>l.classList.contains("miss")).length;const el=$(".cy-n",box);if(el)el.textContent=ok||miss?`${ok} of ${n} got${miss?` · ${miss} to redo`:""}`:`${n} question${n>1?"s":""}`;const all=$(".cy-all",box);if(all)all.textContent=$$("details",box).every(d=>d.open)?"Hide all":"Reveal all";}
-const mnHTML=m=>`<div class="tb-mn"><span class="tb-mn-l">Mnemonic</span><p class="tb-mn-h">${m.h}</p>${m.sub?`<p class="tb-mn-s">${m.sub}</p>`:""}${m.rows?`<dl class="tb-mn-r">${m.rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`:""}${m.tip?`<p class="tb-mn-t">${m.tip}</p>`:""}</div>`;
+const mnHTML=m=>`<details class="tb-mn"><summary><span class="tb-mn-badge" aria-hidden="true">💡</span><span class="tb-mn-k">Memory trick</span><span class="tb-mn-tag">${m.tag}</span><span class="tb-mn-chev" aria-hidden="true"></span></summary><div class="tb-mn-b"><div class="tb-mn-tiles">${m.tiles.map(([ic,w,s])=>`<span class="tb-mn-tile"><i aria-hidden="true">${ic}</i><b>${w}</b><small>${s}</small></span>`).join("")}</div><p class="tb-mn-line">${m.line}</p>${m.extra?`<p class="tb-mn-x">${m.extra}</p>`:""}</div></details>`;
 function block(b){
   switch(b.k){
    case"p":return `<p>${b.x}</p>`;
@@ -293,10 +293,18 @@ V.today=m=>{
 
 // ---------- REVIEWER (textbook) ----------
 let spy=null;
+function secBlock(T,s,i){return `<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}${bmBtn(s.id)}</h3>${linkCases(s.b.map(block).join(""))}
+   <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;}
+// clicks shared by the Reviewer and the Bookmarks tab: mark read, check-yourself ratings
+function secClicks(e,m){
+  const r=e.target.closest("[data-read]");if(r){const id=r.dataset.read;read[id]=!read[id];save();r.classList.toggle("done",!!read[id]);r.textContent=read[id]?"✓ Read":"Mark section read";const a=$(`[data-jump="${id}"]`,m);if(a)a.classList.toggle("rd",!!read[id]);return true;}
+  const cyr=e.target.closest("[data-cyr]");if(cyr){const li=cyr.closest("li[data-cyk]"),k=li.dataset.cyk,v=cyr.dataset.cyr;if(CYS[k]===v)delete CYS[k];else CYS[k]=v;store.set("cy",CYS);li.classList.toggle("ok",CYS[k]==="ok");li.classList.toggle("miss",CYS[k]==="miss");$$("[data-cyr]",li).forEach(x=>x.classList.toggle("on",x.dataset.cyr===CYS[k]));cyRefresh(li.closest(".cy"));return true;}
+  const cya=e.target.closest(".cy-all");if(cya){const box=cya.closest(".cy"),ds=$$("details",box),open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);cyRefresh(box);return true;}
+  if(e.target.closest("[data-reblur]")){$$(".rc.show",m).forEach(x=>x.classList.remove("show"));return true;}
+  return false;}
 function chapterHTML(T,ti,p){
   p=p||chProg(T);
-  const secHTML=(s,i)=>`<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}${bmBtn(s.id)}</h3>${linkCases(s.b.map(block).join(""))}
-   <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;
+  const secHTML=(s,i)=>secBlock(T,s,i);
   return `  <article class="tb" data-ffch="${T.k}">
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
     <div data-hlz="${T.k}__ov"><p class="tb-lead">${linkCases(T.lead)}</p>
@@ -318,12 +326,10 @@ V.review=(m,arg)=>{
   m.onclick=e=>{
     const c=e.target.closest("[data-ch]");if(c){go("review",{ch:c.dataset.ch});return;}
     const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=j.dataset.jump==="__end"?$("#review",m):$("#sec-"+j.dataset.jump,m);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
-    const r=e.target.closest("[data-read]");if(r){const id=r.dataset.read;read[id]=!read[id];save();r.classList.toggle("done",!!read[id]);r.textContent=read[id]?"✓ Read":"Mark section read";const a=$(`[data-jump="${id}"]`,m);if(a)a.classList.toggle("rd",!!read[id]);const q=chProg(T);$(".tb-ch-tools .pg i",m).style.width=q.p*100+"%";$(".tb-ch-tools span",m).textContent=`${q.r}/${q.n} read`;if(read[id]){const nx=r.closest(".tb-sec").nextElementSibling;}return;}
+    if(e.target.closest("[data-read]")){secClicks(e,m);const q=chProg(T);$(".tb-ch-tools .pg i",m).style.width=q.p*100+"%";$(".tb-ch-tools span",m).textContent=`${q.r}/${q.n} read`;return;}
     if(e.target.closest("[data-cram]")){go("cram",key);return;}
-    const cyr=e.target.closest("[data-cyr]");if(cyr){const li=cyr.closest("li[data-cyk]"),k=li.dataset.cyk,v=cyr.dataset.cyr;if(CYS[k]===v)delete CYS[k];else CYS[k]=v;store.set("cy",CYS);li.classList.toggle("ok",CYS[k]==="ok");li.classList.toggle("miss",CYS[k]==="miss");$$("[data-cyr]",li).forEach(x=>x.classList.toggle("on",x.dataset.cyr===CYS[k]));cyRefresh(li.closest(".cy"));return;}
-    const cya=e.target.closest(".cy-all");if(cya){const box=cya.closest(".cy"),ds=$$("details",box),open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);cyRefresh(box);return;}
     if(e.target.closest("[data-recallbtn]")){setRecall(!recall);return;}
-    if(e.target.closest("[data-reblur]")){$$(".rc.show",m).forEach(x=>x.classList.remove("show"));return;}
+    if(secClicks(e,m))return;
   };
   m.addEventListener("toggle",e=>{const box=e.target.closest&&e.target.closest(".cy");if(box)cyRefresh(box);},true);
   if(spy)spy.disconnect();

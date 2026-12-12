@@ -120,9 +120,10 @@ const HL_DESC={y:"Codal text or definition",g:"Requisites to match to the facts"
 // your own names for the colours ("Rule", "Element", "Case"…), set in My notes
 const hlNames=()=>{const o=store.get("hlNames",{});return o&&typeof o==="object"?o:{};};
 const hlCols=()=>{const o=hlNames();return HL_COLORS.map(([c,d])=>[c,(o[c]||"").trim()||d,d]);};
-const HL_EXCL=".gt,.tb-sec-n,.hl-ui,button,svg,input,select,textarea,.vz-out,[data-v],.wi-h,.wi-v,.wi-end,.wi-nx,.tb-sec-end";
+const HL_EXCL=".tb-mn>summary,.tb-mn-tiles,.gt,.tb-sec-n,.hl-ui,button,svg,input,select,textarea,.vz-out,[data-v],.wi-h,.wi-v,.wi-end,.wi-nx,.tb-sec-end";
 // Highlightable zones: every reviewer section, plus each chapter's overview (lead + goals) and its chapter review.
-const ZSEL="main.v-review .tb-sec[data-sec],main.v-review [data-hlz]";
+const hlTab=()=>tab==="review"||tab==="marks";
+const ZSEL="main:is(.v-review,.v-marks) .tb-sec[data-sec],main:is(.v-review,.v-marks) [data-hlz]";
 const zid=el=>el.dataset.hlz||el.dataset.sec;
 const zOf=id=>{if(SEC_OF[id])return SEC_OF[id];const m=/^(.*)__(ov|rev)$/.exec(id||"");const t=m&&TOPICS.find(x=>x.k===m[1]);return t?{t,i:m[2]==="ov"?-1:9999,s:{t:m[2]==="ov"?"Chapter overview":"Chapter review"},z:1}:null;};
 let hlLast=store.get("hlLast","y");if(!HL_COLORS.some(([c])=>c===hlLast))hlLast="y";
@@ -167,11 +168,11 @@ function unwrapMarks(ms){ms.forEach(m=>{const p=m.parentNode;if(!p)return;while(
 function unwrapHL(id){unwrapMarks($$(`mark.hl[data-hl="${id}"]`));}
 function restyleHL(h){const ms=$$(`mark.hl[data-hl="${h.id}"]`);ms.forEach((m,i)=>{m.className=hlCls(h,i===ms.length-1,i===0);});}
 const secLabel=id=>{const o=zOf(id);return o?(o.z?`${o.t.num} · ${o.s.t}`:`${o.t.num}.${o.i+1} ${o.s.t}`):"A hidden chapter";};
-const hlArt=()=>$("main.v-review article.tb");
+const hlArt=()=>$("main:is(.v-review,.v-marks) article.tb");
 // redraw every highlight in the open chapter (used after any change, so joins, splits and undo all render the same way)
 function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",art));applyHL(art);cmRender();hlToc();}
 // contents panel: coloured dots beside sections you've highlighted, and a count beside each chapter
-function hlToc(){const m=$("main.v-review");if(!m)return;const bySec={},byCh={};
+function hlToc(){const m=$("main:is(.v-review,.v-marks)");if(!m)return;const bySec={},byCh={};
   Object.values(HL).forEach(h=>{const g=bySec[h.sec]=bySec[h.sec]||{n:0,c:new Set()};g.n++;g.c.add(h.c);const o=zOf(h.sec);if(o)byCh[o.t.k]=(byCh[o.t.k]||0)+1;});
   const lbl=n=>`${n} highlight${n>1?"s":""}`;
   $$(".tb-toc-secs a[data-jump]",m).forEach(a=>{const x=$(".hl-tocd",a);if(x)x.remove();const g=bySec[a.dataset.jump];if(!g)return;
@@ -192,7 +193,7 @@ function snapWords(T,a,b,B){B=B||new Set();
   return[a,b];
 }
 const hlNewId=()=>"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const hlSec=id=>$(`main.v-review .tb-sec[data-sec="${id}"],main.v-review [data-hlz="${id}"]`);
+const hlSec=id=>$(`main:is(.v-review,.v-marks) .tb-sec[data-sec="${id}"],main:is(.v-review,.v-marks) [data-hlz="${id}"]`);
 function setSpan(h,T,s,e){while(s<e&&/\s/.test(T[s]))s++;while(e>s&&/\s/.test(T[e-1]))e--;if(e-s<1)return false;h.s=s;h.e=e;h.text=T.slice(s,e);h.pre=T.slice(Math.max(0,s-40),s);h.suf=T.slice(e,e+40);return true;}
 // highlights in this section that overlap [s,e) or, with touch, sit next to it (only spaces or punctuation between)
 function hlNear(secId,T,s,e,touch){
@@ -261,7 +262,7 @@ function barAct(c){
   if(c==="note"){if(r.fresh)cmNew=r.h.id;cmCompose(r.h.id);}
 }
 function readSel(){
-  const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed||tab!=="review")return null;
+  const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed||!hlTab())return null;
   const r=s.getRangeAt(0),ca=r.commonAncestorContainer,el=ca.nodeType===1?ca:ca.parentElement;
   const sec=el&&el.closest(ZSEL);if(!sec||el.closest(".hl-ui"))return null;
   const o=rangeOffsets(sec,r);if(!o)return null;
@@ -331,7 +332,7 @@ dock.addEventListener("click",e=>{const b=e.target.closest("[data-dk]");if(!b)re
   if(v==="on")return setPen(true);if(v==="off")return setPen(false);if(v==="lg")return setLeg(!legOpen);if(v==="x")return setTool(penTool==="x"?hlLast:"x");if(v.startsWith("c:"))return setTool(v.slice(2));});
 drawPen();
 let penDown=false;
-document.addEventListener("pointerdown",e=>{penDown=!!(pen&&e.target.closest&&e.target.closest("main.v-review article.tb"));},true);
+document.addEventListener("pointerdown",e=>{penDown=!!(pen&&e.target.closest&&e.target.closest("main:is(.v-review,.v-marks) article.tb"));},true);
 document.addEventListener("pointerup",()=>{if(pen&&penDown){penDown=false;setTimeout(penSel,30);}},true);
 function penSel(){if(!pen||(penDown&&!coarse()))return;const si=readSel();if(!si)return;
   if(penTool==="x"){const sec=hlSec(si.sec);if(sec&&hlNear(si.sec,secText(sec),si.s,si.e,false).length)hlErase(si);}else hlCommit(si,penTool);
@@ -339,8 +340,8 @@ function penSel(){if(!pen||(penDown&&!coarse()))return;const si=readSel();if(!si
 // keyboard: H toggles highlighter mode; in it, 1–5 pick a colour, E the eraser, Esc leaves. Ctrl/⌘+Z undoes the last highlight change.
 document.addEventListener("keydown",e=>{
   const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;
-  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="z"){if(tab==="review"&&hlUndoSnap){e.preventDefault();hlUndo();}return;}
-  if(e.ctrlKey||e.metaKey||e.altKey||tab!=="review")return;
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="z"){if(hlTab()&&hlUndoSnap){e.preventDefault();hlUndo();}return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||!hlTab())return;
   const k=e.key.toLowerCase();
   if(k==="h"&&bar.hidden){e.preventDefault();setPen(!pen);return;}
   if(!pen)return;
@@ -461,7 +462,7 @@ pop.addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{
   if(e.target.closest(".hl-pop,.hl-bar,.hl-dock,.hl-legend,.hl-toast,.cm-rail"))return;
-  const m=e.target.closest("main.v-review mark.hl");const s=getSelection();
+  const m=e.target.closest("main:is(.v-review,.v-marks) mark.hl");const s=getSelection();
   if(m&&pen&&penTool==="x"){if(!pop.hidden)hidePop();if(!s||s.isCollapsed)hlRemove(m.dataset.hl);return;} // eraser: a tap removes the highlight, no pop-up
   if(m&&(!s||s.isCollapsed)){const id=m.dataset.hl,h=HL[id];
     if(h&&h.note&&cmWide()&&$("main .cm-rail")){if(!pop.hidden)hidePop();cmSetActive(id);return;}
@@ -482,33 +483,44 @@ function bmToc(){const m=$("main.v-review");if(!m)return;const B=bmGet();$$(".tb
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bm]");if(!b)return;e.preventDefault();
   const id=b.dataset.bm,B=bmGet(),on=!B[id];if(on)B[id]={t:Date.now()};else Reflect.deleteProperty(B,id);store.set("bm",B);
   $$(`[data-bm="${id}"]`).forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));const l=on?"Remove bookmark":"Bookmark this section";x.title=l;x.setAttribute("aria-label",l);x.classList.remove("pop");void x.offsetWidth;if(on)x.classList.add("pop");});
-  bmToc();toast(on?`Bookmarked ${secLabel(id)}`:"Bookmark removed");});
+  $$(`.bm-nav a[data-jump="${id}"]`).forEach(a=>a.classList.toggle("bm-off",!on));
+  bmToc();toast(on?`Bookmarked ${secLabel(id)}`:tab==="marks"?"Bookmark removed. Tap the ribbon again to keep it.":"Bookmark removed");});
 V.marks=m=>{
-  const B=bmGet(),srt=store.get("bmSort","book");
-  const order=id=>{const o=SEC_OF[id];return o?TOPICS.indexOf(o.t)*1000+o.i:1e9;};
-  const ids=Object.keys(B).sort(srt==="recent"?(a,b)=>B[b].t-B[a].t:(a,b)=>order(a)-order(b));
-  const snip=o=>{const d=document.createElement("div");d.innerHTML=o.s.b.map(block).join("");$$(".wi,.gt,.vz-wrap,button,svg,.mono",d).forEach(x=>x.remove());$$("p,li,div,h4,h5,td,th,dt,dd,summary,br",d).forEach(x=>x.append(" "));return d.textContent.replace(/\s+/g," ").trim().slice(0,260);};
-  const when=t=>new Date(t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
-  const card=id=>{const o=SEC_OF[id],n=Object.values(HL).filter(h=>h.sec===id).length;
-    if(!o)return `<article class="bm-item"><div class="bm-ch">Hidden chapter</div><p class="bm-snip cd-muted">Turn penalties back on to open this section.</p><div class="bm-f"><span class="cd-muted">Saved ${when(B[id].t)}</span><button class="cd-btn sm ghost" data-bmx="${id}">Remove</button></div></article>`;
-    return `<article class="bm-item">${srt==="recent"?`<div class="bm-ch">Chapter ${o.t.num} · ${esc(o.t.n)}</div>`:""}<h3><span class="tb-sec-n">${o.t.num}.${o.i+1}</span>${esc(o.s.t)}</h3><p class="bm-snip">${esc(snip(o))}</p>
-      <div class="bm-f"><span class="cd-muted">Saved ${when(B[id].t)}${n?` · ${n} highlight${n>1?"s":""}`:""}${read[id]?" · ✓ Read":""}</span><button class="cd-btn sm pri" data-bmo="${id}">Open</button><button class="cd-btn sm ghost" data-bmx="${id}">Remove</button></div></article>`;};
-  let body;
-  if(!ids.length)body=`<div class="cd-card nt-empty"><b>No bookmarks yet.</b> In the Reviewer, tap the ribbon ${BM_ICON.replace('<svg','<svg style="width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7"')} at the right of any section heading to save the whole section here.</div>`;
-  else if(srt==="recent")body=`<div class="bm-g">${ids.map(card).join("")}</div>`;
-  else{const gs=[];ids.forEach(id=>{const o=SEC_OF[id],k=o?o.t.k:"_";let g=gs[gs.length-1];if(!g||g.k!==k){g={k,t:o?`Chapter ${o.t.num} · ${o.t.n}`:"Hidden chapters",items:[]};gs.push(g);}g.items.push(id);});
-    body=gs.map(g=>`<section class="bm-g"><h3 class="bm-gh">${esc(g.t)}</h3>${g.items.map(card).join("")}</section>`).join("");}
-  m.innerHTML=`<div class="cd-card bm-head"><h2>Bookmarks <span class="cd-muted" style="font-size:1rem">${ids.length}</span></h2><p class="cd-muted">Whole sections you've saved as important. Saved only in this browser.</p>
-    ${ids.length>1?`<div class="bm-sort"><button class="cd-chip ${srt!=="recent"?"on":""}" data-bms="book">Book order</button><button class="cd-chip ${srt==="recent"?"on":""}" data-bms="recent">Recently saved</button></div>`:""}</div>${body}`;
-  m.onclick=e=>{const o=e.target.closest("[data-bmo]");if(o)return openSec(o.dataset.bmo);
-    const x=e.target.closest("[data-bmx]");if(x){const B2=bmGet();Reflect.deleteProperty(B2,x.dataset.bmx);store.set("bm",B2);V.marks(m);toast("Bookmark removed");return;}
-    const so=e.target.closest("[data-bms]");if(so){store.set("bmSort",so.dataset.bms);V.marks(m);}};
+  const B=bmGet(),ids=Object.keys(B),hid=ids.filter(id=>!SEC_OF[id]).length;
+  // chapters in book order, each with its bookmarked sections in book order; chapters with none are left out
+  const groups=TOPICS.map(T=>({T,secs:T.sec.map((s,i)=>({s,i})).filter(x=>B[x.s.id])})).filter(g=>g.secs.length);
+  const n=groups.reduce((a,g)=>a+g.secs.length,0);
+  if(!n){m.innerHTML=`<div class="cd-card nt-empty bm-empty"><b>No bookmarks yet.</b> In the Reviewer, tap the ribbon ${BM_ICON.replace('<svg','<svg style="width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7"')} at the right of any section heading. The whole section will then show up here, grouped by chapter.${hid?`<br><span class="cd-muted">${hid} bookmark${hid>1?"s are":" is"} in a hidden chapter; turn penalties back on to see ${hid>1?"them":"it"}.</span>`:""}</div>`;return;}
+  const open=store.get("bmOpen",{});
+  m.innerHTML=`<div class="tb-wrap bm-wrap"><nav class="tb-toc bm-nav" aria-label="Bookmarked chapters"><div class="tb-toc-in">
+    <div class="bm-nav-h">Bookmarks <b>${n}</b></div>
+    ${groups.map(({T,secs})=>`<details class="bm-nc" data-bmc="${T.k}"${open[T.k]===false?"":" open"}><summary><span class="n">${T.num}</span><span class="t">${esc(T.n)}</span><span class="bm-nc-c">${secs.length}</span></summary>
+      <div class="tb-toc-secs">${secs.map(({s,i})=>`<a href="#sec-${s.id}" data-jump="${s.id}" class="${read[s.id]?"rd":""}">${T.num}.${i+1} ${esc(s.t)}</a>`).join("")}</div></details>`).join("")}
+    ${hid?`<p class="bm-nav-hid cd-muted">+${hid} in hidden chapters (penalties are off)</p>`:""}</div></nav>
+  <article class="tb bm-tb">
+    ${groups.map(({T,secs})=>`<header class="bm-chh" id="bmch-${T.k}"><div><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2></div><button class="cd-btn sm ghost" data-ch="${T.k}">Open chapter →</button></header>
+      ${secs.map(({s,i})=>secBlock(T,s,i)).join("")}`).join("")}
+  </article></div>`;
+  $$(".gt",m).forEach(runGate);
+  $$("[data-viz]",m).forEach(el=>{const v=VIZ[el.dataset.viz];if(v&&v.init)v.init(el);});
+  m.onclick=e=>{
+    const c=e.target.closest("[data-ch]");if(c){go("review",{ch:c.dataset.ch});return;}
+    const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=$("#sec-"+j.dataset.jump,m);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return;}
+    const sm=e.target.closest(".bm-nc>summary");if(sm){const d=sm.parentElement,h=$("#bmch-"+d.dataset.bmc,m);
+      if(matchMedia("(max-width:900px)").matches){e.preventDefault();if(h)h.scrollIntoView({behavior:"smooth",block:"start"});return;}
+      if(!d.open&&h)setTimeout(()=>h.scrollIntoView({behavior:"smooth",block:"start"}),0);
+      setTimeout(()=>{const o=store.get("bmOpen",{});o[d.dataset.bmc]=d.open;store.set("bmOpen",o);},0);return;}
+    secClicks(e,m);};
+  m.addEventListener("toggle",e=>{const box=e.target.closest&&e.target.closest(".cy");if(box)cyRefresh(box);},true);
+  if(spy)spy.disconnect();
+  if("IntersectionObserver" in window){spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.dataset.sec;$$(".bm-nav .tb-toc-secs a",m).forEach(a=>a.classList.toggle("cur",a.dataset.jump===id));}});},{rootMargin:"-30% 0px -60% 0px"});$$(".tb-sec[data-sec]",m).forEach(s=>spy.observe(s));}
+  cmEdit=null;cmNew=null;cmActive=null;applyHL(m);markRecall(m);hlToc();cmRender();setTimeout(cmLayout,120);
 };
 
 // ---------- reading ribbon: how many minutes of reading are left in this chapter ----------
 const rb=document.createElement("div");rb.className="rb";rb.hidden=true;rb.innerHTML='<i></i><span class="rb-t"></span>';($(".cd-top")||document.body).appendChild(rb);
 let rbS=null,rbRO=null,rbRaf=0;
-const RB_SKIP=".wi,.gt,button,.tb-sec-end,.tb-ch-tools,svg,.hl-ui,.tb-pager";
+const RB_SKIP=".tb-mn,.wi,.gt,button,.tb-sec-end,.tb-ch-tools,svg,.hl-ui,.tb-pager";
 const RB_WPM=200; // careful study reading of legal text
 function rbWords(el){let n=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest(RB_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let t;while((t=w.nextNode())){const x=t.data.match(/\S+/g);if(x)n+=x.length;}return n;}
 function rbInit(m){const art=$("article.tb",m);if(!art){rbS=null;return;}

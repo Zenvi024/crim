@@ -699,8 +699,8 @@ mark.hl.has-note.hl-end:after{content:"";display:inline-block;width:.78em;height
 .has-rail mark.hl.has-note.hl-end:after{display:none}
 mark.hl.hl-hov{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ink) 35%,transparent)}
 mark.hl.hl-act{box-shadow:inset 0 -2.5px 0 color-mix(in srgb,var(--ink) 70%,transparent);filter:saturate(1.25)}
-body.hl-pen-on main.v-review article.tb{cursor:text}
-body.hl-pen-on main.v-review article.tb ::selection{background:var(--hl-y)}
+body.hl-pen-on main:is(.v-review,.v-marks) article.tb{cursor:text}
+body.hl-pen-on main:is(.v-review,.v-marks) article.tb ::selection{background:var(--hl-y)}
 /* toolbar on a selection */
 .hl-bar{gap:4px;padding:5px 6px 5px 8px;border-radius:14px;background:#1c2620;color:#f3f1ea;box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.06) inset;animation:hlIn .12s ease-out}
 @keyframes hlIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -772,7 +772,7 @@ mark:not(.hl):not(.ffm):has(> mark.hl){padding:0;background:none}
 
 /* ---------- highlighter dock (sticky) ---------- */
 .hl-dock{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:flex;align-items:center;gap:8px;font:600 .82rem "Libre Franklin",sans-serif;color:#f3f1ea}
-body:not(:has(main.v-review)) .hl-dock{display:none}
+body:not(:has(main:is(.v-review,.v-marks))) .hl-dock{display:none}
 .hl-dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hl-fab{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#1c2620;color:#f3f1ea;padding:10px 16px 10px 13px;box-shadow:0 8px 24px rgba(0,0,0,.22);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s;animation:hlIn .18s ease-out}
 .hl-fab:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.28)}.hl-fab svg{color:#fde68a}
@@ -786,14 +786,14 @@ body[data-pent=x] .hl-dock .hl-dot.last{box-shadow:0 0 0 1px rgba(0,0,0,.12) ins
 .hl-dk-er:hover{background:rgba(255,255,255,.08)}.hl-dk-er.on{background:#fca5a5;border-color:#fca5a5;color:#3a1010}
 .hl-dock .hl-pen-x{border:0;border-radius:999px;background:#f3f1ea;color:#1c2620;font:600 .8rem "Libre Franklin",sans-serif;padding:7px 13px;cursor:pointer}
 body.ff-open .hl-dock{bottom:calc(130px + env(safe-area-inset-bottom))}
-body.hl-pen-on main.v-review article.tb mark.hl{cursor:pointer}
-body.hl-pen-on[data-pent=g] main.v-review article.tb ::selection{background:var(--hl-g)}
-body.hl-pen-on[data-pent=b] main.v-review article.tb ::selection{background:var(--hl-b)}
-body.hl-pen-on[data-pent=p] main.v-review article.tb ::selection{background:var(--hl-p)}
-body.hl-pen-on[data-pent=o] main.v-review article.tb ::selection{background:var(--hl-o)}
-body.hl-pen-on[data-pent=x] main.v-review article.tb ::selection{background:rgba(239,68,68,.25);text-decoration:line-through}
-body.hl-pen-on[data-pent=x] main.v-review article.tb{cursor:crosshair}
-body.hl-pen-on[data-pent=x] main.v-review mark.hl:hover{text-decoration:line-through;text-decoration-color:rgba(220,38,38,.75);text-decoration-thickness:2px}
+body.hl-pen-on main:is(.v-review,.v-marks) article.tb mark.hl{cursor:pointer}
+body.hl-pen-on[data-pent=g] main:is(.v-review,.v-marks) article.tb ::selection{background:var(--hl-g)}
+body.hl-pen-on[data-pent=b] main:is(.v-review,.v-marks) article.tb ::selection{background:var(--hl-b)}
+body.hl-pen-on[data-pent=p] main:is(.v-review,.v-marks) article.tb ::selection{background:var(--hl-p)}
+body.hl-pen-on[data-pent=o] main:is(.v-review,.v-marks) article.tb ::selection{background:var(--hl-o)}
+body.hl-pen-on[data-pent=x] main:is(.v-review,.v-marks) article.tb ::selection{background:rgba(239,68,68,.25);text-decoration:line-through}
+body.hl-pen-on[data-pent=x] main:is(.v-review,.v-marks) article.tb{cursor:crosshair}
+body.hl-pen-on[data-pent=x] main:is(.v-review,.v-marks) mark.hl:hover{text-decoration:line-through;text-decoration-color:rgba(220,38,38,.75);text-decoration-thickness:2px}
 @media (max-width:640px){.hl-dock{left:auto;right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}.hl-fab span{display:none}.hl-fab{padding:13px}
  .hl-dock.open{right:auto;left:50%;transform:translateX(-50%);gap:7px;padding-left:11px}.hl-dk-er span{display:none}.hl-dk-er{padding:5px 8px}.hl-dock .hl-dot{width:26px;height:26px}
  body:has(.hl-dock.open) .hl-toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
@@ -854,7 +854,7 @@ body.hl-pen-on[data-pent=x] main.v-review mark.hl:hover{text-decoration:line-thr
 .hl-lg-f small{font-size:.72rem;color:rgba(243,241,234,.6);padding:2px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){.hl-legend{left:8px;right:8px;width:auto}.hl-dk-lg span{display:none}.hl-dk-lg{padding:5px 8px}}
 @media print{.hl-legend{display:none!important}}
-body:not(:has(main.v-review)) .hl-legend{display:none}
+body:not(:has(main:is(.v-review,.v-marks))) .hl-legend{display:none}
 @media (max-width:640px){body:has(.hl-legend:not([hidden])) .hl-toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}}
 .hl-tocd b{font:600 .66rem/1 "Libre Franklin",sans-serif;color:var(--mute);margin-left:3px;align-self:center}
 .hl-tocd{align-items:center}
@@ -899,17 +899,53 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .rb.done .rb-t{background:var(--pri);color:var(--paper);border-color:var(--pri)}
 @media (max-width:640px){.rb-t{right:10px;font-size:.7rem;padding:2px 9px}}
 @media print{.rb{display:none!important}}
-/* ── Mnemonic box under master tables ── */
-.tb-mn{border-top:1px dashed color-mix(in srgb,var(--pri) 45%,var(--line));padding:12px 16px 14px;background:color-mix(in srgb,var(--pri-ss,var(--pri-s)) 70%,var(--card));font-size:.9rem;line-height:1.55;color:var(--ink2)}
-.tb-mn-l{display:inline-flex;align-items:center;gap:6px;font:700 .68rem "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
-.tb-mn-l::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--pri);transform:rotate(45deg)}
-.tb-mn .tb-mn-h{margin:6px 0 0;font-family:var(--serif,Georgia,serif);font-size:1.08rem;line-height:1.45;color:var(--ink)}
-.tb-mn .tb-mn-s{margin:4px 0 0;font-size:.86rem}
-.mn-k{color:var(--pri);font-weight:700}
-.tb-mn-r{margin:10px 0 0;display:grid;gap:6px}
-.tb-mn-r>div{display:grid;grid-template-columns:minmax(150px,32%) 1fr;gap:4px 14px;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-.tb-mn-r dt{font-weight:600;color:var(--ink)}.tb-mn-r dd{margin:0}
-.tb-mn .tb-mn-t{margin:12px 0 0;font-size:.86rem;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--pri) 40%,transparent)}
-.cram .tb-mn{font-size:.95em}.cram .tb-mn-h{font-size:1.02em}
-@media screen and (max-width:700px){.tb-mn{padding:11px 12px 12px}.tb-mn-r>div{grid-template-columns:1fr;gap:2px}}
-@media print{.tb-mn{background:none}}
+/* ── Memory trick under master tables (folded) ── */
+.tb-mn{border-top:1px solid var(--line);background:var(--card)}
+.tb-mn>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;user-select:none;transition:background .15s}
+.tb-mn>summary::-webkit-details-marker{display:none}
+.tb-mn>summary:hover{background:color-mix(in srgb,var(--mn) 8%,var(--card))}
+.tb-mn{--mn:#c2410c;--mn-s:#fff1e6}
+.tb-mn-badge{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--mn-s);font-size:15px;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.tb-mn[open] .tb-mn-badge,.tb-mn>summary:hover .tb-mn-badge{transform:rotate(-12deg) scale(1.08)}
+.tb-mn-k{flex:none;font:800 .68rem "Libre Franklin",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mn)}
+.tb-mn-tag{flex:1;min-width:0;font:italic .92rem/1.35 var(--serif);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-mn-chev{flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.tb-mn[open] .tb-mn-chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.tb-mn-b{padding:2px 14px 14px;animation:mnIn .28s ease-out}
+@keyframes mnIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tb-mn-tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tb-mn-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;flex:1 1 84px;max-width:150px;padding:8px 6px 7px;border-radius:10px;background:var(--mn-s);border:1px solid color-mix(in srgb,var(--mn) 18%,transparent);animation:mnPop .35s cubic-bezier(.2,1.5,.4,1) backwards}
+.tb-mn-tile:nth-child(2){animation-delay:.04s}.tb-mn-tile:nth-child(3){animation-delay:.08s}.tb-mn-tile:nth-child(4){animation-delay:.12s}.tb-mn-tile:nth-child(5){animation-delay:.16s}.tb-mn-tile:nth-child(6){animation-delay:.2s}
+@keyframes mnPop{from{opacity:0;transform:scale(.8)}}
+.tb-mn-tile i{font-style:normal;font-size:1.35rem;line-height:1.2}
+.tb-mn-tile b{font:800 .95rem/1.2 "Libre Franklin",sans-serif;color:var(--mn)}
+.tb-mn-tile small{font-size:.7rem;line-height:1.25;color:var(--mute)}
+.tb-mn .tb-mn-line{margin:10px 0 0;font:1.02rem/1.55 var(--serif);color:var(--ink)}
+.tb-mn-line b{color:var(--mn);font-weight:700}
+.tb-mn .tb-mn-x{margin:8px 0 0;font-size:.84rem;line-height:1.5;color:var(--ink2);padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tb-mn-x b{color:var(--ink)}
+.cram .tb-mn-line{font-size:1em}
+@media screen and (max-width:700px){.tb-mn>summary{padding:9px 12px;flex-wrap:wrap;row-gap:2px}.tb-mn-chev{margin-left:auto}.tb-mn-tag{flex-basis:100%;order:5;white-space:normal;padding-left:36px}.tb-mn-b{padding:2px 12px 12px}.tb-mn-tile{flex-basis:70px}}
+@media print{.tb-mn-b{animation:none}.tb-mn-tile{animation:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .tb-mn{--mn:#fb923c;--mn-s:color-mix(in srgb,#fb923c 13%,var(--card))}}
+:root[data-theme="dark"] .tb-mn{--mn:#fb923c;--mn-s:color-mix(in srgb,#fb923c 13%,var(--card))}
+/* ── Bookmarks tab: whole sections, grouped by chapter, with a chapter map ── */
+.bm-nav-h{font:700 .72rem "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:4px 8px 8px}
+.bm-nav-h b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding:0 6px;border-radius:99px;background:#c2410c;color:#fff;font-size:.72rem;letter-spacing:0}
+.bm-nc>summary{list-style:none;display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--ink2)}
+.bm-nc>summary::-webkit-details-marker{display:none}
+.bm-nc>summary:hover{background:var(--pri-ss)}
+.bm-nc>summary .n{font:700 .95rem Spectral,serif;color:var(--pri);min-width:18px}.bm-nc>summary .t{flex:1}
+.bm-nc>summary::after{content:"";flex:none;align-self:center;width:6px;height:6px;border-right:1.6px solid var(--mute);border-bottom:1.6px solid var(--mute);transform:rotate(-45deg);transition:transform .2s}
+.bm-nc[open]>summary::after{transform:rotate(45deg)}
+.bm-nc-c{flex:none;font:600 .72rem "IBM Plex Mono",monospace;color:#c2410c;background:color-mix(in srgb,#c2410c 12%,transparent);border-radius:99px;padding:0 7px;line-height:1.6}
+.bm-nav a.bm-off{text-decoration:line-through;opacity:.55}
+.bm-nav-hid{font-size:.78rem;padding:6px 8px}
+.bm-tb .bm-chh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 0 10px;margin:0 0 6px;border-bottom:2px solid var(--line);scroll-margin-top:120px}
+.bm-tb .bm-chh:not(:first-child){margin-top:40px}
+.bm-tb .bm-chh h2{margin:2px 0 0;font:600 1.45rem/1.25 var(--serif)}
+.bm-tb .bm-chh .cd-btn{flex:none}
+.v-marks .tb-sec{transition:opacity .25s}
+.v-marks .tb-sec:has(>.tb-sec-h .bm-btn:not(.on)){opacity:.4}
+.bm-empty{max-width:640px;margin:20px auto}
+@media (max-width:900px){.bm-nav .tb-toc-in{align-items:center}.bm-nav-h{flex:none;padding:0 4px}.bm-nc{flex:none}.bm-nc>summary{white-space:nowrap;border:1px solid var(--line);background:var(--card)}.bm-nc>summary::after{display:none}.bm-nav-hid{display:none}.bm-tb .bm-chh h2{font-size:1.2rem}}
