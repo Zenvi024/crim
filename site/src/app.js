@@ -185,11 +185,18 @@ function wiHTML(b){
     <div class="wi-end" hidden><div class="wi-score"><b></b><span></span></div><ol class="wi-rev"></ol><button class="wi-again">↻ Play again</button></div></div></div>`;
 }
 function wiLayout(w){
+  // freeze the deck's and the leaving card's heights so nothing jumps, then glide the deck to its new height
+  const deck=$(".wi-deck",w),h0=deck.offsetHeight,out=$(".wi-s.on",w),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(out)out.style.height=out.offsetHeight+"px";
   const cards=$$(".wi-s",w),cur=+(w.dataset.cur||0);
   cards.forEach((c,i)=>{c.classList.toggle("on",i===cur);c.classList.toggle("gone",i<cur);c.classList.toggle("far",i-cur>2);c.style.setProperty("--d",i-cur);});
   const pos=$(".wi-pos",w);if(pos)pos.textContent=cur<cards.length?`${cur+1} / ${cards.length}`:"Done";
   $$(".wi-pips i",w).forEach((p,i)=>p.classList.toggle("cur",i===cur));
   w.dataset.left=Math.max(0,Math.min(2,cards.length-cur-1));
+  if(cards[cur])cards[cur].style.height="";
+  clearTimeout(deck._t);deck.style.transition="none";deck.style.height="";const h1=deck.offsetHeight;
+  if(!still&&h0&&Math.abs(h1-h0)>2){deck.style.height=h0+"px";void deck.offsetHeight;deck.style.transition="height .5s cubic-bezier(.22,.9,.24,1)";deck.style.height=h1+"px";}
+  deck._t=setTimeout(()=>{deck.style.transition="";deck.style.height="";cards.forEach(c=>{if(!c.classList.contains("on"))c.style.height="";});},560);
   clearTimeout(w._cl);w._cl=setTimeout(()=>typeof cmLayout==="function"&&cmLayout(),420);
 }
 function wiShow(card){const w=card.closest(".wi");clearTimeout(w._t);w.dataset.cur=card.dataset.i;$(".wi-end",w).hidden=true;w.classList.remove("ended");wiLayout(w);}
@@ -293,7 +300,7 @@ function chapterHTML(T,ti,p){
    <header class="tb-ch"><div class="tb-ch-num">Chapter ${T.num}</div><h2>${esc(T.n)}</h2><div class="tb-ch-sub">${esc(T.s)}</div>
     <div data-hlz="${T.k}__ov"><p class="tb-lead">${linkCases(T.lead)}</p>
     ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}</div>
-    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><button class="cd-btn sm ghost" data-cram title="One printable page set for this chapter">Cram sheet</button><button class="cd-btn sm ghost hl-penbtn" data-pen aria-pressed="false" title="Highlighter pen: anything you select is highlighted at once">🖍 Highlighter</button><button class="cd-btn sm ghost" data-cmtog hidden></button><span class="cd-muted" data-rccount></span></div></header>
+    <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><button class="cd-btn sm ghost" data-cram title="One printable page set for this chapter">Cram sheet</button><button class="cd-btn sm ghost" data-hlq aria-pressed="false" hidden title="Blur your highlights, recall each one, then tap it to check">Test my highlights</button><button class="cd-btn sm ghost" data-cmtog hidden></button><span class="cd-muted" data-rccount></span></div></header>
    ${T.sec.map(secHTML).join("")}
    ${T.end.length?`<section class="tb-sec tb-review" id="review" data-hlz="${T.k}__rev"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>

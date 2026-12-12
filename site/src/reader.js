@@ -115,6 +115,9 @@ document.addEventListener("click",e=>{
 // in a margin beside the text on wide screens (like comments in a document editor) and in a sheet on small screens.
 let HL=store.get("hl",{});const saveHL=()=>store.set("hl",HL);
 const HL_COLORS=[["y","Yellow"],["g","Green"],["b","Blue"],["p","Pink"]];
+// your own names for the colours ("Rule", "Element", "Case"…), set in My notes
+const hlNames=()=>{const o=store.get("hlNames",{});return o&&typeof o==="object"?o:{};};
+const hlCols=()=>{const o=hlNames();return HL_COLORS.map(([c,d])=>[c,(o[c]||"").trim()||d,d]);};
 const HL_EXCL=".gt,.tb-sec-n,.hl-ui,button,svg,input,select,textarea,.vz-out,[data-v],.wi-h,.wi-v,.wi-end,.wi-nx,.tb-sec-end";
 // Highlightable zones: every reviewer section, plus each chapter's overview (lead + goals) and its chapter review.
 const ZSEL="main.v-review .tb-sec[data-sec],main.v-review [data-hlz]";
@@ -134,7 +137,13 @@ function rangeOffsets(sec,r){
     pos+=L;}
   return s>=0&&e>s?[s,e]:null;
 }
-const hlCls=(h,last,first)=>`hl hl-${h.c}${h.note?" has-note":""}${first?" hl-start":""}${last?" hl-end":""}${h.id===cmActive?" hl-act":""}`;
+let hlQuiz=false;const hlShown=new Set();
+const hlCls=(h,last,first)=>`hl hl-${h.c}${h.note?" has-note":""}${first?" hl-start":""}${last?" hl-end":""}${h.id===cmActive?" hl-act":""}${hlShown.has(h.id)?" shown":""}`;
+function hlQuizCount(){const art=hlArt();const ids=art?[...new Set($$("mark.hl",art).map(x=>x.dataset.hl))]:[];const k=ids.filter(i=>hlShown.has(i)).length;
+  $$("[data-hlq]").forEach(b=>{b.hidden=!ids.length&&!hlQuiz;b.setAttribute("aria-pressed",String(hlQuiz));b.classList.toggle("on",hlQuiz);
+    b.textContent=hlQuiz?`Stop testing (${k}/${ids.length} revealed)`:`Test my highlights (${ids.length})`;});}
+function setHLQuiz(on){hlQuiz=!!on;hlShown.clear();document.body.classList.toggle("hl-quiz",hlQuiz);if(hlQuiz&&pen)setPen(false);hlRefresh();
+  if(hlQuiz)toast("Your highlights are blurred. Recall each one, then tap it to check.");}
 function wrapHL(sec,s,e,h){
   let pos=0;const segs=[];
   for(const t of tnodes(sec)){const L=t.data.length,a=Math.max(s,pos),b=Math.min(e,pos+L);if(a<b)segs.push([t,a-pos,b-pos]);pos+=L;}
@@ -164,7 +173,13 @@ function restyleHL(h){const ms=$$(`mark.hl[data-hl="${h.id}"]`);ms.forEach((m,i)
 const secLabel=id=>{const o=zOf(id);return o?(o.z?`${o.t.num} · ${o.s.t}`:`${o.t.num}.${o.i+1} ${o.s.t}`):"A hidden chapter";};
 const hlArt=()=>$("main.v-review article.tb");
 // redraw every highlight in the open chapter (used after any change, so joins, splits and undo all render the same way)
-function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",art));applyHL(art);cmRender();}
+function hlRefresh(){const art=hlArt();if(!art)return;unwrapMarks($$("mark.hl",art));applyHL(art);cmRender();hlToc();hlQuizCount();}
+// contents panel: coloured dots beside sections you've highlighted, and a count beside each chapter
+function hlToc(){const m=$("main.v-review");if(!m)return;const bySec={},byCh={};
+  Object.values(HL).forEach(h=>{(bySec[h.sec]=bySec[h.sec]||new Set()).add(h.c);const o=zOf(h.sec);if(o)byCh[o.t.k]=(byCh[o.t.k]||0)+1;});
+  $$(".tb-toc-secs a[data-jump]",m).forEach(a=>{const x=$(".hl-tocd",a);if(x)x.remove();const c=bySec[a.dataset.jump];if(!c)return;
+    a.insertAdjacentHTML("beforeend",`<span class="hl-tocd" aria-label="Highlighted">${HL_COLORS.filter(([k])=>c.has(k)).map(([k])=>`<i class="hl-${k}"></i>`).join("")}</span>`);});
+  $$(".tb-toc-ch>button[data-ch]",m).forEach(b=>{const x=$(".hl-tocn",b);if(x)x.remove();const n=byCh[b.dataset.ch];if(n)b.insertAdjacentHTML("beforeend",`<span class="hl-tocn" title="${n} highlight${n>1?"s":""}">${n}</span>`);});}
 
 // ---------- editing operations ----------
 const WORD=/[\p{L}\p{N}]/u,WORDX=/[\p{L}\p{N}’'\-]/u;
@@ -227,11 +242,12 @@ tst.addEventListener("click",e=>{if(e.target.closest("[data-undo]")){tst.hidden=
 let selInfo=null,selT=null;
 const ICON={cm:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5Z"/></svg>',
   er:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 16.5h8.3M3.9 11.6l6.8-6.8a1.6 1.6 0 0 1 2.3 0l2.6 2.6a1.6 1.6 0 0 1 0 2.3l-6.4 6.4H6.7l-2.8-2.8a1.2 1.2 0 0 1 0-1.7ZM8 7.5l5 5"/></svg>',
-  pen:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 3.5 4 4-8.2 8.2H4.3v-4L12.5 3.5ZM3 18h14"/></svg>'};
+  pen:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 3.5 4 4-8.2 8.2H4.3v-4L12.5 3.5ZM3 18h14"/></svg>',
+  eye:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10Z"/><circle cx="10" cy="10" r="2.4"/></svg>'};
 const bar=document.createElement("div");bar.className="hl-ui hl-bar";bar.hidden=true;bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Highlight");
 document.body.appendChild(bar);
 function drawBar(info){
-  bar.innerHTML=`<span class="hl-cols">${HL_COLORS.map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-hc="${c}" aria-label="Highlight ${n.toLowerCase()}" title="${n} (${i+1})"></button>`).join("")}</span><span class="hl-sep"></span>
+  bar.innerHTML=`<span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-hc="${c}" aria-label="Highlight ${n.toLowerCase()}" title="${n} (${i+1})"></button>`).join("")}</span><span class="hl-sep"></span>
    <button class="hl-tb" data-hc="note" title="Highlight and add a comment (C)">${ICON.cm}<span>Comment</span></button>
    ${info.over?`<button class="hl-tb hl-er" data-hc="erase" title="Remove the highlight from the selected words (E)">${ICON.er}<span>Erase</span></button>`:""}
    ${info.join>1?`<span class="hl-tip">joins ${info.join}</span>`:""}`;
@@ -268,19 +284,49 @@ document.addEventListener("keydown",e=>{
   const k=e.key.toLowerCase();if(/^[1-4]$/.test(k)){e.preventDefault();barAct(HL_COLORS[+k-1][0]);}else if(k==="c"){e.preventDefault();barAct("note");}else if((k==="e"||k==="backspace")&&$("[data-hc=erase]",bar)){e.preventDefault();barAct("erase");}
 });
 
-// ---------- highlighter pen: every selection is highlighted at once ----------
 const coarse=()=>matchMedia("(pointer:coarse)").matches;
-let pen=false;
-const penPill=document.createElement("div");penPill.className="hl-ui hl-pen";penPill.hidden=true;document.body.appendChild(penPill);
-function drawPen(){penPill.innerHTML=`<span class="hl-pen-l">${ICON.pen}Highlighter on</span><span class="hl-cols">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}${c===hlLast?" last":""}" data-pc="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="hl-pen-x" data-pc="off">Done</button>`;}
-function setPen(on){pen=!!on;document.body.classList.toggle("hl-pen-on",pen);if(pen){drawPen();bar.hidden=true;}penPill.hidden=!pen;
-  $$("[data-pen]").forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});}
-penPill.addEventListener("pointerdown",e=>e.preventDefault());
-penPill.addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(!b)return;if(b.dataset.pc==="off")return setPen(false);hlLast=b.dataset.pc;store.set("hlLast",hlLast);drawPen();});
+// ---------- highlighter mode: a sticky dock; every selection is highlighted (or erased) at once ----------
+let pen=false,penTool=store.get("penTool","y");if(penTool!=="x"&&!HL_COLORS.some(([c])=>c===penTool))penTool="y";
+const dock=document.createElement("div");dock.className="hl-ui hl-dock";dock.setAttribute("role","toolbar");dock.setAttribute("aria-label","Highlighter");document.body.appendChild(dock);
+const penPill=dock;
+function drawPen(){
+  document.body.dataset.pent=penTool;
+  if(!pen){dock.classList.remove("open");dock.innerHTML=`<button class="hl-fab" data-dk="on" aria-pressed="false" title="Highlighter mode (H): anything you select is highlighted at once">${ICON.pen}<span>Highlighter</span></button>`;return;}
+  dock.classList.add("open");
+  dock.innerHTML=`<span class="hl-dk-l" title="Highlighter mode is on">${ICON.pen}</span><span class="hl-cols">${hlCols().map(([c,n],i)=>`<button class="hl-dot hl-${c}${c===penTool?" last":""}" data-dk="c:${c}" aria-pressed="${c===penTool}" aria-label="${esc(n)}" title="${esc(n)} (${i+1})"></button>`).join("")}</span>
+   <span class="hl-sep"></span><button class="hl-dk-er${penTool==="x"?" on":""}" data-dk="x" aria-pressed="${penTool==="x"}" title="Eraser (E): drag across highlighted text to erase part of it, or tap a highlight to remove it">${ICON.er}<span>Erase</span></button>
+   <button class="hl-pen-x" data-dk="off" title="Leave highlighter mode (Esc)">Done</button>`;
+}
+function setTool(t){penTool=t;store.set("penTool",t);if(t!=="x"){hlLast=t;store.set("hlLast",t);}drawPen();}
+function setPen(on){pen=!!on;document.body.classList.toggle("hl-pen-on",pen);if(pen){bar.hidden=true;if(!pop.hidden)hidePop();}drawPen();
+  $$("[data-pen]").forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});
+  if(pen&&!store.get("penTip",0)){store.set("penTip",1);toast(coarse()?"Highlighter on. Select text to highlight it; tap a highlight to recolour it.":"Highlighter on. Drag across text to highlight it. Keys: 1–4 colours, E eraser, Esc done.");}}
+dock.addEventListener("pointerdown",e=>e.preventDefault());
+dock.addEventListener("click",e=>{const b=e.target.closest("[data-dk]");if(!b)return;const v=b.dataset.dk;
+  if(v==="on")return setPen(true);if(v==="off")return setPen(false);if(v==="x")return setTool(penTool==="x"?hlLast:"x");if(v.startsWith("c:"))return setTool(v.slice(2));});
+drawPen();
 let penDown=false;
 document.addEventListener("pointerdown",e=>{penDown=!!(pen&&e.target.closest&&e.target.closest("main.v-review article.tb"));},true);
 document.addEventListener("pointerup",()=>{if(pen&&penDown){penDown=false;setTimeout(penSel,30);}},true);
-function penSel(){if(!pen||(penDown&&!coarse()))return;const si=readSel();if(!si)return;hlCommit(si,hlLast);try{getSelection().removeAllRanges();}catch(_){}}
+function penSel(){if(!pen||(penDown&&!coarse()))return;const si=readSel();if(!si)return;
+  if(penTool==="x"){const sec=hlSec(si.sec);if(sec&&hlNear(si.sec,secText(sec),si.s,si.e,false).length)hlErase(si);}else hlCommit(si,penTool);
+  try{getSelection().removeAllRanges();}catch(_){}}
+// tapping a highlight in highlighter mode: the eraser removes it, a colour recolours it
+function penTap(id){const h=HL[id];if(!h)return;
+  if(penTool==="x"){hlRemove(id);return;}
+  if(h.c!==penTool){hlSnap();hlRecolor(id,penTool);toast("Colour changed",true);}}
+// keyboard: H toggles highlighter mode; in it, 1–4 pick a colour, E the eraser, Esc leaves. Ctrl/⌘+Z undoes the last highlight change.
+document.addEventListener("keydown",e=>{
+  const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="z"){if(tab==="review"&&hlUndoSnap){e.preventDefault();hlUndo();}return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||tab!=="review")return;
+  const k=e.key.toLowerCase();
+  if(k==="h"&&bar.hidden){e.preventDefault();setPen(!pen);return;}
+  if(!pen)return;
+  if(/^[1-4]$/.test(k)){e.preventDefault();setTool(HL_COLORS[+k-1][0]);}
+  else if(k==="e"){e.preventDefault();setTool(penTool==="x"?hlLast:"x");}
+  else if(k==="escape"&&!document.body.classList.contains("ff-open")){setPen(false);}
+});
 
 // ---------- comment bubbles in the margin ----------
 let cmActive=null,cmEdit=null,cmNew=null;
@@ -293,7 +339,7 @@ function cmCard(h){
   return `<div class="cm${on?" on":""}${ed?" edit":""}" data-cm="${h.id}"><div class="cm-h"><span class="cm-sw hl-${h.c}"></span><span class="cm-q">${esc(cmShort(h.text,90))}</span></div>
    ${ed?`<textarea class="cm-ta" rows="3" placeholder="Add a comment…" aria-label="Comment">${esc(h.note||"")}</textarea><div class="cm-f"><span class="cm-k">${/Mac/.test(navigator.platform)?"⌘":"Ctrl"}+Enter to save</span><button class="cm-b2" data-cma="cancel">Cancel</button><button class="cm-b2 pri" data-cma="save">${h.note?"Save":"Comment"}</button></div>`
    :`<div class="cm-t">${esc(h.note).replace(/\n/g,"<br>")}</div><div class="cm-m"><span>${cmWhen(h.nt||h.t)}</span><span class="cm-acts"><button data-cma="edit" title="Edit comment" aria-label="Edit comment">✎</button><button data-cma="delnote" title="Delete comment (keeps the highlight)" aria-label="Delete comment">✕</button></span></div>
-    <div class="cm-x"><span class="hl-cols">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-cmc="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="cm-rm" data-cma="rm">Remove highlight</button></div>`}</div>`;
+    <div class="cm-x"><span class="hl-cols">${hlCols().map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-cmc="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span><button class="cm-rm" data-cma="rm">Remove highlight</button></div>`}</div>`;
 }
 let cmRO=null,cmRaf=0;
 function cmRender(){
@@ -365,6 +411,7 @@ document.addEventListener("mouseout",e=>{const c=e.target.closest&&e.target.clos
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-cmtog]")){store.set("cmShow",!cmOn());cmRender();return;}
   if(e.target.closest("[data-pen]")){setPen(!pen);return;}
+  if(e.target.closest("[data-hlq]")){setHLQuiz(!hlQuiz);return;}
 });
 addEventListener("resize",()=>{clearTimeout(cmRaf);cmRaf=setTimeout(cmRender,120);});
 addEventListener("toggle",()=>cmQueue(),true);
@@ -376,7 +423,7 @@ function hidePop(){if(popId&&cmNew===popId&&HL[popId]&&!HL[popId].note){const id
 function openHLPop(id,focusNote){
   const h=HL[id],m=$(`mark.hl[data-hl="${id}"]`);if(!h||!m)return;popId=id;const wide=cmWide();
   pop.innerHTML=`<div class="hl-pop-h"><span class="cm-sw hl-${h.c}"></span><span class="hl-pop-q">${esc(cmShort(h.text,70))}</span><button class="cd-ic" data-hp="x" aria-label="Close">✕</button></div>
-  <div class="hl-pop-c"><span class="hl-cols">${HL_COLORS.map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-hp="c:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span></div>
+  <div class="hl-pop-c"><span class="hl-cols">${hlCols().map(([c,n])=>`<button class="hl-dot hl-${c}${h.c===c?" last":""}" data-hp="c:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</span></div>
   ${wide?"":`<textarea class="cd-in" rows="3" placeholder="Add a comment…" aria-label="Comment">${esc(h.note||"")}</textarea>`}
   <div class="hl-pop-f"><button class="cd-btn sm ghost hl-del" data-hp="del">Remove highlight</button>${wide?`<button class="cd-btn sm pri" data-hp="cm">${ICON.cm} ${h.note?"Edit comment":"Add comment"}</button>`:`<button class="cd-btn sm pri" data-hp="x">Done</button>`}</div>`;
   pop.hidden=false;pop.classList.toggle("sheet",innerWidth<640);
@@ -392,8 +439,10 @@ pop.addEventListener("click",e=>{
   if(v.startsWith("c:")){hlRecolor(id,v.slice(2));$$(".hl-pop-c .hl-dot",pop).forEach(b=>b.classList.toggle("last",b===a));$(".hl-pop-h .cm-sw",pop).className=`cm-sw hl-${v.slice(2)}`;}
 });
 document.addEventListener("click",e=>{
-  if(e.target.closest(".hl-pop,.hl-bar,.hl-pen,.hl-toast,.cm-rail"))return;
+  if(e.target.closest(".hl-pop,.hl-bar,.hl-dock,.hl-toast,.cm-rail"))return;
   const m=e.target.closest("main.v-review mark.hl");const s=getSelection();
+  if(m&&hlQuiz&&!hlShown.has(m.dataset.hl)&&(!s||s.isCollapsed)){hlShown.add(m.dataset.hl);restyleHL(HL[m.dataset.hl]);hlQuizCount();return;}
+  if(m&&(!s||s.isCollapsed)&&pen){penTap(m.dataset.hl);return;}
   if(m&&(!s||s.isCollapsed)&&!pen){const id=m.dataset.hl,h=HL[id];
     if(h&&h.note&&cmWide()&&$("main .cm-rail")){if(!pop.hidden)hidePop();cmSetActive(id);return;}
     openHLPop(id);return;}
@@ -411,7 +460,7 @@ function afterReview(m,arg){
   applyHL(m);const n=markRecall(m);
   const c=$("[data-rccount]",m);if(c)c.textContent=n?`${n} key terms`:"";
   $$("[data-pen]",m).forEach(b=>{b.setAttribute("aria-pressed",String(pen));b.classList.toggle("on",pen);});
-  cmRender();setTimeout(cmLayout,120);
+  hlShown.clear();cmRender();hlToc();hlQuizCount();setTimeout(cmLayout,120);
   if(arg&&arg.hl){hlReveal(arg.hl);const mk=$(`mark.hl[data-hl="${arg.hl}"]`,m);if(mk)setTimeout(()=>{hlVis(mk).scrollIntoView({block:"center"});$$(`mark.hl[data-hl="${arg.hl}"]`,m).forEach(x=>x.classList.add("flash"));cmLayout();},60);}
 }
 
@@ -431,18 +480,23 @@ V.notes=m=>{
     const r=list(),cnt=c=>r.all.filter(h=>c==="n"?h.note:h.c===c).length;
     m.innerHTML=`<div class="cd-card nt-head"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">My notes <span class="cd-muted" style="font-size:1rem">${r.all.length}</span></h2><span class="cd-muted" style="font-size:.85rem">Saved only in this browser. Back up now and then.</span></div>
     <input class="cd-in" id="ntq" type="search" placeholder="Search your highlights and notes…" value="${esc(sel.q)}" style="margin-top:10px">
-    <div class="nt-chips"><button class="cd-chip ${!sel.c?"on":""}" data-c="">All</button>${HL_COLORS.map(([c,n])=>`<button class="cd-chip ${sel.c===c?"on":""}" data-c="${c}"><i class="hl-sw hl-${c}"></i>${n} <small>${cnt(c)}</small></button>`).join("")}<button class="cd-chip ${sel.c==="n"?"on":""}" data-c="n">✎ With notes <small>${cnt("n")}</small></button></div>
+    <div class="nt-chips"><button class="cd-chip ${!sel.c?"on":""}" data-c="">All</button>${hlCols().map(([c,n])=>`<button class="cd-chip ${sel.c===c?"on":""}" data-c="${c}"><i class="hl-sw hl-${c}"></i>${n} <small>${cnt(c)}</small></button>`).join("")}<button class="cd-chip ${sel.c==="n"?"on":""}" data-c="n">✎ With notes <small>${cnt("n")}</small></button><button class="cd-chip nt-ren" data-ren aria-expanded="false">Name colours…</button></div>
+    <div class="nt-names" hidden><p class="cd-muted">Give each colour a meaning, such as Rule, Element, Case or Exam trap. The names show on the colour buttons and the filters here.</p>
+     <div class="nt-names-g">${hlCols().map(([c,n,d])=>`<label><i class="hl-sw hl-${c}"></i><input class="cd-in" data-nm="${c}" maxlength="24" placeholder="${d}" value="${esc(n===d?"":n)}"></label>`).join("")}</div></div>
     <details class="nt-bk"><summary>Backup and restore</summary><p class="cd-muted">Highlights live in this browser's storage. Clearing site data, private windows and other devices won't have them. Copy or download a backup, then use Restore on the other device.</p>
      <div class="cd-row"><button class="cd-btn sm" data-bk="copy">Copy backup</button><button class="cd-btn sm" data-bk="dl">Download backup</button><button class="cd-btn sm" data-bk="restore">Restore…</button></div>
      <div class="nt-bkbox" hidden><textarea class="cd-in" rows="5" placeholder="Paste a backup here, or choose a backup file."></textarea><div class="cd-row" style="margin-top:6px"><input type="file" accept=".json,application/json,text/plain"><button class="cd-btn sm pri" data-bk="apply">Restore these</button></div></div>
      <div class="nt-msg cd-muted" aria-live="polite"></div></details></div>
     <div class="nt-list">${r.html}</div>`;
     const q=$("#ntq",m);q.oninput=()=>{sel.q=q.value;store.set("ntSel",sel);$(".nt-list",m).innerHTML=list().html;};
+    $$("[data-nm]",m).forEach(i=>{i.oninput=()=>{const o=hlNames();o[i.dataset.nm]=i.value.trim();store.set("hlNames",o);drawPen();
+      const ch=$(`.nt-chips [data-c="${i.dataset.nm}"]`,m);if(ch)ch.childNodes[1].textContent=(i.value.trim()||i.placeholder)+" ";};});
     const fi=$(".nt-bkbox input[type=file]",m);fi.onchange=()=>{const f=fi.files[0];if(!f)return;f.text().then(t=>{$(".nt-bkbox textarea",m).value=t;});};
   }
   const msg=t=>{const e=$(".nt-msg",m);if(e)e.innerHTML=t;};
   m.onclick=e=>{
     const c=e.target.closest("[data-c]");if(c){sel.c=c.dataset.c;store.set("ntSel",sel);draw();return;}
+    const rn=e.target.closest("[data-ren]");if(rn){const box=$(".nt-names",m);box.hidden=!box.hidden;rn.setAttribute("aria-expanded",String(!box.hidden));if(!box.hidden)$("input",box).focus();return;}
     const a=e.target.closest("[data-nt]");if(a){const[k,id]=a.dataset.nt.split(":");const h=HL[id];if(!h)return;
       if(k==="open"){const o=zOf(h.sec);return o&&o.z?go("review",{ch:o.t.k,hl:id}):openSec(h.sec,id);}
       if(k==="del"){if(confirm("Delete this highlight and its note?")){delete HL[id];saveHL();draw();}return;}

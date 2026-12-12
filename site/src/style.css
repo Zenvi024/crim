@@ -769,3 +769,60 @@ body.ff-open .hl-pen{bottom:calc(130px + env(safe-area-inset-bottom))}
 
 mark.hl{border-radius:0;padding:0}mark.hl.hl-start{border-top-left-radius:3px;border-bottom-left-radius:3px;padding-left:1px}mark.hl.hl-end{border-top-right-radius:3px;border-bottom-right-radius:3px;padding-right:1px}
 mark:not(.hl):not(.ffm):has(> mark.hl){padding:0;background:none}
+
+/* ---------- highlighter dock (sticky) ---------- */
+.hl-dock{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:flex;align-items:center;gap:8px;font:600 .82rem "Libre Franklin",sans-serif;color:#f3f1ea}
+body:not(:has(main.v-review)) .hl-dock{display:none}
+.hl-dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hl-fab{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#1c2620;color:#f3f1ea;padding:10px 16px 10px 13px;box-shadow:0 8px 24px rgba(0,0,0,.22);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s;animation:hlIn .18s ease-out}
+.hl-fab:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.28)}.hl-fab svg{color:#fde68a}
+.hl-dock.open{background:#1c2620;border-radius:999px;padding:6px 6px 6px 13px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:hlIn .15s ease-out}
+.hl-dk-l{display:inline-flex;color:#fde68a;transition:color .15s}
+body[data-pent=g] .hl-dk-l{color:#86efac}body[data-pent=b] .hl-dk-l{color:#93c5fd}body[data-pent=p] .hl-dk-l{color:#f9a8d4}body[data-pent=x] .hl-dk-l{color:#fca5a5}
+.hl-dock .hl-cols{display:flex;gap:6px}
+.hl-dock .hl-y{background:#fde68a}.hl-dock .hl-g{background:#86efac}.hl-dock .hl-b{background:#93c5fd}.hl-dock .hl-p{background:#f9a8d4}
+body[data-pent=x] .hl-dock .hl-dot.last{box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
+.hl-dk-er{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2);background:none;color:inherit;border-radius:999px;padding:5px 11px 5px 8px;font:inherit;cursor:pointer;transition:background .12s,color .12s}
+.hl-dk-er:hover{background:rgba(255,255,255,.08)}.hl-dk-er.on{background:#fca5a5;border-color:#fca5a5;color:#3a1010}
+.hl-dock .hl-pen-x{border:0;border-radius:999px;background:#f3f1ea;color:#1c2620;font:600 .8rem "Libre Franklin",sans-serif;padding:7px 13px;cursor:pointer}
+body.ff-open .hl-dock{bottom:calc(130px + env(safe-area-inset-bottom))}
+body.hl-pen-on main.v-review article.tb mark.hl{cursor:pointer}
+body.hl-pen-on[data-pent=g] main.v-review article.tb ::selection{background:var(--hl-g)}
+body.hl-pen-on[data-pent=b] main.v-review article.tb ::selection{background:var(--hl-b)}
+body.hl-pen-on[data-pent=p] main.v-review article.tb ::selection{background:var(--hl-p)}
+body.hl-pen-on[data-pent=x] main.v-review article.tb ::selection{background:rgba(239,68,68,.25);text-decoration:line-through}
+body.hl-pen-on[data-pent=x] main.v-review article.tb{cursor:crosshair}
+body.hl-pen-on[data-pent=x] main.v-review mark.hl:hover{text-decoration:line-through;text-decoration-color:rgba(220,38,38,.75);text-decoration-thickness:2px}
+@media (max-width:640px){.hl-dock{left:auto;right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}.hl-fab span{display:none}.hl-fab{padding:13px}
+ .hl-dock.open{right:auto;left:50%;transform:translateX(-50%);gap:7px;padding-left:11px}.hl-dk-er span{display:none}.hl-dk-er{padding:5px 8px}.hl-dock .hl-dot{width:26px;height:26px}
+ body:has(.hl-dock.open) .hl-toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media print{.hl-dock{display:none!important}}
+
+/* ---------- test my highlights ---------- */
+body.hl-quiz main.v-review mark.hl:not(.shown){filter:blur(4.5px);cursor:pointer;transition:filter .2s}
+body.hl-quiz main.v-review mark.hl:not(.shown):hover{filter:blur(3px)}
+body.hl-quiz main.v-review mark.hl.shown{animation:hlReveal .4s ease}
+@keyframes hlReveal{from{filter:blur(4.5px)}to{filter:none}}
+body.hl-quiz .cm-q{filter:blur(4px)}
+.cd-btn[data-hlq].on{background:var(--pri);border-color:var(--pri);color:var(--paper)}
+
+/* ---------- contents: where your highlights are ---------- */
+.hl-tocd{display:inline-flex;gap:2px;margin-left:6px;vertical-align:1px}.hl-tocd i{display:inline-block;width:7px;height:7px;border-radius:50%}
+.hl-tocd .hl-y{background:#eab308}.hl-tocd .hl-g{background:#22c55e}.hl-tocd .hl-b{background:#3b82f6}.hl-tocd .hl-p{background:#ec4899}
+.hl-tocn{align-self:center;font:600 .66rem/1.5 "Libre Franklin",sans-serif;background:color-mix(in srgb,#eab308 22%,transparent);color:var(--ink2);border-radius:999px;padding:0 6px}
+
+/* ---------- colour names ---------- */
+.nt-ren{border-style:dashed}
+.nt-names{margin-top:10px}.nt-names p{margin:0 0 8px;font-size:.86rem}
+.nt-names-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.nt-names label{display:flex;align-items:center;gap:8px}.nt-names .cd-in{padding:6px 9px;font-size:.88rem}
+
+/* ---------- smoother "Which is it?" cards ---------- */
+.wi-deck{transition:none}
+.wi-s{transition:transform .5s cubic-bezier(.22,.9,.24,1),opacity .4s ease,border-color .2s,background .3s}
+.wi-s.gone{transform:translateX(-55%) translateY(-6px) rotate(-5deg);opacity:0;transition:transform .5s cubic-bezier(.4,0,.6,1),opacity .35s ease .05s}
+.wi-s.gone>*{opacity:1;transition:none}
+.wi-s:not(.on)>*{transition:opacity .2s}
+.wi-s.on>*{transition:opacity .3s ease .15s}
+@media (prefers-reduced-motion:reduce){.wi-s,.wi-s.gone{transition:opacity .2s}.wi-s.gone{transform:none}}
+@media (min-width:901px){.tb-toc-in{padding-bottom:64px}}
