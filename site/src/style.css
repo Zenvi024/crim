@@ -432,3 +432,42 @@ mark.hl.flash{animation:hlflash 1.6s ease 2}@keyframes hlflash{50%{box-shadow:0 
 .cp-txt p.cp-li::before{content:"– ";color:var(--mute)}
 .cp-txt p.cp-ln{margin:0;padding-left:26px;text-indent:-18px;line-height:1.45}
 .cp-txt p.cp-ln.on,.cp-txt p.cp-li.on{padding-top:2px;padding-bottom:2px}
+/* ---------- quiz ---------- */
+.qz-setup .qz-row{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.qz-lbl{flex:0 0 80px;font:600 .78rem "Libre Franklin",sans-serif;color:var(--mute);padding-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.qz-chips{display:flex;flex-wrap:wrap;gap:6px}.qz-chips small{color:var(--mute);font-weight:400}
+.qz-sw{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92rem;cursor:pointer}
+.qz-legend{margin-top:12px;font-size:.88rem}.qz-legend summary{cursor:pointer;color:var(--pri);font-weight:600}.qz-legend li{margin:5px 0}
+.qz-tag{display:inline-block;font:700 .66rem/1.5 "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 7px;margin-right:6px}
+.qz-bar{background:var(--blue-s);color:var(--blue)}.qz-sb{background:var(--gold-s);color:var(--gold)}.qz-new{background:var(--pri-s);color:var(--pri)}
+.qz-tag.qz-bar{background:var(--blue-s);color:var(--blue)}
+.qz-ref{font-size:.78rem;color:var(--mute);margin-right:8px}
+.qz-shell{max-width:760px;margin:0 auto}
+.qz-prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 10px}.qz-prog i{display:block;height:100%;background:var(--pri);transition:width .2s}
+.qz-card{animation:fade .16s ease}
+.qz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.82rem;margin-bottom:8px}
+.qz-q{font-family:var(--rs-font,var(--serif));font-size:calc(1.06rem * var(--rs-fs,1));line-height:1.6;margin:4px 0 12px}
+.qz-ch{display:grid;gap:8px}
+.qz-b{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:.97rem;line-height:1.45;cursor:pointer;transition:border-color .12s,background .12s}
+.qz-b:hover:not([disabled]){border-color:var(--pri);background:var(--pri-ss)}
+.qz-l{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .8rem "Libre Franklin",sans-serif;color:var(--mute)}
+.qz-b.picked{border-color:var(--blue);background:var(--blue-s)}
+.qz-b.ok{border-color:var(--pri);background:var(--pri-s)}.qz-b.ok .qz-l{background:var(--pri);border-color:var(--pri);color:var(--paper)}
+.qz-b.bad{border-color:var(--red);background:var(--red-s)}.qz-b.bad .qz-l{background:var(--red);border-color:var(--red);color:var(--paper)}
+.qz-b.dim{opacity:.6}.qz-b[disabled]{cursor:default}
+.qz-verdict{margin:12px 0 4px;font-weight:700}.qz-verdict.ok{color:var(--pri)}.qz-verdict.bad{color:var(--red)}
+.qz-ex{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:.95rem;line-height:1.55}
+.qz-ex .lbl{font:700 .68rem "Libre Franklin",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--pri);margin-right:4px}
+.qz-ex-r,.qz-ex-a{margin:0 0 8px}
+.qz-why{margin:6px 0 0;padding-left:22px}.qz-why li{margin:4px 0;color:var(--ink2)}.qz-why li.ok{color:var(--ink)}.qz-why li.ok b{color:var(--pri)}.qz-why li.bad b{color:var(--red)}
+.qz-note{background:var(--gold-s);border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:.88rem}
+.qz-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.qz-keys{font-size:.76rem;text-align:center}
+.qz-res{text-align:left}.qz-score{text-align:center;font-family:Spectral,serif}.qz-score b{font-size:3rem}.qz-score span{font-size:1.4rem;color:var(--mute)}
+.qz-bt{display:grid;gap:6px}.qz-btr{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center;font-size:.88rem}
+.qz-btr .qz-bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;display:block;padding:0}.qz-btr .qz-bar i{display:block;height:100%;background:var(--pri)}
+.qz-revh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.qz-br{border-top:1px solid var(--line);padding:12px 0}.qz-br:first-child{border-top:0}
+.qz-brch{margin:0 0 6px;padding-left:22px}.qz-brch li{margin:3px 0}.qz-brch li.ok{color:var(--pri);font-weight:600}.qz-brch li.bad{color:var(--red);text-decoration:line-through}
+.t-ok{color:var(--pri)}.t-bad{color:var(--red)}
+@media (max-width:640px){.qz-setup .qz-row{flex-direction:column;gap:4px}.qz-lbl{padding:0}.qz-keys{display:none}.qz-btr{grid-template-columns:minmax(0,1fr) 70px 40px}}

@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 src, data, dist = ROOT / "src", ROOT / "data", ROOT / "dist"
 dist.mkdir(exist_ok=True)
 
-order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js", "popcodal.js"]
+order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js", "popcodal.js", "quiz_sb.js", "quiz_bar.js", "quiz_new.js"]
 datajs = "\n".join((data / f).read_text(encoding="utf-8") for f in order)
 
 # --- validation (node evaluates the data and checks references) ---
@@ -22,6 +22,7 @@ w.ELEMENTS.forEach(e=>{if(!T.has(e.t))err.push('element topic '+e.id+' '+e.t)});
 w.ESSAYS.forEach(e=>e.t.forEach(t=>{if(!T.has(t))err.push('essay topic '+e.id)}));
 const G=new Set(w.MAX_GROUPS.map(g=>g.g));w.MAXIMS.forEach(x=>{if(!T.has(x.t))err.push('maxim topic '+x.id);if(!G.has(x.g))err.push('maxim group '+x.id)});if(new Set(w.MAXIMS.map(x=>x.id)).size!==w.MAXIMS.length)err.push('dup maxim');
 w.MCQ.forEach(q=>{if(q.k<0||q.k>=q.ch.length)err.push('mcq key '+q.id)});
+const QI=new Set();(w.QUIZ||[]).forEach(q=>{if(QI.has(q.id))err.push('dup quiz id '+q.id);QI.add(q.id);if(!q.q||!q.ch||q.ch.length<2||!(q.k>=0&&q.k<q.ch.length))err.push('quiz item shape '+q.id);(q.t||[]).forEach(t=>{if(!T.has(t))err.push('quiz topic '+q.id+' '+t)});if(!q.t||!q.t.length)err.push('quiz no topic '+q.id);if(!q.rule)err.push('quiz no rule '+q.id);if(q.why&&q.why.length!==q.ch.length)err.push('quiz why length '+q.id);if(!['bar','sb','new'].includes(q.src))err.push('quiz src '+q.id)});
 const syl=['bull','vanwilsem','wongcheng','lookchaw','ahsing','lollo','ahchong','oanis','magsumbol','gervero','iligan','mananquil','brobst','garcia','balmores','intod','domasian','jacinto','eduave','orita','campuhan','adiao','valenzuela','lamahang','salvilla','borinaga','sypio','ravelo','kalalo','boholst','alconga','mack','sumicad','genosa','luague','delacruz','jaurigue','apolinar','bumanglag','narvaez','chuahiong','pelayo','esmedia','normahernandez','dudley','ty','delima','belbes','beronilla'];
 syl.forEach(i=>{if(!ids.has(i))err.push('syllabus case missing '+i)});
 const fin=['bonoan','ambal','puno','dungo','yamid','belonio','mirana','taneo','doquena','navarro','bindoy','tanedo','pomoy','caballeros','exaltacion','vincentillo','bandian','luachu','phelps','ural','leonor','ampar','pajares','hicks','delacruz_us','javier','canta','rodil','daniel','bermas','manalinde','sangalang','torrefiel','alfanta','camano','diris','delacerna','ongchiatlay','indanan','omine','limbuanco','nierra','doble','doctolero','talingdan','enrile','napolis','toling','valdez','deleon','ducosin','formigones','simon','declarador','echegaray','callins','makwanyane','colinares','suyan','carpio','castro','bayotas'];fin.forEach(i=>{if(!ids.has(i))err.push('finals case missing '+i)});
@@ -29,7 +30,7 @@ const nsec=w.TOPICS.reduce((n,t)=>n+t.sec.length,0);
 const cl=w.CODAL.reduce((n,a)=>n+a.p.join('').split('[[').length-1,0);
 const el=w.ELEMENTS.reduce((n,e)=>n+e.i.length,0);
 if(err.length){console.error(err.join('\n'));process.exit(1)}
-console.log(JSON.stringify({cases:C.length,syllabus:syl.length,codalCloze:cl,elementCards:el,caseCards:C.length*4,topics:T.size,sections:nsec,placedCases:caseRefs.size,maxims:w.MAXIMS.length,essays:w.ESSAYS.length,mcq:w.MCQ.length}));
+console.log(JSON.stringify({cases:C.length,syllabus:syl.length,codalCloze:cl,elementCards:el,caseCards:C.length*4,topics:T.size,sections:nsec,placedCases:caseRefs.size,maxims:w.MAXIMS.length,essays:w.ESSAYS.length,mcq:w.MCQ.length,quiz:(w.QUIZ||[]).length}));
 """
 VIZ_FILES = ["viz.js", "viz_finals.js", "scenes.js"]
 vizjs = "\n".join((src / f).read_text(encoding="utf-8") for f in VIZ_FILES if (src / f).exists())
@@ -46,7 +47,7 @@ html = html.replace("/*VIZ*/", vizjs)
 import base64
 fonts = [base64.b64encode((ROOT / "assets/fonts" / f).read_bytes()).decode() for f in ("opendyslexic-400.woff2", "opendyslexic-700.woff2")]
 html = html.replace("/*FONTS*/", "window.DYS_FONT=" + json.dumps(fonts) + ";")
-app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8")).replace("/*CITES*/", (src / "cites.js").read_text(encoding="utf-8"))
+app = (src / "app.js").read_text(encoding="utf-8").replace("/*READER*/", (src / "reader.js").read_text(encoding="utf-8")).replace("/*CITES*/", (src / "cites.js").read_text(encoding="utf-8")).replace("/*QUIZ*/", (src / "quiz.js").read_text(encoding="utf-8"))
 html = html.replace("/*APP*/", app)
 out = dist / "crim1-midterm-desk.html"
 out.write_text(html, encoding="utf-8")

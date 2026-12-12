@@ -59,7 +59,7 @@ function citeKeys(m,ctx){
     return pcKey(code,r.a)+(r.sub?"#"+r.sub:"")+(r.range?"@"+r.range.join("-"):"");
   });
 }
-const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
+const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.qz-meta,.qz-setup,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
 function linkCites(root){
   if(!root||root.nodeType!==1||!root.isConnected||root.closest(CITE_SKIP))return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>/\b(?:[Aa]rt(?:s?\.|icles?)|pars?\.|paragraphs?)|¶/.test(t.data)&&!(t.parentElement&&t.parentElement.closest(CITE_SKIP))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});

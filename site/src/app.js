@@ -384,6 +384,7 @@ V.search=(m,q)=>{
 
 /*READER*/
 /*CITES*/
+/*QUIZ*/
 
 // ---------- boot ----------
 {const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
