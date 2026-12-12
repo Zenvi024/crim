@@ -161,7 +161,7 @@ function block(b){
      <ol class="cy-list">${b.items.map(([q,a],i)=>{const k=cyKey(q),v=CYS[k]||"";return `<li class="${v}" data-cyk="${k}"><details class="cy-q"><summary><span class="cy-num">${i+1}</span><span class="cy-qt">${q}</span><span class="cy-chev" aria-hidden="true"></span></summary><div class="cy-a"><div class="cy-al">Answer</div><div class="cy-ax">${a}</div><div class="cy-rate"><span>How did you do?</span><button type="button" data-cyr="ok" class="${v==="ok"?"on":""}">✓ Got it</button><button type="button" data-cyr="miss" class="${v==="miss"?"on":""}">✗ Missed it</button></div></div></details></li>`;}).join("")}</ol></section>`;}
    case"cov":return `<aside class="tb-call c-cov"><div class="tb-call-t">◌ Coverage</div><div>${b.x}</div></aside>`;
    case"gate":return gateHTML(b.id);
-   case"wi":return `<div class="wi" data-a="${b.a}"><div class="wi-h"><span class="mono">Which is it?</span></div><div class="wi-q">${b.q}</div><div class="wi-o">${b.o.map((o,i)=>`<button class="wi-b" data-i="${i}">${o}</button>`).join("")}</div><div class="wi-why" hidden><b class="wi-v"></b> ${b.why} <button class="wi-r">Try again</button></div></div>`;
+   case"wi":return wiHTML(b);
    case"maxims":return `<div class="mx-grid">${MAXIMS.filter(x=>x.g===b.g).map(maximCard).join("")}</div>`;
   }return"";
 }
@@ -175,11 +175,54 @@ function openCase(id){
   bg.addEventListener("click",e=>{if(e.target===bg||e.target.hasAttribute("data-x")){bg.remove();return;}const g=e.target.closest("[data-goto]");if(g){bg.remove();openSec(g.dataset.goto);}});
   document.body.appendChild(bg);ffAfterGo();
 }
-document.addEventListener("click",e=>{const w=e.target.closest(".wi");if(!w)return;
-  if(e.target.closest(".wi-r")){w.classList.toggle("done",false);$$(".wi-b",w).forEach(x=>{x.className="wi-b";x.disabled=false;});$(".wi-why",w).hidden=true;return;}
-  const btn=e.target.closest(".wi-b");if(!btn||w.classList.contains("done"))return;const ok=+btn.dataset.i===+w.dataset.a;
-  w.classList.add("done");$$(".wi-b",w).forEach(x=>{x.disabled=true;if(+x.dataset.i===+w.dataset.a)x.classList.add("right");});if(!ok)btn.classList.add("wrong");
-  $(".wi-v",w).textContent=ok?"Right.":"Not quite.";$(".wi-why",w).hidden=false;});
+// ---------- "Which is it?" decks: answer the top card and the deck moves on ----------
+const wiItems=b=>{const k=Object.keys(window.WI_MORE||{}).find(x=>b.q.startsWith(x));return [{q:b.q,a:b.a,why:b.why,o:b.o}].concat(((k&&WI_MORE[k])||[]).map(([q,a,why,o])=>({q,a,why,o:o||b.o})));};
+function wiHTML(b){
+  const it=wiItems(b),n=it.length;
+  return `<div class="wi" data-n="${n}" data-left="${Math.min(2,n-1)}"><div class="wi-h"><span class="mono">Which is it?</span><span class="wi-pips" aria-hidden="true">${it.map((_,i)=>`<i class="${i?"":"cur"}"></i>`).join("")}</span><span class="wi-pos" aria-live="polite">1 / ${n}</span></div>
+   <div class="wi-deck">${it.map((x,i)=>`<div class="wi-s${i?"":" on"}${i>2?" far":""}" data-i="${i}" data-a="${x.a}" style="--d:${i}"><div class="wi-q">${x.q}</div><div class="wi-o">${x.o.map((o,j)=>`<button class="wi-b" data-i="${j}">${o}</button>`).join("")}</div>
+    <div class="wi-why" hidden><b class="wi-v"></b> ${x.why}</div><div class="wi-nx" hidden><span class="wi-auto" title="Moving on. Tap the card to stay."><i></i></span><button class="wi-next">${i<n-1?"Next situation →":"See your score →"}</button></div></div>`).join("")}
+    <div class="wi-end" hidden><div class="wi-score"><b></b><span></span></div><ol class="wi-rev"></ol><button class="wi-again">↻ Play again</button></div></div></div>`;
+}
+function wiLayout(w){
+  const cards=$$(".wi-s",w),cur=+(w.dataset.cur||0);
+  cards.forEach((c,i)=>{c.classList.toggle("on",i===cur);c.classList.toggle("gone",i<cur);c.classList.toggle("far",i-cur>2);c.style.setProperty("--d",i-cur);});
+  const pos=$(".wi-pos",w);if(pos)pos.textContent=cur<cards.length?`${cur+1} / ${cards.length}`:"Done";
+  $$(".wi-pips i",w).forEach((p,i)=>p.classList.toggle("cur",i===cur));
+  w.dataset.left=Math.max(0,Math.min(2,cards.length-cur-1));
+}
+function wiShow(card){const w=card.closest(".wi");clearTimeout(w._t);w.dataset.cur=card.dataset.i;$(".wi-end",w).hidden=true;w.classList.remove("ended");wiLayout(w);}
+function wiNext(w){
+  clearTimeout(w._t);w._t=0;const cards=$$(".wi-s",w),cur=+(w.dataset.cur||0)+1;
+  if(cur<cards.length){w.dataset.cur=cur;wiLayout(w);return;}
+  w.dataset.cur=cards.length;w.classList.add("ended");wiLayout(w);
+  const ok=cards.filter(c=>c.dataset.res==="1").length,done=cards.filter(c=>c.dataset.res).length,end=$(".wi-end",w);
+  $(".wi-score b",end).textContent=`${ok} of ${cards.length}`;
+  $(".wi-score span",end).textContent=ok===cards.length?"Clean sweep.":done<cards.length?"Some cards were skipped.":ok>=cards.length-1?"Nearly perfect. Tap a card to read it again.":"Tap a miss to read the reason again.";
+  $(".wi-rev",end).innerHTML=cards.map((c,i)=>{const r=c.dataset.res,rt=$(".wi-b.right",c)||$$(".wi-b",c)[+c.dataset.a];
+    return `<li class="${r==="1"?"ok":r==="0"?"no":"sk"}"><button data-wigo="${i}"><span class="wi-rk">${r==="1"?"✓":r==="0"?"✗":"–"}</span><span class="wi-rq">${$(".wi-q",c).innerHTML}</span><small>${rt?rt.textContent:""}</small></button></li>`;}).join("");
+  end.hidden=false;
+}
+document.addEventListener("click",e=>{
+  const w=e.target.closest(".wi");if(!w)return;
+  if(e.target.closest(".wi-next")){wiNext(w);return;}
+  if(e.target.closest(".wi-again")){clearTimeout(w._t);w._t=0;
+    $$(".wi-s",w).forEach(c=>{c.removeAttribute("data-res");c.classList.remove("done","good","bad","timing","held");$$(".wi-b",c).forEach(x=>{x.className="wi-b";x.disabled=false;});$(".wi-why",c).hidden=true;$(".wi-nx",c).hidden=true;});
+    $$(".wi-pips i",w).forEach(p=>p.className="");w.dataset.cur=0;w.classList.remove("ended");$(".wi-end",w).hidden=true;wiLayout(w);return;}
+  const g=e.target.closest("[data-wigo]");if(g){const c=$$(".wi-s",w)[+g.dataset.wigo];if(c)wiShow(c);return;}
+  const card=e.target.closest(".wi-s.on");if(!card)return;
+  const btn=e.target.closest(".wi-b");
+  if(!btn){if(card.classList.contains("timing")){clearTimeout(w._t);w._t=0;card.classList.remove("timing");card.classList.add("held");}return;}
+  if(card.classList.contains("done"))return;
+  const ok=+btn.dataset.i===+card.dataset.a,i=+card.dataset.i;
+  card.classList.add("done",ok?"good":"bad");card.dataset.res=ok?"1":"0";
+  $$(".wi-b",card).forEach(x=>{x.disabled=true;if(+x.dataset.i===+card.dataset.a)x.classList.add("right");});if(!ok)btn.classList.add("wrong");
+  $(".wi-v",card).textContent=ok?"Right.":"Not quite.";$(".wi-why",card).hidden=false;$(".wi-nx",card).hidden=false;
+  const pip=$$(".wi-pips i",w)[i];if(pip)pip.classList.add(ok?"ok":"no");
+  wiLayout(w);
+  if(ok&&!matchMedia("(prefers-reduced-motion: reduce)").matches){card.classList.add("timing");w._t=setTimeout(()=>{w._t=0;if(card.classList.contains("on"))wiNext(w);},3400);}
+});
+addEventListener("resize",()=>$$(".wi").forEach(w=>{if(!w.classList.contains("ended"))wiLayout(w);}));
 document.addEventListener("click",e=>{const t=e.target.closest("[data-case]");if(t&&!t.closest(".md")){e.preventDefault();openCase(t.dataset.case);}});
 
 // ---------- navigation ----------

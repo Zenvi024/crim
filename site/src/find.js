@@ -5,7 +5,7 @@
 const FF={on:false,q:"",re:null,word:false,scope:"all",pages:null,M:[],cur:-1,origin:null,moved:false,live:{},nav:false,list:false,t:0};
 const FF_SEP="\u241E";
 const FF_BLOCK=/^(P|LI|TD|TH|DIV|SECTION|H[1-6]|SUMMARY|FIGCAPTION|DT|DD|BLOCKQUOTE|ARTICLE|HEADER|ASIDE|UL|OL|TABLE|TR|DETAILS|FIGURE|BUTTON|LABEL|NAV)$/;
-const FF_SKIP='script,style,svg,textarea,input,select,button.cd-btn,.cd-ic,.cd-chip,[aria-hidden="true"],.tb-ch-tools,.tb-ch-num,.tb-sec-end,.tb-pager,.tb-sec-n,.cy-meta,.cy-sub,.cy-rate,.cy-num,.cy-al,.cy-ic,.tb-case-tag,.lbl,.src-tag,.tb-exam>.mono,.tb-drill-t .cd-muted,.wi-h,.wi-r,.wi-v,.gt-h .mono,.gt .cd-row,.tb-codal-h .mono,.tb-goals>.mono,.md>.cd-row,.sx-a>.mono,.hk,.tb-mt-nl';
+const FF_SKIP='script,style,svg,textarea,input,select,button.cd-btn,.cd-ic,.cd-chip,[aria-hidden="true"],.tb-ch-tools,.tb-ch-num,.tb-sec-end,.tb-pager,.tb-sec-n,.cy-meta,.cy-sub,.cy-rate,.cy-num,.cy-al,.cy-ic,.tb-case-tag,.lbl,.src-tag,.tb-exam>.mono,.tb-drill-t .cd-muted,.wi-h,.wi-r,.wi-v,.wi-nx,.wi-end,.gt-h .mono,.gt .cd-row,.tb-codal-h .mono,.tb-goals>.mono,.md>.cd-row,.sx-a>.mono,.hk,.tb-mt-nl';
 const FF_TYPES=["Reviewer","Cases","Codal","Samplex"];
 
 function ffScan(root){
@@ -80,7 +80,7 @@ function ffPaintAll(){
   if(changed){const keep=FF.cur>=0?FF.M[FF.cur]:null;ffRun();if(keep){const i=FF.M.findIndex(m=>m.p===keep.p&&m.li===keep.li);FF.cur=i>=0?i:FF.M.findIndex(m=>m.p===keep.p);}}
 }
 function ffReveal(mk){
-  for(let el=mk.parentElement;el;el=el.parentElement){if(el.tagName==="DETAILS"&&!el.open)el.open=true;if(el.hidden)el.hidden=false;if(el.classList&&el.classList.contains("rc"))el.classList.add("show");}
+  for(let el=mk.parentElement;el;el=el.parentElement){if(el.tagName==="DETAILS"&&!el.open)el.open=true;if(el.hidden)el.hidden=false;if(el.classList&&el.classList.contains("rc"))el.classList.add("show");if(el.classList&&el.classList.contains("wi-s")&&!el.classList.contains("on"))wiShow(el);}
 }
 function ffShowCur(scroll){
   $$("mark.ffm.cur").forEach(x=>x.classList.remove("cur"));

@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 src, data, dist = ROOT / "src", ROOT / "data", ROOT / "dist"
 dist.mkdir(exist_ok=True)
 
-order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "rj.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js", "rj_sx.js", "popcodal.js", "quiz_sb.js", "quiz_bar.js", "quiz_new.js"]
+order = ["cases.js", "cases_verified.js", "cases_finals.js", "pics.js", "codal.js", "rh.js", "reviewer.js", "reviewer2.js", "reviewer3.js", "codal_finals.js", "elements_finals.js", "reviewer_finals.js", "wi_more.js", "rj.js", "maxims.js", "samplex.js", "samplex_mock.js", "samplex_final.js", "rj_sx.js", "popcodal.js", "quiz_sb.js", "quiz_bar.js", "quiz_new.js"]
 datajs = "\n".join((data / f).read_text(encoding="utf-8") for f in order)
 
 # --- validation (node evaluates the data and checks references) ---
