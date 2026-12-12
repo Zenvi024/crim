@@ -8076,7 +8076,8 @@ document.addEventListener("click",e=>{
 // Highlighting over or next to an existing highlight joins them; "Erase" trims or splits; notes show as comment bubbles
 // in a margin beside the text on wide screens (like comments in a document editor) and in a sheet on small screens.
 let HL=store.get("hl",{});const saveHL=()=>store.set("hl",HL);
-const HL_COLORS=[["y","Yellow"],["g","Green"],["b","Blue"],["p","Pink"],["o","Orange"]];
+// default meanings follow an IRAC answer: 1 Rule → 2 Elements → 3 Cases → 4 Traps → 5 Effects (renameable in My notes)
+const HL_COLORS=[["y","Rule"],["g","Elements"],["b","Cases"],["p","Traps"],["o","Effects"]];
 // your own names for the colours ("Rule", "Element", "Case"…), set in My notes
 const hlNames=()=>{const o=store.get("hlNames",{});return o&&typeof o==="object"?o:{};};
 const hlCols=()=>{const o=hlNames();return HL_COLORS.map(([c,d])=>[c,(o[c]||"").trim()||d,d]);};
@@ -8431,7 +8432,7 @@ V.notes=m=>{
     m.innerHTML=`<div class="cd-card nt-head"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">My notes <span class="cd-muted" style="font-size:1rem">${r.all.length}</span></h2><span class="cd-muted" style="font-size:.85rem">Saved only in this browser. Back up now and then.</span></div>
     <input class="cd-in" id="ntq" type="search" placeholder="Search your highlights and notes…" value="${esc(sel.q)}" style="margin-top:10px">
     <div class="nt-chips"><button class="cd-chip ${!sel.c?"on":""}" data-c="">All</button>${hlCols().map(([c,n])=>`<button class="cd-chip ${sel.c===c?"on":""}" data-c="${c}"><i class="hl-sw hl-${c}"></i>${n} <small>${cnt(c)}</small></button>`).join("")}<button class="cd-chip ${sel.c==="n"?"on":""}" data-c="n">✎ With notes <small>${cnt("n")}</small></button><button class="cd-chip nt-ren" data-ren aria-expanded="false">Name colours…</button></div>
-    <div class="nt-names" hidden><p class="cd-muted">Give each colour a meaning, such as Rule, Element, Case or Exam trap. The names show on the colour buttons and the filters here.</p>
+    <div class="nt-names" hidden><p class="cd-muted">Suggested system: <b>Rule</b> (codal text or definition), <b>Elements</b> (requisites to match to the facts), <b>Cases</b> (case and its doctrine), <b>Traps</b> (exceptions and facts that flip the answer), <b>Effects</b> (penalty, civil liability, burden). Type over any name to change it; clear it to go back to the suggestion.</p>
      <div class="nt-names-g">${hlCols().map(([c,n,d])=>`<label><i class="hl-sw hl-${c}"></i><input class="cd-in" data-nm="${c}" maxlength="24" placeholder="${d}" value="${esc(n===d?"":n)}"></label>`).join("")}</div></div>
     <details class="nt-bk"><summary>Backup and restore</summary><p class="cd-muted">Highlights live in this browser's storage. Clearing site data, private windows and other devices won't have them. Copy or download a backup, then use Restore on the other device.</p>
      <div class="cd-row"><button class="cd-btn sm" data-bk="copy">Copy backup</button><button class="cd-btn sm" data-bk="dl">Download backup</button><button class="cd-btn sm" data-bk="restore">Restore…</button></div>
