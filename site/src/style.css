@@ -960,13 +960,13 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp{--tp-ink:var(--ink2);--tp-stone:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .tp-svg{display:block;width:100%;max-width:620px;margin:0 auto;overflow:visible}
 .tp-pc,.tp-roof,.tp-half,.tp-col,.tp-crack,.tp-rt,.tp-ped{transition:transform .75s cubic-bezier(.55,-.25,.35,1.3),opacity .45s,fill .4s}
-.tp-ped,.tp-arch,.tp-step,.tp-c{fill:var(--tp-stone);stroke:var(--tp-ink);stroke-width:2;stroke-linejoin:round}
+.tp-ped,.tp-arch,.tp-step,.tp-c{fill:url(#tp-stone);stroke:var(--tp-ink);stroke-width:2;stroke-linejoin:round}
 .tp-rt{font:800 17px "Libre Franklin",sans-serif;letter-spacing:.14em;text-anchor:middle;fill:var(--ink)}
 .tp-no{opacity:0;fill:var(--red)}.tp-mit{opacity:0;fill:var(--gold);font-size:15px}
 .tp-at{font:italic 13px var(--serif,Georgia,serif);text-anchor:middle;fill:var(--mute)}
 .tp-s{stroke:var(--tp-ink);stroke-width:2}.tp-f{stroke:var(--tp-ink);stroke-width:1.2;opacity:.35}
 .tp-blue .tp-s{fill:url(#tp-g-blue)}.tp-gold .tp-s{fill:url(#tp-g-gold)}.tp-red .tp-s{fill:url(#tp-g-red)}
-.tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease-in,opacity .15s}
 .tp-pc,.tp-col,.tp-roof,.tp-half,.tp-dust circle{transform-box:fill-box;transform-origin:50% 50%}
 /* a knocked-out column breaks into its drums, which tumble outward (left and right) or straight down (middle) */
 .tp-col[data-col="0"]{--dir:-1}.tp-col[data-col="2"]{--dir:1}
@@ -1049,3 +1049,23 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp.built .tp-roof{transition:transform .7s cubic-bezier(.35,1.6,.5,1) .8s,opacity .3s .8s}
 .tp.built .tp-halo{transition:opacity 1s ease .9s}
 .tp.built[data-fall]:not([data-fall=""]) .tp-roof,.tp.built:not([data-crack=""]) .tp-col{transition-delay:0s}
+/* temple, final polish */
+.tp-ped{fill:url(#tp-stone)}
+.tp-orn circle{fill:url(#tp-stone)}
+.tp-col.down .tp-crack{animation:tpCrackGo .75s ease-in forwards}
+.tp[data-crack="0"] [data-col="0"] .tp-crack,.tp[data-crack="1"] [data-col="1"] .tp-crack,.tp[data-crack="2"] [data-col="2"] .tp-crack{stroke-dashoffset:0;opacity:1}
+/* the crack runs first, then the drums go, then the roof */
+.tp-col.down .tp-cap{transition-delay:.28s}.tp-col.down .tp-d1{transition-delay:.32s}.tp-col.down .tp-d2{transition-delay:.36s}.tp-col.down .tp-d3{transition-delay:.4s}
+.tp.built[data-fall]:not([data-fall=""]) .tp-roof,.tp[data-fall="0"] .tp-roof,.tp[data-fall="2"] .tp-roof,.tp[data-fall="1"] .tp-half{transition-delay:.52s}
+.tp-eng{font:700 7.5px "IBM Plex Mono",monospace;letter-spacing:.32em;text-anchor:middle;fill:color-mix(in srgb,var(--ink) 38%,transparent)}
+.tp.built[data-fall=""][data-crack=""] .tp-h-ok{animation:tpBreathe 6s ease-in-out 3s infinite}
+@keyframes tpCrackGo{0%{opacity:1;stroke-dashoffset:1}40%{stroke-dashoffset:0;opacity:1}62%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes tpBreathe{50%{opacity:.55}}
+.tp-n::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.tp-blue .tp-n::before{background:var(--blue)}.tp-gold .tp-n::before{background:var(--gold)}.tp-red .tp-n::before{background:var(--red)}
+.tp-blue .tp-b{border-left:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}.tp-gold .tp-b{border-left:3px solid color-mix(in srgb,var(--gold) 55%,transparent)}.tp-red .tp-b{border-left:3px solid color-mix(in srgb,var(--red) 55%,transparent)}
+.tp-tag{display:inline-block;font:700 .64rem "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-right:7px;vertical-align:1px}
+.tp-tag.no{background:var(--red-s);color:var(--red)}.tp-tag.mit{background:var(--gold-s);color:var(--gold)}
+.tp-out.tp-new{animation:tpIn .35s ease-out}
+@keyframes tpIn{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.tp-crack{transition:none}.tp-out.tp-new,.tp-h-ok,.tp-col.down .tp-crack{animation:none!important}}

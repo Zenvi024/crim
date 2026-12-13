@@ -970,13 +970,13 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp{--tp-ink:var(--ink2);--tp-stone:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .tp-svg{display:block;width:100%;max-width:620px;margin:0 auto;overflow:visible}
 .tp-pc,.tp-roof,.tp-half,.tp-col,.tp-crack,.tp-rt,.tp-ped{transition:transform .75s cubic-bezier(.55,-.25,.35,1.3),opacity .45s,fill .4s}
-.tp-ped,.tp-arch,.tp-step,.tp-c{fill:var(--tp-stone);stroke:var(--tp-ink);stroke-width:2;stroke-linejoin:round}
+.tp-ped,.tp-arch,.tp-step,.tp-c{fill:url(#tp-stone);stroke:var(--tp-ink);stroke-width:2;stroke-linejoin:round}
 .tp-rt{font:800 17px "Libre Franklin",sans-serif;letter-spacing:.14em;text-anchor:middle;fill:var(--ink)}
 .tp-no{opacity:0;fill:var(--red)}.tp-mit{opacity:0;fill:var(--gold);font-size:15px}
 .tp-at{font:italic 13px var(--serif,Georgia,serif);text-anchor:middle;fill:var(--mute)}
 .tp-s{stroke:var(--tp-ink);stroke-width:2}.tp-f{stroke:var(--tp-ink);stroke-width:1.2;opacity:.35}
 .tp-blue .tp-s{fill:url(#tp-g-blue)}.tp-gold .tp-s{fill:url(#tp-g-gold)}.tp-red .tp-s{fill:url(#tp-g-red)}
-.tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease-in,opacity .15s}
 .tp-pc,.tp-col,.tp-roof,.tp-half,.tp-dust circle{transform-box:fill-box;transform-origin:50% 50%}
 /* a knocked-out column breaks into its drums, which tumble outward (left and right) or straight down (middle) */
 .tp-col[data-col="0"]{--dir:-1}.tp-col[data-col="2"]{--dir:1}
@@ -1059,6 +1059,26 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp.built .tp-roof{transition:transform .7s cubic-bezier(.35,1.6,.5,1) .8s,opacity .3s .8s}
 .tp.built .tp-halo{transition:opacity 1s ease .9s}
 .tp.built[data-fall]:not([data-fall=""]) .tp-roof,.tp.built:not([data-crack=""]) .tp-col{transition-delay:0s}
+/* temple, final polish */
+.tp-ped{fill:url(#tp-stone)}
+.tp-orn circle{fill:url(#tp-stone)}
+.tp-col.down .tp-crack{animation:tpCrackGo .75s ease-in forwards}
+.tp[data-crack="0"] [data-col="0"] .tp-crack,.tp[data-crack="1"] [data-col="1"] .tp-crack,.tp[data-crack="2"] [data-col="2"] .tp-crack{stroke-dashoffset:0;opacity:1}
+/* the crack runs first, then the drums go, then the roof */
+.tp-col.down .tp-cap{transition-delay:.28s}.tp-col.down .tp-d1{transition-delay:.32s}.tp-col.down .tp-d2{transition-delay:.36s}.tp-col.down .tp-d3{transition-delay:.4s}
+.tp.built[data-fall]:not([data-fall=""]) .tp-roof,.tp[data-fall="0"] .tp-roof,.tp[data-fall="2"] .tp-roof,.tp[data-fall="1"] .tp-half{transition-delay:.52s}
+.tp-eng{font:700 7.5px "IBM Plex Mono",monospace;letter-spacing:.32em;text-anchor:middle;fill:color-mix(in srgb,var(--ink) 38%,transparent)}
+.tp.built[data-fall=""][data-crack=""] .tp-h-ok{animation:tpBreathe 6s ease-in-out 3s infinite}
+@keyframes tpCrackGo{0%{opacity:1;stroke-dashoffset:1}40%{stroke-dashoffset:0;opacity:1}62%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes tpBreathe{50%{opacity:.55}}
+.tp-n::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.tp-blue .tp-n::before{background:var(--blue)}.tp-gold .tp-n::before{background:var(--gold)}.tp-red .tp-n::before{background:var(--red)}
+.tp-blue .tp-b{border-left:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}.tp-gold .tp-b{border-left:3px solid color-mix(in srgb,var(--gold) 55%,transparent)}.tp-red .tp-b{border-left:3px solid color-mix(in srgb,var(--red) 55%,transparent)}
+.tp-tag{display:inline-block;font:700 .64rem "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-right:7px;vertical-align:1px}
+.tp-tag.no{background:var(--red-s);color:var(--red)}.tp-tag.mit{background:var(--gold-s);color:var(--gold)}
+.tp-out.tp-new{animation:tpIn .35s ease-out}
+@keyframes tpIn{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.tp-crack{transition:none}.tp-out.tp-new,.tp-h-ok,.tp-col.down .tp-crack{animation:none!important}}
 </style>
 </head>
 <body>
@@ -7181,7 +7201,7 @@ const TEMPLE=[["Freedom","blue",[
 V.pillars={html:()=>{
  const X=[100,300,500],D=[[92,129],[129,166],[166,202]];
  const drum=(x,[a,b],n,tone)=>`<g class="tp-pc tp-d${n}"><rect class="tp-s" x="${x-24}" y="${a}" width="48" height="${b-a}" fill="url(#tp-g-${tone})"/>${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="${a+3}" x2="${x+d}" y2="${b-3}"/>`).join("")}</g>`;
- const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1,tone)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/></g><path class="tp-crack" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
+ const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1,tone)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/></g><path class="tp-crack" pathLength="1" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
  const roof=`<polygon class="tp-ped" points="22,52 300,8 578,52"/><g clip-path="url(#tp-pclip)"><rect class="tp-shine" x="-140" y="0" width="90" height="60" fill="url(#tp-shg)"/></g><g class="tp-orn"><circle cx="300" cy="7" r="6"/><circle cx="24" cy="50" r="5"/><circle cx="576" cy="50" r="5"/></g><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><text class="tp-rt tp-mit" x="300" y="42">LIABLE, BUT MITIGATED</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><path class="tp-dent" d="${Array.from({length:37},(_,i)=>`M${36+i*14.6} 72h8v5h-8z`).join("")}"/><text class="tp-at" x="300" y="66">a voluntary act</text>`;
  const dust=x=>`<g class="tp-dust" data-dust="${X.indexOf(x)}">${[[-40,-6,7],[-22,-12,9],[0,-8,11],[22,-13,8],[42,-5,7],[-8,-20,6],[12,-22,6]].map(([dx,dy,r],n)=>`<circle cx="${x+dx}" cy="${208+dy}" r="${r}" style="--n:${n}"/>`).join("")}</g>`;
  return fig("A voluntary act stands on three pillars, and criminal liability rests on all three. An exempting circumstance knocks one out <b>completely</b>, so the liability falls; if only <b>some</b> of its requisites are present, the pillar cracks but holds, and the circumstance only mitigates.",
@@ -7193,12 +7213,13 @@ V.pillars={html:()=>{
     <radialGradient id="tp-h-mit"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 40%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
     <radialGradient id="tp-shadow"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 22%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
     <linearGradient id="tp-shg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="tp-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 3%,var(--card))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ink) 12%,var(--card))"/></linearGradient>
     <clipPath id="tp-pclip"><polygon points="22,52 300,8 578,52"/></clipPath>
     <clipPath id="tp-cl"><rect x="0" y="0" width="300" height="90"/></clipPath><clipPath id="tp-cr"><rect x="300" y="0" width="300" height="90"/></clipPath></defs>
    <g class="tp-world">
     <g class="tp-halo"><ellipse class="tp-h tp-h-ok" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-ok)"/><ellipse class="tp-h tp-h-no" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-no)"/><ellipse class="tp-h tp-h-mit" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-mit)"/></g>
     <ellipse class="tp-ground" cx="300" cy="240" rx="300" ry="14" fill="url(#tp-shadow)"/>
-    <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/>
+    <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/><text class="tp-eng" x="300" y="234.3">ART. 12 · EXEMPTING CIRCUMSTANCES</text>
     ${TEMPLE.map((p,k)=>col(k,X[k],p[1])).join("")}
     <g class="tp-roof"><g class="tp-half tp-l" clip-path="url(#tp-cl)">${roof}</g><g class="tp-half tp-r" clip-path="url(#tp-cr)">${roof}</g></g>
     ${X.map(dust).join("")}
@@ -7219,9 +7240,10 @@ V.pillars={html:()=>{
    md.hidden=rb.hidden=k===null;
    if(k===null){out.innerHTML="Tap a circumstance to knock out its pillar. Without any one of the three, the act is not voluntary.";return;}
    const [c,l,why,civ,part]=TEMPLE[k][2][cur[1]];
-   out.innerHTML=mode==="full"?`<b>${c} ${l}</b> knocks out <b>${N[k]}</b>. ${why} The crime is still there, but there is <b>no criminal liability</b>. Civil liability: <b>${civ}</b>.`
-    :`<b>Only some requisites of ${c} ${l}</b>: the ${N[k]} pillar cracks but holds, and the roof stays up. ${part}`;
-   clearTimeout(thudT);svg.classList.remove("thud");if(mode==="full"){thudT=setTimeout(()=>{void svg.getBBox();svg.classList.add("thud");},560);}};
+   out.innerHTML=mode==="full"?`<span class="tp-tag no">Exempt</span><b>${c} ${l}</b> knocks out <b>${N[k]}</b>. ${why} The crime is still there, but there is <b>no criminal liability</b>. Civil liability: <b>${civ}</b>.`
+    :`<span class="tp-tag mit">Mitigated</span><b>Only some requisites of ${c} ${l}</b>: the ${N[k]} pillar cracks but holds, and the roof stays up. ${part}`;
+   out.classList.remove("tp-new");void out.offsetWidth;out.classList.add("tp-new");
+   clearTimeout(thudT);svg.classList.remove("thud");if(mode==="full"){thudT=setTimeout(()=>{void svg.getBBox();svg.classList.add("thud");},1060);}};
   el.addEventListener("click",e=>{const b=e.target.closest("[data-ko]");
    if(b){const kj=b.dataset.ko.split(":").map(Number);if(cur&&cur.join(":")===b.dataset.ko)cur=null;else{if(cur&&cur[0]!==kj[0])mode="full";cur=kj;}draw();return;}
    const m=e.target.closest(".tp-mode [data-mode]");if(m){mode=m.dataset.mode;draw();return;}
