@@ -575,6 +575,27 @@ table.mt-t{min-width:0;border-collapse:separate;border-spacing:0;table-layout:fi
 .cr-cases{margin:6px 0 0;padding-left:18px;font-size:.9em}.cr-cases li{margin:2px 0}
 .cr-lines ul{margin:4px 0 0;padding-left:18px}.cr-lines li{margin:3px 0}
 .cr-card .cd-chip{margin:3px 4px 0 0}
+/* Cram sheets tab (library) */
+.crl{max-width:1180px;margin:0 auto}
+.crl-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center;background:linear-gradient(135deg,var(--pri-s),var(--card) 70%);border:1.5px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:20px;padding:28px 30px;box-shadow:var(--shadow)}
+.crl-hero h1{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:6px 0 8px}
+.crl-hero p{margin:0 0 12px;max-width:60ch;color:var(--ink2)}
+.crl-meta{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.crl-meta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem;color:var(--ink2)}.crl-meta b{color:var(--pri)}
+.crl-act{display:flex;flex-wrap:wrap;gap:10px}.crl-act a.cd-btn{text-decoration:none}
+.crl-msg{min-height:1.2em;margin-top:8px;font-size:.85rem}
+.crl-tip{font-size:.82rem;color:var(--mute) !important;margin:4px 0 0 !important}
+.crl-stack{position:relative;height:250px}
+.crl-stack i{position:absolute;inset:14px 18px 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow)}
+.crl-stack i:nth-child(1){transform:rotate(-7deg) translate(-10px,6px)}.crl-stack i:nth-child(2){transform:rotate(4deg) translate(8px,2px)}
+.crl-stack i:nth-child(3){display:flex;flex-direction:column;justify-content:flex-start;padding:26px 18px;border-top:6px solid var(--pri);font-style:normal;background:repeating-linear-gradient(var(--paper) 0 13px,color-mix(in srgb,var(--line) 70%,transparent) 13px 14px);background-position:0 92px;background-size:100% 100%}
+.crl-stack b{font-family:var(--serif);font-size:1.4rem;color:var(--pri)}.crl-stack span{font-weight:700;font-size:.95rem}.crl-stack small{font:600 .7rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.crl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.crl-card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .15s,box-shadow .15s}
+.crl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.crl-num{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:var(--pri-s);color:var(--pri);font:700 .85rem "IBM Plex Mono",monospace;display:grid;place-items:center}
+.crl-b{min-width:0;display:flex;flex-direction:column;gap:2px}.crl-b b{line-height:1.25}.crl-b small{color:var(--mute);font-size:.8rem;line-height:1.3}
+.crl-ca{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.crl-ca a.cd-btn{text-decoration:none}
+@media (max-width:760px){.crl-hero{grid-template-columns:1fr;padding:20px 18px}.crl-stack{display:none}.crl-act .cd-btn{flex:1 1 auto;text-align:center}}
 @media print{
  @page{size:A4;margin:11mm}
  html:not(#_),html[data-theme]:not(#_){--bg:#f5f3ec;--paper:#fffdf7;--card:#fffdf7;--ink:#1c2620;--ink2:#3a463f;--mute:#66736b;--line:#e2ddcf;--pri:#1f6b4c;--pri2:#2d8a63;--pri-s:#e4f1e9;--pri-ss:#f1f8f3;--gold:#9a6a06;--gold-s:#fdf3d8;--red:#a63d32;--red-s:#fbe9e5;--blue:#2b5f9e;--blue-s:#e8eff9;--mark:#d6f0df;--hl-y:#fde68a;--hl-g:#bbf0cf;--hl-b:#c4dcfb;--hl-p:#f9cde3;--hl-o:#fed7aa;--shadow:0 1px 2px rgba(20,40,30,.05),0 6px 20px rgba(20,40,30,.06);--r:14px;--serif:"Source Serif 4","Spectral",Georgia,serif}
@@ -1273,6 +1294,7 @@ body.no-cd .cd-clock{padding:2px;background:none;border-color:var(--line)}body.n
     <button class="cd-tab" data-tab="samplex">Samplex</button>
     <button class="cd-tab" data-tab="quiz">Quiz</button>
     <button class="cd-tab" data-tab="reqs">Requisites</button>
+    <button class="cd-tab" data-tab="cram">Cram sheets</button>
     <button class="cd-tab" data-tab="notes">My notes</button>
     <button class="cd-tab" data-tab="marks">Bookmarks</button>
   </nav>
@@ -8280,7 +8302,7 @@ V.today=m=>{
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
   <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">10 questions (8 problems + 2 objective) · ~18 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
-  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">One PDF per chapter, for paper review</b></div><button class="cd-btn pri" data-cramk="all">All topics</button></div>
+  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between;gap:12px"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">The whole course in one PDF${(window.CRAM_PAGES||{})["00-all-topics.pdf"]?` · ${window.CRAM_PAGES["00-all-topics.pdf"]} pages`:""}</b><div class="cd-muted" style="font-size:.85rem">Or one chapter at a time, below.</div></div><div class="cd-row" style="gap:8px"><button class="cd-btn pri" data-cramk="all">🖨 All topics: preview & print</button><button class="cd-btn" data-gocram>All cram sheets →</button></div></div>
   <div style="margin-top:8px">${TOPICS.map(t=>`<button class="cd-chip" data-cramk="${t.k}">${t.num} · ${esc(t.n.split(" · ")[0])}</button>`).join("")}</div></div>
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
@@ -8297,7 +8319,7 @@ V.today=m=>{
   $("#start",m).onclick=()=>drill(buildRound(all,25),"Session","today",all);
   m.addEventListener("click",e=>{const u=e.target.closest("[data-unbury]");if(u){buried={};save();go(tab);}});
   m.onchange=e=>{const k=e.target.closest("[data-kit]");if(k){kit[k.dataset.kit]=k.checked;store.set("kit",kit);}};
-  m.onclick=e=>{const ck=e.target.closest("[data-cramk]");if(ck)return go("cram",ck.dataset.cramk);const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
+  m.onclick=e=>{if(e.target.closest("[data-gocram]"))return go("cram");const ck=e.target.closest("[data-cramk]");if(ck)return go("cram",ck.dataset.cramk);const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
 };
 
 // ---------- REVIEWER (textbook) ----------
@@ -8481,10 +8503,33 @@ function cramChapter(T){
    ${secs}
    ${es.length?`<section class="cr-sec cr-lines"><h3>Practice problems on this chapter, in one line</h3><ul>${es.map(e=>`<li><b>${esc(e.set)}</b>: ${e.c}</li>`).join("")}</ul></section>`:""}</article>`;
 }
+window.CRAM_PAGES={"00-all-topics.pdf":75,"00-method.pdf":4,"01-readings.pdf":3,"02-intro.pdf":2,"03-a2.pdf":2,"04-a3.pdf":3,"05-a4a.pdf":2,"06-a4b.pdf":2,"07-a5.pdf":2,"08-a6.pdf":4,"09-a7.pdf":1,"10-a8.pdf":2,"11-a9.pdf":1,"12-a10.pdf":1,"13-a11.pdf":6,"14-a12.pdf":5,"15-a13.pdf":4,"16-a14.pdf":6,"17-a15.pdf":2,"18-a16.pdf":4,"19-cx.pdf":3,"20-apen.pdf":4,"21-cicl.pdf":2,"22-death.pdf":1,"23-prob.pdf":1,"24-a89.pdf":4,"25-a100.pdf":3,"A-latin.pdf":1};
+const cramPP=f=>{const n=(window.CRAM_PAGES||{})[f.replace(/^cram\//,"")];return n?`${n} page${n===1?"":"s"}`:"";};
+let cramDL;const cramDownloads=()=>cramDL||(cramDL=(async()=>{try{return window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(e){return null;}})());
+const cramSave=async(file,fname,msg)=>{const d=await cramDownloads();msg.textContent="Getting the PDF…";let b=null;try{const r=await fetch(file);if(r.ok)b=await r.blob();}catch(e){}
+  if(!b){msg.textContent="The PDF isn't reachable here. Use Open PDF, or Preview & print.";return;}
+  if(!d){msg.textContent="";return;}try{await d.save({filename:fname,data:b});msg.textContent="Saved.";}catch(e){msg.textContent=e&&e.code==="declined"?"":"Couldn't save it here. Try Open PDF.";}};
+// the Cram sheets tab: the whole-course PDF up top (for printing), then one sheet per chapter
+function cramLib(m){
+  const all="cram/00-all-topics.pdf",allPP=(window.CRAM_PAGES||{})["00-all-topics.pdf"];
+  m.innerHTML=`<div class="crl">
+   <section class="crl-hero"><div class="crl-hl"><div class="mono">Cram sheets · printable · A4</div><h1>The whole course in one PDF</h1>
+     <p>Every chapter's key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and “on the exam, write” lines, in order. This is the one to print.</p>
+     <div class="crl-meta">${allPP?`<span><b>${allPP}</b> pages</span><span><b>${Math.ceil(allPP/2)}</b> sheets double-sided</span>`:""}<span><b>${TOPICS.length}</b> chapters</span></div>
+     <div class="crl-act"><button class="cd-btn pri lg" data-dl="${all}" data-fn="Crim 1 cram sheets - all topics.pdf" hidden>⬇ Download PDF</button><a class="cd-btn pri lg crl-open" href="${all}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn lg" data-view="all">Preview & print</button></div>
+     <div class="cd-muted crl-msg" role="status"></div>
+     <p class="crl-tip">Printing tip: open the PDF and print double-sided at 100% (not “fit to page”). Each chapter starts on a new page.</p></div>
+    <div class="crl-stack" aria-hidden="true"><i></i><i></i><i><b>Crim 1</b><span>Cram sheets</span><small>All topics</small></i></div></section>
+   <h2 class="sec-h">One chapter at a time</h2>
+   <div class="crl-grid">${TOPICS.map(t=>{const f=cramFile(t);return `<div class="crl-card"><span class="crl-num">${esc(String(t.num))}</span><div class="crl-b"><b>${esc(t.n.split(" · ")[0])}</b><small>${esc(t.n.split(" · ").slice(1).join(" · ")||t.s||"")}</small>
+     <div class="crl-ca"><button class="cd-btn sm" data-view="${t.k}">Preview</button><a class="cd-btn sm ghost" href="${f}" target="_blank" rel="noopener">PDF${cramPP(f)?` · ${cramPP(f)}`:""}</a></div></div></div>`;}).join("")}</div></div>`;
+  const msg=$(".crl-msg",m);cramDownloads().then(d=>{if(d)$$("[data-dl]",m).forEach(b=>{b.hidden=false;});const o=$(".crl-open",m);if(d&&o)o.classList.remove("pri");});
+  m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){go("cram",v.dataset.view);return;}const d=e.target.closest("[data-dl]");if(d)cramSave(d.dataset.dl,d.dataset.fn,msg);};
+}
 V.cram=(m,key)=>{
-  key=key||store.get("cramKey","all");if(key!=="all"&&!TOPIC[key])key="all";store.set("cramKey",key);
+  if(!key)return cramLib(m);if(key!=="all"&&!TOPIC[key])key="all";
   const T=key==="all"?null:TOPIC[key],file=T?cramFile(T):"cram/00-all-topics.pdf",fname=T?cramName(T):"Crim 1 cram sheets - all topics.pdf";
-  m.innerHTML=`<div class="cr-bar"><button class="cd-btn sm" data-back>← ${T?"Back to the chapter":"Today"}</button>
+  m.innerHTML=`<div class="cr-bar"><button class="cd-btn sm" data-back>← All cram sheets</button>
    <select class="cd-in cr-sel" aria-label="Chapter">${[["all","All topics (one PDF)"],...TOPICS.map(t=>[t.k,t.num+" · "+t.n])].map(([k,l])=>`<option value="${k}" ${k===key?"selected":""}>${esc(l)}</option>`).join("")}</select>
    <button class="cd-btn sm pri" data-pdf style="display:none">Download PDF</button><a class="cd-btn sm" href="${file}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn sm ghost" data-print>Print</button><span class="cd-muted cr-msg" role="status"></span></div>
    <p class="cd-muted cr-note">Key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and the “on the exam, write” lines, nothing else. Built for A4 paper.</p>
@@ -8498,7 +8543,7 @@ V.cram=(m,key)=>{
     btn.onclick=async()=>{msg.textContent="";const b=await getBlob();if(!b){msg.textContent="The PDF isn't reachable here. Use Print, then Save as PDF.";return;}
       try{await d.save({filename:fname,data:b});msg.textContent="Saved.";}catch(e){if(!e||e.code!=="declined")msg.textContent="Couldn't save it here. Try Open PDF or Print.";}};})();
   m.onchange=e=>{if(e.target.matches(".cr-sel"))go("cram",e.target.value);};
-  m.onclick=e=>{if(e.target.closest("[data-back]")){T?go("review",{ch:T.k}):go("today");return;}if(e.target.closest("[data-print]"))window.print();};
+  m.onclick=e=>{if(e.target.closest("[data-back]")){go("cram");return;}if(e.target.closest("[data-print]"))window.print();};
 };
 // File saves: in the claude.ai viewer, downloads go through the "downloads" capability; opened as a plain file, a normal link works.
 let DLS=null;try{if(window.claude&&typeof claude.use==="function")claude.use("downloads").then(d=>{DLS=d;},()=>{});}catch(_){}
@@ -9203,7 +9248,7 @@ function citeKeys(m,ctx){
     return pcKey(code,r.a)+(r.sub?"#"+r.sub:"")+(r.range?"@"+r.range.join("-"):"");
   });
 }
-const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.qz-meta,.qz-setup,.rq-k,.rq-top,.rq-yours,.rq-home,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
+const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.qz-meta,.qz-setup,.rq-k,.rq-top,.crl-b,.crl-hero,.rq-yours,.rq-home,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
 function linkCites(root){
   if(!root||root.nodeType!==1||!root.isConnected||root.closest(CITE_SKIP))return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>/\b(?:[Aa]rt(?:s?\.|icles?)|pars?\.|paragraphs?)|¶/.test(t.data)&&!(t.parentElement&&t.parentElement.closest(CITE_SKIP))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});

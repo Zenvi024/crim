@@ -12,4 +12,5 @@ const foot=t=>`<div style="font:7px/1 Helvetica,Arial,sans-serif;color:#7a827d;w
   const fp=path.join(OUT,j.file);
   await p.pdf({path:fp,format:'A4',printBackground:true,outline:true,tagged:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:foot(j.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')),margin:{top:'11mm',bottom:'13mm',left:'11mm',right:'11mm'}});
   const n=(fs.readFileSync(fp,'latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;out.push(`${j.file}\t${n} pp\t${Math.round(fs.statSync(fp).size/1024)} KB`);}
+ const pages={};for(const l of out){const [f,n]=l.split('\t');pages[f]=parseInt(n);}fs.writeFileSync(path.join(__dirname,'..','data','cram_pages.json'),JSON.stringify(pages));
  console.log(out.join('\n'));if(errs.length)console.log('ERR',errs);await b.close();})();

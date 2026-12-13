@@ -272,7 +272,7 @@ V.today=m=>{
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
   <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">10 questions (8 problems + 2 objective) · ~18 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
-  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">One PDF per chapter, for paper review</b></div><button class="cd-btn pri" data-cramk="all">All topics</button></div>
+  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between;gap:12px"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">The whole course in one PDF${(window.CRAM_PAGES||{})["00-all-topics.pdf"]?` · ${window.CRAM_PAGES["00-all-topics.pdf"]} pages`:""}</b><div class="cd-muted" style="font-size:.85rem">Or one chapter at a time, below.</div></div><div class="cd-row" style="gap:8px"><button class="cd-btn pri" data-cramk="all">🖨 All topics: preview & print</button><button class="cd-btn" data-gocram>All cram sheets →</button></div></div>
   <div style="margin-top:8px">${TOPICS.map(t=>`<button class="cd-chip" data-cramk="${t.k}">${t.num} · ${esc(t.n.split(" · ")[0])}</button>`).join("")}</div></div>
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
@@ -289,7 +289,7 @@ V.today=m=>{
   $("#start",m).onclick=()=>drill(buildRound(all,25),"Session","today",all);
   m.addEventListener("click",e=>{const u=e.target.closest("[data-unbury]");if(u){buried={};save();go(tab);}});
   m.onchange=e=>{const k=e.target.closest("[data-kit]");if(k){kit[k.dataset.kit]=k.checked;store.set("kit",kit);}};
-  m.onclick=e=>{const ck=e.target.closest("[data-cramk]");if(ck)return go("cram",ck.dataset.cramk);const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
+  m.onclick=e=>{if(e.target.closest("[data-gocram]"))return go("cram");const ck=e.target.closest("[data-cramk]");if(ck)return go("cram",ck.dataset.cramk);const o=e.target.closest("[data-open]");if(o)return openSec(o.dataset.open);const c=e.target.closest("[data-ch]");if(c)return go("review",{ch:c.dataset.ch});const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);const sx=e.target.closest("[data-sx]");if(sx)go("samplex",sx.dataset.sx);};
 };
 
 // ---------- REVIEWER (textbook) ----------
@@ -473,10 +473,33 @@ function cramChapter(T){
    ${secs}
    ${es.length?`<section class="cr-sec cr-lines"><h3>Practice problems on this chapter, in one line</h3><ul>${es.map(e=>`<li><b>${esc(e.set)}</b>: ${e.c}</li>`).join("")}</ul></section>`:""}</article>`;
 }
+/*CRAMPAGES*/
+const cramPP=f=>{const n=(window.CRAM_PAGES||{})[f.replace(/^cram\//,"")];return n?`${n} page${n===1?"":"s"}`:"";};
+let cramDL;const cramDownloads=()=>cramDL||(cramDL=(async()=>{try{return window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(e){return null;}})());
+const cramSave=async(file,fname,msg)=>{const d=await cramDownloads();msg.textContent="Getting the PDF…";let b=null;try{const r=await fetch(file);if(r.ok)b=await r.blob();}catch(e){}
+  if(!b){msg.textContent="The PDF isn't reachable here. Use Open PDF, or Preview & print.";return;}
+  if(!d){msg.textContent="";return;}try{await d.save({filename:fname,data:b});msg.textContent="Saved.";}catch(e){msg.textContent=e&&e.code==="declined"?"":"Couldn't save it here. Try Open PDF.";}};
+// the Cram sheets tab: the whole-course PDF up top (for printing), then one sheet per chapter
+function cramLib(m){
+  const all="cram/00-all-topics.pdf",allPP=(window.CRAM_PAGES||{})["00-all-topics.pdf"];
+  m.innerHTML=`<div class="crl">
+   <section class="crl-hero"><div class="crl-hl"><div class="mono">Cram sheets · printable · A4</div><h1>The whole course in one PDF</h1>
+     <p>Every chapter's key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and “on the exam, write” lines, in order. This is the one to print.</p>
+     <div class="crl-meta">${allPP?`<span><b>${allPP}</b> pages</span><span><b>${Math.ceil(allPP/2)}</b> sheets double-sided</span>`:""}<span><b>${TOPICS.length}</b> chapters</span></div>
+     <div class="crl-act"><button class="cd-btn pri lg" data-dl="${all}" data-fn="Crim 1 cram sheets - all topics.pdf" hidden>⬇ Download PDF</button><a class="cd-btn pri lg crl-open" href="${all}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn lg" data-view="all">Preview & print</button></div>
+     <div class="cd-muted crl-msg" role="status"></div>
+     <p class="crl-tip">Printing tip: open the PDF and print double-sided at 100% (not “fit to page”). Each chapter starts on a new page.</p></div>
+    <div class="crl-stack" aria-hidden="true"><i></i><i></i><i><b>Crim 1</b><span>Cram sheets</span><small>All topics</small></i></div></section>
+   <h2 class="sec-h">One chapter at a time</h2>
+   <div class="crl-grid">${TOPICS.map(t=>{const f=cramFile(t);return `<div class="crl-card"><span class="crl-num">${esc(String(t.num))}</span><div class="crl-b"><b>${esc(t.n.split(" · ")[0])}</b><small>${esc(t.n.split(" · ").slice(1).join(" · ")||t.s||"")}</small>
+     <div class="crl-ca"><button class="cd-btn sm" data-view="${t.k}">Preview</button><a class="cd-btn sm ghost" href="${f}" target="_blank" rel="noopener">PDF${cramPP(f)?` · ${cramPP(f)}`:""}</a></div></div></div>`;}).join("")}</div></div>`;
+  const msg=$(".crl-msg",m);cramDownloads().then(d=>{if(d)$$("[data-dl]",m).forEach(b=>{b.hidden=false;});const o=$(".crl-open",m);if(d&&o)o.classList.remove("pri");});
+  m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){go("cram",v.dataset.view);return;}const d=e.target.closest("[data-dl]");if(d)cramSave(d.dataset.dl,d.dataset.fn,msg);};
+}
 V.cram=(m,key)=>{
-  key=key||store.get("cramKey","all");if(key!=="all"&&!TOPIC[key])key="all";store.set("cramKey",key);
+  if(!key)return cramLib(m);if(key!=="all"&&!TOPIC[key])key="all";
   const T=key==="all"?null:TOPIC[key],file=T?cramFile(T):"cram/00-all-topics.pdf",fname=T?cramName(T):"Crim 1 cram sheets - all topics.pdf";
-  m.innerHTML=`<div class="cr-bar"><button class="cd-btn sm" data-back>← ${T?"Back to the chapter":"Today"}</button>
+  m.innerHTML=`<div class="cr-bar"><button class="cd-btn sm" data-back>← All cram sheets</button>
    <select class="cd-in cr-sel" aria-label="Chapter">${[["all","All topics (one PDF)"],...TOPICS.map(t=>[t.k,t.num+" · "+t.n])].map(([k,l])=>`<option value="${k}" ${k===key?"selected":""}>${esc(l)}</option>`).join("")}</select>
    <button class="cd-btn sm pri" data-pdf style="display:none">Download PDF</button><a class="cd-btn sm" href="${file}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn sm ghost" data-print>Print</button><span class="cd-muted cr-msg" role="status"></span></div>
    <p class="cd-muted cr-note">Key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and the “on the exam, write” lines, nothing else. Built for A4 paper.</p>
@@ -490,7 +513,7 @@ V.cram=(m,key)=>{
     btn.onclick=async()=>{msg.textContent="";const b=await getBlob();if(!b){msg.textContent="The PDF isn't reachable here. Use Print, then Save as PDF.";return;}
       try{await d.save({filename:fname,data:b});msg.textContent="Saved.";}catch(e){if(!e||e.code!=="declined")msg.textContent="Couldn't save it here. Try Open PDF or Print.";}};})();
   m.onchange=e=>{if(e.target.matches(".cr-sel"))go("cram",e.target.value);};
-  m.onclick=e=>{if(e.target.closest("[data-back]")){T?go("review",{ch:T.k}):go("today");return;}if(e.target.closest("[data-print]"))window.print();};
+  m.onclick=e=>{if(e.target.closest("[data-back]")){go("cram");return;}if(e.target.closest("[data-print]"))window.print();};
 };
 /*READER*/
 /*CITES*/
