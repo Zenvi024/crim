@@ -20,8 +20,6 @@ function ffAt(nodes,pos){let lo=0,hi=nodes.length-1,r=0;while(lo<=hi){const mid=
 function ffPages(){
   if(FF.pages)return FF.pages;const P=[];
   TOPICS.forEach((T,ti)=>P.push({type:"Reviewer",g:`${T.num} · ${T.n}`,html:()=>chapterHTML(T,ti),root:()=>$(`main article.tb[data-ffch="${T.k}"]`),open:()=>go("review",{ch:T.k})}));
-  CODAL.forEach(a=>P.push({type:"Codal",g:`Art. ${a.a}. ${a.t}`,html:()=>codalHTML(a.a),root:()=>$(`main.v-codal [data-ffart="${a.a}"]`),
-    open:()=>{const s=store.get("codalSel",{deck:"codal",arts:[]});if(s.arts&&s.arts.length&&!s.arts.includes(a.a)){s.arts=[];store.set("codalSel",s);}go("codal");}}));
   CASES.filter(c=>!CASE_SEC[c.id]).forEach(c=>P.push({type:"Cases",g:c.n,html:()=>caseCard(c.id),root:()=>$(`.md[data-ffcase="${c.id}"]`),open:()=>{$$(".md-bg").forEach(x=>x.remove());openCase(c.id);}}));
   const bySet={};(window.ESSAYS||[]).forEach(e=>{const i=(bySet[e.set]=(bySet[e.set]||0)+1)-1;
     P.push({type:"Samplex",g:`${e.set} · Q${i+1} · ${e.src}`,html:()=>sxCard(e,i),root:()=>$(`main.v-samplex #sx-${e.id}`),open:()=>{const s=store.get("sxSel",{});s.view="essays";store.set("sxSel",s);go("samplex",e.id);}});});

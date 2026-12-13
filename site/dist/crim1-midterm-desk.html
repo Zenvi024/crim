@@ -1289,7 +1289,6 @@ body.no-cd .cd-clock{padding:2px;background:none;border-color:var(--line)}body.n
   <nav class="cd-tabs">
     <button class="cd-tab" data-tab="today">Today</button>
     <button class="cd-tab" data-tab="review">Reviewer</button>
-    <button class="cd-tab" data-tab="codal">Codal & lists</button>
     <button class="cd-tab" data-tab="cases">Cases</button>
     <button class="cd-tab" data-tab="samplex">Samplex</button>
     <button class="cd-tab" data-tab="quiz">Quiz</button>
@@ -4319,7 +4318,7 @@ window.MAX_GROUPS=[
 // Appendix chapter in the reviewer
 (()=>{const {CH,S,P,K,TR,DR}=window.RH;
 CH("latin","A","Latin maxims & terms","Appendix · meaning, translation and application",
-"Every Latin (and key Spanish) maxim and term used across Arts. 1–113, the readings and the syllabus cases, with its literal translation, what it means in our law, and where it applies. Sir does not require citations, but a well-placed maxim makes the <b>Rule</b> part of an IRAC answer sharper. Drill them in <b>Codal & lists → Latin maxims</b>.",
+"Every Latin (and key Spanish) maxim and term used across Arts. 1–113, the readings and the syllabus cases, with its literal translation, what it means in our law, and where it applies. Sir does not require citations, but a well-placed maxim makes the <b>Rule</b> part of an IRAC answer sharper.",
 ["Translate each maxim and state what it means in our law","Attach each maxim to the article or case where it does its work","Use maxims in the Rule part of an IRAC answer"],
 [
 S("lx-how","How to use maxims on the exam",
@@ -4516,7 +4515,7 @@ window.ESSAYS.unshift(...[
    "Ah Chong requisites"
   ],
   "a": "<b>(1)</b> Offenses committed while on a Philippine ship or airship; forging or counterfeiting Philippine coins, currency notes, or government obligations and securities; introducing those obligations and securities into the Philippines; offenses by public officers or employees in the exercise of their functions; crimes against national security and the law of nations (Title One, Book Two).<br><b>(2)</b> The act would be an offense against persons or property; it was done with evil intent; its accomplishment is inherently impossible or the means are inadequate or ineffectual; it constitutes no other felony.<br><b>(3)</b> Reductivism (deterrence, incapacitation, reform); retributivism (deserved, proportionate punishment); denunciation (society's condemnation). Reductivist provision: Art. 4(2), which punishes the dangerous offender though no harm resulted.<br><b>(4)</b> False. Theft is consummated upon taking with intent to gain; disposal is not an element, so there is no frustrated theft (Valenzuela).<br><b>(5)</b> The act would have been lawful had the facts been as the accused believed; his intention was lawful; the mistake was without fault or carelessness on his part.",
-  "c": "Exact lists earn full points: practice them in the Reyes elements deck."
+  "c": "Exact lists earn full points: practice them in the Requisites tab."
  },
  {
   "id": "m5",
@@ -8281,11 +8280,11 @@ const PLAN=[
 {d:"2026-12-06",lbl:"Sun 6 Dec",x:"Cumulative review, part 2: Chapters 9–13 (Arts. 7–11). Redo Mock A under time.",ch:"a11"},
 {d:"2026-12-07",lbl:"Mon 7 Dec",x:"<b>Final mock C, problems 1–5</b>, 18 minutes each, IRAC, right-hand pages only. Check against the model answers.",go:"samplex"},
 {d:"2026-12-08",lbl:"Tue 8 Dec",x:"<b>Final mock C, problems 6–10 and both objective questions.</b> Add every missed point to the fix list.",go:"samplex"},
-{d:"2026-12-09",lbl:"Wed 9 Dec",x:"Codal cloze, word for word: Arts. 12–20, then Arts. 89–113. Elements deck: all finals lists.",go:"codal"},
+{d:"2026-12-09",lbl:"Wed 9 Dec",x:"Codal cloze, word for word: Arts. 12–20, then Arts. 89–113. Requisites tab: all finals lists.",go:"reqs"},
 {d:"2026-12-10",lbl:"Thu 10 Dec",x:"Cases drill on the finals cases (Facts → ruling & why). Clear the fix list.",go:"cases"},
 {d:"2026-12-11",lbl:"Fri 11 Dec",x:"Redo Mock B; the confusable pairs in Chapter 0; Latin maxims (Appendix A), including the new finals terms.",ch:"method"},
 {d:"2026-12-12",lbl:"Sat 12 Dec",x:"<b>Full timed run</b>: 10 questions (8 problems + 2 objective) in 3 hours, mixing Mocks A, B and C. Then review only what you missed.",go:"samplex"},
-{d:"2026-12-13",lbl:"Sun 13 Dec",x:"Light day: fix list, elements lists, case hooks. Pack the exam kit. Sleep early.",go:"codal"},
+{d:"2026-12-13",lbl:"Sun 13 Dec",x:"Light day: fix list, Requisites tab, case hooks, the all topics cram sheet. Pack the exam kit. Sleep early.",go:"reqs"},
 {d:"2026-12-14",lbl:"Mon 14 Dec",x:"Morning: fix list → requisites of Arts. 11–14 and 17–19 → the Bayotas rules. Bring the kit. <b>Exam 2:00–5:00 p.m.</b> About 18 minutes per question; do the objective questions first.",ch:"method"}];
 function cdText(){const ms=EXAM-now();if(ms<=0)return ms>-3*36e5?"Exam in progress":"Exam done";const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0");return `${d?d+"d ":""}${h}h ${p(m)}m ${p(x)}s`;}
 function countdown(){return EXAM-now()<=0?`<b class="js-cd">${cdText()}</b>`:`<b class="js-cd">${cdText()}</b> to the final`;}
@@ -8302,12 +8301,12 @@ V.today=m=>{
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
   <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">10 questions (8 problems + 2 objective) · ~18 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
-  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between;gap:12px"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">All topics cram sheet${(window.CRAM_PAGES||{})["00-all-topics.pdf"]?` · ${window.CRAM_PAGES["00-all-topics.pdf"]} pages`:""}</b><div class="cd-muted" style="font-size:.85rem">Or one chapter at a time, below.</div></div><div class="cd-row" style="gap:8px"><button class="cd-btn pri" data-cramk="all">🖨 All topics: preview & print</button><button class="cd-btn" data-gocram>All cram sheets →</button></div></div>
+  <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between;gap:12px"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">All Topics Cram Sheet${(window.CRAM_PAGES||{})["00-all-topics.pdf"]?` · ${window.CRAM_PAGES["00-all-topics.pdf"]} pages`:""}</b><div class="cd-muted" style="font-size:.85rem">Or one chapter at a time, below.</div></div><div class="cd-row" style="gap:8px"><button class="cd-btn pri" data-cramk="all">🖨 All topics: preview & print</button><button class="cd-btn" data-gocram>All cram sheets →</button></div></div>
   <div style="margin-top:8px">${TOPICS.map(t=>`<button class="cd-chip" data-cramk="${t.k}">${t.num} · ${esc(t.n.split(" · ")[0])}</button>`).join("")}</div></div>
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
   <h2 class="sec-h">How to use this desk</h2>
-  <div class="how"><div><span>1</span><b>Read</b> a chapter in the Reviewer. The codal comes first, then the explanation, then the cases right where they apply. Mark each section read.</div><div><span>2</span><b>Drill</b> the same day: codal cloze for the exact words, the elements deck for requisites, and the cases for facts → ruling.</div><div><span>3</span><b>Apply</b> in the Samplex: write first, then compare with the model answer. Misses go to your redo list.</div></div>
+  <div class="how"><div><span>1</span><b>Read</b> a chapter in the Reviewer. The codal comes first, then the explanation, then the cases right where they apply. Mark each section read.</div><div><span>2</span><b>Drill</b> the same day: the Requisites tab for elements, the Quiz for confusable pairs, and the cases for facts → ruling.</div><div><span>3</span><b>Apply</b> in the Samplex: write first, then compare with the model answer. Misses go to your redo list.</div></div>
   <div class="cd-grid" style="margin-top:16px">
    <div class="cd-card"><div class="mono">Due now</div><div class="cd-stat">${due}</div><div class="cd-muted">cards across decks</div></div>
    <div class="cd-card"><div class="mono">Fix list</div><div class="cd-stat">${fx}</div><div class="cd-muted">missed; get each right twice</div>${nb?`<div class="cd-muted" style="margin-top:6px;font-size:.85rem">${nb} buried · <button class="cd-btn sm" data-unbury="all">Restore</button></div>`:""}</div>
@@ -8426,21 +8425,6 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "){e.preventDefault();flip();}else if(/^[1-4]$/.test(e.key))doGrade(+e.key);else if(e.key==="ArrowLeft")undo();else if(e.key==="b"||e.key==="B")bury();else if(e.key==="Escape"){if($(".md-bg"))$$(".md-bg").forEach(x=>x.remove());else exitDrill();}
 });
 
-// ---------- CODAL DRILL ----------
-V.codal=m=>{
-  const sel=store.get("codalSel",{deck:"codal",arts:[]});const arts=CODAL.map(a=>a.a);
-  const artOf=c=>c.deck==="codal"?c.art:c.t==="readings"?"R":(Object.keys(ART_TOPIC).find(a=>ART_TOPIC[a]===c.t)||(c.t==="a4b"?"4":""));
-  const pool=()=>{const ids=sel.deck==="both"?DECK.codal.concat(DECK.elements,DECK.latin):(DECK[sel.deck]||DECK.codal);return sel.arts.length?ids.filter(i=>sel.arts.includes(artOf(CARDS[i]))):ids;};
-  function draw(){const p=pool(),d=p.filter(isDue).length,s=p.filter(i=>srs[i]).length;
-    m.innerHTML=`<div class="cd-card"><div class="mono">Anki-style cloze</div><h2 style="margin:4px 0">Codal & elements drill</h2><p class="cd-muted">One blank per card, shown inside its own paragraph or list. Flip, then grade yourself honestly; misses come back until you get them right twice.</p>
-    <div style="margin:10px 0"><span class="cd-muted">Deck: </span>${[["codal","Codal (verbatim)"],["elements","Elements & readings lists"],["latin","Latin maxims"],["both","All three"]].map(([k,l])=>`<button class="cd-chip ${sel.deck===k?"on":""}" data-deck="${k}">${l}</button>`).join("")}</div>
-    <div><span class="cd-muted">Articles: </span><button class="cd-chip ${!sel.arts.length?"on":""}" data-art="">All</button>${arts.concat("R").map(a=>`<button class="cd-chip ${sel.arts.includes(a)?"on":""}" data-art="${a}">${a==="R"?"Intro readings":"Art. "+a}</button>`).join("")}</div>
-    <div class="cd-row" style="margin-top:12px"><button class="cd-btn pri" id="go">▶ Start (${Math.min(20,p.length)} cards)</button><span class="cd-muted">${p.length} cards · ${s} seen · ${d} due${p.filter(i=>buried[i]).length?` · ${p.filter(i=>buried[i]).length} buried <button class="cd-btn sm" id="unb">Restore</button>`:""}</span></div></div>
-    <div class="cd-card"><div class="mono">Read the codal first</div>${(sel.arts.length?sel.arts:arts).filter(a=>a!=="R").map(a=>`<div data-ffart="${a}">${codalHTML(a)}</div>`).join("")}</div>`;
-    m.onclick=e=>{const dk=e.target.closest("[data-deck]");if(dk){sel.deck=dk.dataset.deck;store.set("codalSel",sel);draw();}const ar=e.target.closest("[data-art]");if(ar){const a=ar.dataset.art;sel.arts=!a?[]:(sel.arts.includes(a)?sel.arts.filter(x=>x!==a):sel.arts.concat(a));store.set("codalSel",sel);draw();}if(e.target.id==="go"){const P=pool();drill(buildRound(P,20),"Codal drill","codal",P);}if(e.target.id==="unb"){pool().forEach(i=>delete buried[i]);save();draw();}};}
-  draw();
-};
-
 // ---------- CASES ----------
 V.cases=m=>{
   const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11","a12","a13","a14","a15","a16","cx","apen","cicl","death","prob","a89","a100"].filter(t=>TOPIC[t]&&CASES.some(c=>c.t===t));
@@ -8513,7 +8497,7 @@ const cramSave=async(file,fname,msg)=>{const d=await cramDownloads();msg.textCon
 function cramLib(m){
   const all="cram/00-all-topics.pdf",allPP=(window.CRAM_PAGES||{})["00-all-topics.pdf"];
   m.innerHTML=`<div class="crl">
-   <section class="crl-hero"><div class="crl-hl"><div class="mono">Cram sheets · printable · A4</div><h1>All topics cram sheet</h1>
+   <section class="crl-hero"><div class="crl-hl"><div class="mono">Cram sheets · printable · A4</div><h1>All Topics Cram Sheet</h1>
      <p>Every chapter's key boxes, traps, distinctions, requisites, tables, diagrams, case one-liners and “on the exam, write” lines, in order. This is the one to print.</p>
      <div class="crl-meta">${allPP?`<span><b>${allPP}</b> pages</span><span><b>${Math.ceil(allPP/2)}</b> sheets double-sided</span>`:""}<span><b>${TOPICS.length}</b> chapters</span></div>
      <div class="crl-act"><button class="cd-btn pri lg" data-dl="${all}" data-fn="Crim 1 cram sheets - all topics.pdf" hidden>⬇ Download PDF</button><a class="cd-btn pri lg crl-open" href="${all}" target="_blank" rel="noopener">Open PDF</a><button class="cd-btn lg" data-view="all">Preview & print</button></div>
@@ -9646,8 +9630,6 @@ function ffAt(nodes,pos){let lo=0,hi=nodes.length-1,r=0;while(lo<=hi){const mid=
 function ffPages(){
   if(FF.pages)return FF.pages;const P=[];
   TOPICS.forEach((T,ti)=>P.push({type:"Reviewer",g:`${T.num} · ${T.n}`,html:()=>chapterHTML(T,ti),root:()=>$(`main article.tb[data-ffch="${T.k}"]`),open:()=>go("review",{ch:T.k})}));
-  CODAL.forEach(a=>P.push({type:"Codal",g:`Art. ${a.a}. ${a.t}`,html:()=>codalHTML(a.a),root:()=>$(`main.v-codal [data-ffart="${a.a}"]`),
-    open:()=>{const s=store.get("codalSel",{deck:"codal",arts:[]});if(s.arts&&s.arts.length&&!s.arts.includes(a.a)){s.arts=[];store.set("codalSel",s);}go("codal");}}));
   CASES.filter(c=>!CASE_SEC[c.id]).forEach(c=>P.push({type:"Cases",g:c.n,html:()=>caseCard(c.id),root:()=>$(`.md[data-ffcase="${c.id}"]`),open:()=>{$$(".md-bg").forEach(x=>x.remove());openCase(c.id);}}));
   const bySet={};(window.ESSAYS||[]).forEach(e=>{const i=(bySet[e.set]=(bySet[e.set]||0)+1)-1;
     P.push({type:"Samplex",g:`${e.set} · Q${i+1} · ${e.src}`,html:()=>sxCard(e,i),root:()=>$(`main.v-samplex #sx-${e.id}`),open:()=>{const s=store.get("sxSel",{});s.view="essays";store.set("sxSel",s);go("samplex",e.id);}});});
@@ -10133,7 +10115,7 @@ setInterval(tick,1000);
 const cdSet=off=>{document.body.classList.toggle("no-cd",off);const b=$("#cdtog");b.setAttribute("aria-pressed",String(off));b.innerHTML=off?'<span aria-hidden="true">⏱</span> Show<span class="cd-wide"> countdown</span>':'<span aria-hidden="true">✕</span> Hide';b.title=off?"Show the countdown to the final":"Hide the countdown";if(!off)tick();};
 cdSet(!!store.get("hideCd",false));$("#cdtog").addEventListener("click",()=>{const off=!document.body.classList.contains("no-cd");store.set("hideCd",off);cdSet(off);});
 const ch0=/^#cram=([\w-]+)$/.exec(location.hash);
-if(ch0)go("cram",ch0[1]);else go(V[tab]&&tab!=="search"?tab:"today");
+if(ch0)go("cram",ch0[1]);else go(V[tab]&&tab!=="search"&&tab!=="codal"?tab:"today");
 })();
 </script>
 </body>

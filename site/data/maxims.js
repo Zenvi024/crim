@@ -88,7 +88,7 @@ window.MAX_GROUPS=[
 // Appendix chapter in the reviewer
 (()=>{const {CH,S,P,K,TR,DR}=window.RH;
 CH("latin","A","Latin maxims & terms","Appendix · meaning, translation and application",
-"Every Latin (and key Spanish) maxim and term used across Arts. 1–113, the readings and the syllabus cases, with its literal translation, what it means in our law, and where it applies. Sir does not require citations, but a well-placed maxim makes the <b>Rule</b> part of an IRAC answer sharper. Drill them in <b>Codal & lists → Latin maxims</b>.",
+"Every Latin (and key Spanish) maxim and term used across Arts. 1–113, the readings and the syllabus cases, with its literal translation, what it means in our law, and where it applies. Sir does not require citations, but a well-placed maxim makes the <b>Rule</b> part of an IRAC answer sharper.",
 ["Translate each maxim and state what it means in our law","Attach each maxim to the article or case where it does its work","Use maxims in the Rule part of an IRAC answer"],
 [
 S("lx-how","How to use maxims on the exam",

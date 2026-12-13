@@ -17,10 +17,9 @@ for(const [w,h] of [[400,860],[1280,900]]) for(const scheme of ['light','dark'])
   await p.click('.tb-toc [data-ch=a11]');await p.waitForSelector('.vz-meter');await p.click('.vz-meter [data-r=ua]');if(!/No self-defense/.test(await p.textContent('.vz-out')))errs.push('meter');await over('a11');
   for(const ch of ['a2','a4a','a6','a11']){await p.click(`.tb-toc [data-ch=${ch}]`);await p.waitForSelector('.tb-sec');await over(ch);if(scheme==='light')await p.screenshot({path:`${OUT}/ch-${ch}-${w}.png`,fullPage:true});}
   if(scheme==='dark')await p.screenshot({path:`${OUT}/review-${w}-dark.png`,fullPage:false});
-  // codal drill
-  await p.click('[data-tab=codal]');await p.click('#go');await p.waitForSelector('.dr-card');
-  if(!(await p.$('.dr-blank')))errs.push('no blank on codal card');
-  await p.keyboard.press(' ');await p.waitForSelector('.dr-fill');await over('drill');
+  // flip-card drill (Today -> Drill session; the Codal tab was removed)
+  await p.click('[data-tab=today]');await p.click('#start');await p.waitForSelector('.dr-card');
+  await p.keyboard.press(' ');await p.waitForSelector('.dr-ans');await over('drill');
   if(w===400&&scheme==='light')await p.screenshot({path:`${OUT}/codal-${w}.png`});
   await p.keyboard.press('1');await p.waitForSelector('#flip');await p.keyboard.press('ArrowLeft');await p.waitForSelector('.dr-grades');
   await p.keyboard.press('3');await p.keyboard.press('Escape');await p.waitForSelector('.cd-tabs');

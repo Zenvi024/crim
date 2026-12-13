@@ -97,7 +97,7 @@ window.ESSAYS.unshift(...[
    "Ah Chong requisites"
   ],
   "a": "<b>(1)</b> Offenses committed while on a Philippine ship or airship; forging or counterfeiting Philippine coins, currency notes, or government obligations and securities; introducing those obligations and securities into the Philippines; offenses by public officers or employees in the exercise of their functions; crimes against national security and the law of nations (Title One, Book Two).<br><b>(2)</b> The act would be an offense against persons or property; it was done with evil intent; its accomplishment is inherently impossible or the means are inadequate or ineffectual; it constitutes no other felony.<br><b>(3)</b> Reductivism (deterrence, incapacitation, reform); retributivism (deserved, proportionate punishment); denunciation (society's condemnation). Reductivist provision: Art. 4(2), which punishes the dangerous offender though no harm resulted.<br><b>(4)</b> False. Theft is consummated upon taking with intent to gain; disposal is not an element, so there is no frustrated theft (Valenzuela).<br><b>(5)</b> The act would have been lawful had the facts been as the accused believed; his intention was lawful; the mistake was without fault or carelessness on his part.",
-  "c": "Exact lists earn full points: practice them in the Reyes elements deck."
+  "c": "Exact lists earn full points: practice them in the Requisites tab."
  },
  {
   "id": "m5",
