@@ -252,7 +252,7 @@ function rqRun(m){
   const dots=many?`<div class="rq-prog"><span style="width:${RS.i/RS.q.length*100}%"></span></div>`:`<div class="rq-dots" aria-hidden="true">${RS.q.map((_,k)=>`<span class="${k<RS.i?["","miss","part","hit"][RS.log[k]]:k===RS.i?"cur":""}"></span>`).join("")}</div>`;
   m.innerHTML=`<div class="rq-run"><div class="rq-top"><span class="rq-meta">${RS.mode==="mix"?`🎲 ${RQ_MODES.find(x=>x[0]===mode)[1]} · ${dk?esc(dk[1]):"Mixed decks"}`:`${dk?esc(dk[1]):"Mixed decks"} · ${RQ_MODES.find(x=>x[0]===mode)[1]}`}</span><span class="rq-streak ${RS.streak?"on":""} ${RS.pop?"pop":""}" title="Got-it streak">🔥 <b>${RS.streak}</b></span><span class="rq-of"><b>${RS.i+1}</b> / ${RS.q.length}</span><button type="button" class="cd-btn sm" data-end>End <kbd>Esc</kbd></button></div>
    ${dots}
-   <div class="cd-card rq-card ${S.phase} ${S.fresh?"fresh":""}">${prompt}${body}
+   <div class="cd-card rq-card ph-${S.phase} ${S.fresh?"fresh":""}">${prompt}${body}
     ${S.phase==="ask"?`<div class="rq-act"><button type="button" class="cd-btn ghost" data-reveal>I don't know, show me</button><button type="button" class="cd-btn pri" data-check>Check <kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"}+Enter</kbd></button></div>`:check}</div></div>`;
   RS.pop=false;S.fresh=false;
   const tas=$$("textarea",m),fit=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px";};

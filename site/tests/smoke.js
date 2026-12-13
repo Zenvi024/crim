@@ -24,10 +24,10 @@ for(const [w,h] of [[400,860],[1280,900]]) for(const scheme of ['light','dark'])
   await p.keyboard.press('1');await p.waitForSelector('#flip');await p.keyboard.press('ArrowLeft');await p.waitForSelector('.dr-grades');
   await p.keyboard.press('3');await p.keyboard.press('Escape');await p.waitForSelector('.cd-tabs');
   // cases: Facts -> ruling & why game, then the browse grid
-  await p.click('[data-tab=cases]');await p.click('[data-mode=fr]');await p.click('[data-go]');await p.waitForSelector('.cs-run textarea');
-  await p.fill('.cs-run textarea','Guilty');await p.click('[data-check]');await p.waitForSelector('.cs-ans');const txt=await p.textContent('.cs-ans');if(!/Why\./.test(txt))errs.push('fr check missing why');
-  if(w===1280&&scheme==='light')await p.screenshot({path:`${OUT}/case-fr-${w}.png`});await over('cases-fr');
-  await p.click('[data-g="3"]');await p.waitForTimeout(400);await p.keyboard.press('Escape');await p.click('.ask [data-ask="1"]');await p.click('[data-home]');
+  await p.click('[data-tab=cases]');for(const k of ['who','name','twin'])if(await p.$(`.cs-mm.on[data-mode=${k}]`))await p.click(`[data-mode=${k}]`);if(!(await p.$('.cs-mm.on[data-mode=classic]')))await p.click('[data-mode=classic]');await p.click('[data-go]');await p.waitForSelector('.cs-cl-front');
+  await p.keyboard.press('Space');await p.waitForSelector('.cs-cl-back');const txt=await p.textContent('.cs-cl-back');if(!/Why/.test(txt)||!/Doctrine/.test(txt))errs.push('classic back missing parts');
+  if(w===1280&&scheme==='light')await p.screenshot({path:`${OUT}/case-classic-${w}.png`});await over('cases-classic');
+  await p.click('[data-ak="3"]');await p.waitForTimeout(400);await p.keyboard.press('Escape');await p.click('.ask [data-ask="1"]');await p.click('[data-home]');
   await p.waitForSelector('.cs-tile');await over('browse');
   // samplex
   await p.click('[data-tab=samplex]');await p.click('[data-rev]');await p.waitForSelector('.sx-a:not([hidden])');await over('samplex');
