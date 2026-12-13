@@ -257,7 +257,8 @@ const PLAN=[
 {d:"2026-12-12",lbl:"Sat 12 Dec",x:"<b>Full timed run</b>: 10 questions (8 problems + 2 objective) in 3 hours, mixing Mocks A, B and C. Then review only what you missed.",go:"samplex"},
 {d:"2026-12-13",lbl:"Sun 13 Dec",x:"Light day: fix list, elements lists, case hooks. Pack the exam kit. Sleep early.",go:"codal"},
 {d:"2026-12-14",lbl:"Mon 14 Dec",x:"Morning: fix list → requisites of Arts. 11–14 and 17–19 → the Bayotas rules. Bring the kit. <b>Exam 2:00–5:00 p.m.</b> About 18 minutes per question; do the objective questions first.",ch:"method"}];
-function countdown(){const ms=EXAM-now();if(ms<=0)return"Exam day";const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return `<b>${d}d ${h}h ${m}m</b> to the final`;}
+function cdText(){const ms=EXAM-now();if(ms<=0)return ms>-3*36e5?"Exam in progress":"Exam done";const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0");return `${d?d+"d ":""}${h}h ${p(m)}m ${p(x)}s`;}
+function countdown(){return EXAM-now()<=0?`<b class="js-cd">${cdText()}</b>`:`<b class="js-cd">${cdText()}</b> to the final`;}
 V.today=m=>{
   const all=Object.keys(CARDS),seen=all.filter(i=>srs[i]).length,due=all.filter(i=>isDue(i)&&!buried[i]).length,fx=Object.keys(fix).filter(i=>!buried[i]).length,nb=Object.keys(buried).length;
   const todayKey=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"});
@@ -266,7 +267,7 @@ V.today=m=>{
   const deckStat=d=>`${DECK[d].filter(i=>srs[i]).length}/${DECK[d].length}`;
   const sxMiss=Object.entries(sxdone).filter(([,v])=>v==="miss").map(([k])=>k);
   m.innerHTML=`<section class="hero"><div class="hero-in"><div class="mono hero-k">Criminal Law 1 · Prof. Gutierrez · Final</div>
-  <h1>Your Crim 1 textbook, Arts. 1–113</h1><p class="hero-p">Every article explained from the codal and Reyes, with each syllabus case placed where its doctrine is taught, plus drills to make it stick. Monday, 14 December, 2:00–5:00 p.m. · ${countdown()}.</p>
+  <h1>Your Crim 1 textbook, Arts. 1–113</h1><p class="hero-p">Every article explained from the codal and Reyes, with each syllabus case placed where its doctrine is taught, plus drills to make it stick. Monday, 14 December, 2:00–5:00 p.m.<span class="cd-cdw"> · ${countdown()}</span>.</p>
   <div class="cd-row"><button class="cd-btn pri lg" data-open="${lastO?lastO.s.id:TOPICS[1].sec[0].id}">${lastO?`Continue reading: ${esc(lastO.t.n.split(" · ")[0])} → ${esc(lastO.s.t)}`:"Start reading: Chapter 1"}</button><button class="cd-btn lg" id="start">▶ Drill session</button></div>
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
   <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">10 questions (8 problems + 2 objective) · ~18 min each · IRAC · right-hand pages only</span></div>
@@ -374,7 +375,7 @@ function renderDrill(){
   if(D.i>=D.q.length){m.innerHTML=`<div class="fx-bar"><span>${esc(D.title)}</span><button class="cd-btn sm" id="exit">Exit</button></div><div class="dr-shell"><div class="cd-card dr-done"><div class="disp" style="font-size:1.6rem">Round done</div><p class="cd-muted">${D.q.length} cards · streak ${stats.streak} (best ${stats.best}) · fix list ${Object.keys(fix).length}</p><div class="cd-row" style="justify-content:center"><button class="cd-btn pri" id="again">Another round</button>${D.hist.length?'<button class="cd-btn" id="prev">← Previous</button>':""}<button class="cd-btn" id="exit2">Done</button></div></div></div>`;
     $("#exit",m).onclick=exitDrill;$("#exit2",m).onclick=exitDrill;const p=$("#prev",m);if(p)p.onclick=undo;$("#again",m).onclick=()=>{const P=D.pool;drill(buildRound(P,20),D.title,D.back,P);};return;}
   const id=D.q[D.i],c=CARDS[id];
-  m.innerHTML=`<div class="fx-bar"><span>${esc(D.title)} · ${strip(countdown())}</span><button class="cd-btn sm" id="exit">Exit (Esc)</button></div>
+  m.innerHTML=`<div class="fx-bar"><span>${esc(D.title)}<span class="cd-cdw"> · ${countdown()}</span></span><button class="cd-btn sm" id="exit">Exit (Esc)</button></div>
   <div class="dr-shell"><div class="dr-bar"><span>${D.i+1} / ${D.q.length}${id in fix?' · <span style="color:var(--red)">fix list</span>':""}</span><span>🔥 ${stats.streak}</span></div>
   <div class="cd-card dr-card" id="card">${cardFront(c)}${D.flipped?`<div class="dr-ans">${cardBack(c)}</div>`:'<button class="cd-btn dr-show" id="flip">Show answer (Space)</button>'}</div>
   ${D.flipped?`<div class="dr-grades"><button class="g1" data-g="1">Again<small>1 · ← swipe</small></button><button class="g2" data-g="2">Hard<small>2</small></button><button class="g3" data-g="3">Good<small>3 · swipe →</small></button><button class="g4" data-g="4">Easy<small>4 · swipe ↑</small></button></div>`:""}
@@ -500,7 +501,12 @@ V.cram=(m,key)=>{
 {const pt=$("#pentog");pt.textContent=HIDEPEN?"Penalties: hidden":"Penalties: shown";pt.setAttribute("aria-pressed",String(HIDEPEN));pt.classList.toggle("on",HIDEPEN);pt.onclick=()=>{store.set("hidePen",!HIDEPEN);location.reload();};}
 $$(".cd-tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const sIn=$("#search");sIn.readOnly=true;sIn.placeholder=matchMedia("(pointer:coarse)").matches?"Find on the site…":`Find on the site…  ${/Mac/.test(navigator.platform)?"⌘F":"Ctrl+F"}`;sIn.setAttribute("aria-label","Find on the site");const sOpen=e=>{e.preventDefault();sIn.blur();ffOpen(null);};sIn.addEventListener("focus",sOpen);sIn.addEventListener("click",sOpen);
-const tick=()=>{$("#count").innerHTML=countdown();};tick();setInterval(tick,30000);
+$("#count").innerHTML=countdown();
+const tick=()=>{if(document.body.classList.contains("no-cd"))return;const t=cdText();document.querySelectorAll(".js-cd").forEach(e=>{if(e.textContent!==t)e.textContent=t;});};
+setInterval(tick,1000);
+// hide or show the countdown everywhere (header, Today hero, focus bar); remembered on this device
+const cdSet=off=>{document.body.classList.toggle("no-cd",off);const b=$("#cdtog");b.setAttribute("aria-pressed",String(off));b.innerHTML=off?'<span aria-hidden="true">⏱</span> Show<span class="cd-wide"> countdown</span>':'<span aria-hidden="true">✕</span> Hide';b.title=off?"Show the countdown to the final":"Hide the countdown";if(!off)tick();};
+cdSet(!!store.get("hideCd",false));$("#cdtog").addEventListener("click",()=>{const off=!document.body.classList.contains("no-cd");store.set("hideCd",off);cdSet(off);});
 const ch0=/^#cram=([\w-]+)$/.exec(location.hash);
 if(ch0)go("cram",ch0[1]);else go(V[tab]&&tab!=="search"?tab:"today");
 })();

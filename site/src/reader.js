@@ -528,37 +528,42 @@ const RB_SKIP=".tb-mn,.wi,.gt,button,.tb-sec-end,.tb-ch-tools,svg,.hl-ui,.tb-pag
 const RB_WPM=200; // starting pace: careful study reading of legal text
 // ---- your own pace: learned from the time you actually spend moving through new text ----
 // Counts a second only when the tab is visible, the Reviewer is open, and you've scrolled, typed, tapped or moved the
-// mouse in the last 90 seconds. Progress is the furthest point you've reached in the chapter, so re-reading costs time
-// but earns no words, and big jumps (links, fast skims past 20 words a second) are skipped entirely.
+// mouse in the last 2 minutes. Progress is the furthest point you've reached in the chapter, so re-reading costs time
+// but earns no words. Most people read a screen or a paragraph, then scroll it away in one go: that scroll is credited
+// to the seconds spent reading before it. Only a move faster than anyone reads (a link, a fast skim) is thrown out,
+// together with the time before it.
 const PACE_MIN=80,PACE_MAX=500;
-let pace=(()=>{const o=store.get("pace",null);return o&&typeof o.wpm==="number"?o:{wpm:RB_WPM,sec:0};})();
+let pace=(()=>{const o=store.get("pace",null);return o&&o.v===2&&typeof o.wpm==="number"?o:{wpm:RB_WPM,sec:0,v:2};})(); // v2: paces learned before the scroll-credit fix are dropped
 const rbWpm=()=>Math.round(Math.min(PACE_MAX,Math.max(PACE_MIN,pace.wpm)));
 const paceLearned=()=>pace.sec>=120;
-let paceAct=Date.now(),paceHW=null,paceBuf={t:0,w:0};
+let paceAct=Date.now(),paceHW=null,paceBuf={t:0,w:0},paceDw=0;
 ["scroll","pointermove","pointerdown","keydown","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{paceAct=Date.now();},{passive:true}));
 function rbPos(){if(!rbS)return 0;const hd=$(".cd-top"),line=(hd?hd.getBoundingClientRect().bottom:0)+innerHeight*.15;let pos=0;
   for(const p of rbS.parts){const r=p.el.getBoundingClientRect();if(!r.height||r.top>=line)continue;pos+=r.bottom<=line?p.w:p.w*(line-r.top)/r.height;}return pos;}
 setInterval(()=>{
-  if(rb.hidden||!rbS||document.visibilityState!=="visible"||Date.now()-paceAct>90000)return;
-  const pos=rbPos();if(paceHW===null||paceHW.art!==rbS.art){paceHW={art:rbS.art,w:pos};return;}
-  const d=pos-paceHW.w;if(d>20){paceHW.w=pos;return;} // a jump or a skim: neither the time nor the words count
-  if(d>0)paceHW.w=pos;paceBuf.t++;paceBuf.w+=Math.max(0,d);
-  if(paceBuf.t>=60&&paceBuf.w>=60){const rate=Math.min(PACE_MAX,Math.max(PACE_MIN,paceBuf.w/(paceBuf.t/60)));
-    const k=pace.sec<300?.35:.2;pace={wpm:pace.wpm*(1-k)+rate*k,sec:pace.sec+paceBuf.t};store.set("pace",pace);paceBuf={t:0,w:0};rbTick();}
-  else if(paceBuf.t>=240)paceBuf={t:0,w:0}; // four minutes with almost no new text: you were thinking, not reading
+  if(rb.hidden||!rbS||document.visibilityState!=="visible"||Date.now()-paceAct>120000)return;
+  const pos=rbPos();if(paceHW===null||paceHW.art!==rbS.art){paceHW={art:rbS.art,w:pos};paceDw=0;return;}
+  const d=pos-paceHW.w;paceBuf.t++;paceDw++;
+  if(d>0){paceHW.w=pos;
+    if(d<=paceDw*PACE_MAX/60+30){paceBuf.w+=d;paceDw=0;} // read, then scrolled: the words belong to the seconds before
+    else{paceBuf.t=Math.max(0,paceBuf.t-paceDw);paceDw=0;return;}} // a jump or a skim: drop it and the time before it
+  if(paceDw>=180){paceBuf.t=Math.max(0,paceBuf.t-paceDw);paceDw=0;} // three minutes without new text: thinking, not reading
+  if(paceBuf.t>=60&&paceBuf.w>=60&&paceDw===0){const rate=Math.min(PACE_MAX,Math.max(PACE_MIN,paceBuf.w/(paceBuf.t/60)));
+    const k=pace.sec<300?.4:.2;pace={wpm:pace.wpm*(1-k)+rate*k,sec:pace.sec+paceBuf.t,v:2};store.set("pace",pace);paceBuf={t:0,w:0};rbTick();}
 },1000);
 function rbPopDraw(){const p=$(".rb-pop",rb),L=paceLearned();
   p.innerHTML=`<b>${L?"Your reading pace":"Learning your pace…"}</b><p>${L?`About <b>${rbWpm()}</b> words a minute, learned from ${Math.round(pace.sec/60)} min of your reading.`:`Using ${RB_WPM} words a minute until it has watched about 2 minutes of your reading${pace.sec?` (${Math.round(pace.sec/60*10)/10} min so far)`:""}.`} It keeps adjusting as you read. Skims, jumps, and time away don't count.</p>${pace.sec?`<button class="cd-btn sm ghost" type="button" data-pacereset>Reset to ${RB_WPM} words a minute</button>`:""}`;}
 rb.addEventListener("click",e=>{
-  if(e.target.closest("[data-pacereset]")){pace={wpm:RB_WPM,sec:0};store.set("pace",pace);paceBuf={t:0,w:0};rbPopDraw();rbTick();toast("Reading pace reset");return;}
+  if(e.target.closest("[data-pacereset]")){pace={wpm:RB_WPM,sec:0,v:2};store.set("pace",pace);paceBuf={t:0,w:0};rbPopDraw();rbTick();toast("Reading pace reset");return;}
   if(e.target.closest(".rb-t")){const p=$(".rb-pop",rb),open=p.hidden;p.hidden=!open;$(".rb-t",rb).setAttribute("aria-expanded",String(open));if(open)rbPopDraw();}});
 document.addEventListener("pointerdown",e=>{const p=$(".rb-pop",rb);if(!p.hidden&&!rb.contains(e.target)){p.hidden=true;$(".rb-t",rb).setAttribute("aria-expanded","false");}});
 document.addEventListener("keydown",e=>{const p=$(".rb-pop",rb);if(e.key==="Escape"&&!p.hidden){p.hidden=true;$(".rb-t",rb).setAttribute("aria-expanded","false");}});
-function rbWords(el){let n=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest(RB_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let t;while((t=w.nextNode())){const x=t.data.match(/\S+/g);if(x)n+=x.length;}return n;}
+function rbWords(el){let n=0;const vis=new Map(),seen=e=>{if(!vis.has(e))vis.set(e,e.getClientRects().length>0);return vis.get(e);};const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest(RB_SKIP)||!seen(t.parentElement)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let t;while((t=w.nextNode())){const x=t.data.match(/\S+/g);if(x)n+=x.length;}return n;}
 function rbInit(m){const art=$("article.tb",m);if(!art){rbS=null;return;}
   const parts=[$("header.tb-ch",art),...$$(".tb-sec",art)].filter(Boolean).map(el=>({el,id:el.dataset.sec||null,w:rbWords(el)}));
   rbS={art,parts,tot:parts.reduce((a,p)=>a+p.w,0)};
-  if(rbRO)rbRO.disconnect();if("ResizeObserver" in window){rbRO=new ResizeObserver(rbTick);rbRO.observe(art);}}
+  if(rbRO)rbRO.disconnect();if("ResizeObserver" in window){rbRO=new ResizeObserver(()=>{rbTick();clearTimeout(rbRc);rbRc=setTimeout(rbRecount,400);});rbRO.observe(art);}}
+let rbRc=0;function rbRecount(){if(!rbS||!document.contains(rbS.art))return;let ch=false;for(const p of rbS.parts){const w=rbWords(p.el);if(w!==p.w){p.w=w;ch=true;}}if(ch){rbS.tot=rbS.parts.reduce((a,p)=>a+p.w,0);paceHW=null;rbTick();}}
 function rbSync(){const on=tab==="review"&&!!rbS&&document.contains(rbS.art);rb.hidden=!on;if(!on)$(".rb-pop",rb).hidden=true;if(on)rbTick();}
 function rbTick(){cancelAnimationFrame(rbRaf);rbRaf=requestAnimationFrame(rbCalc);}
 function rbCalc(){if(!rbS||rb.hidden)return;const hd=$(".cd-top"),line=(hd?hd.getBoundingClientRect().bottom:0)+innerHeight*.15;
