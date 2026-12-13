@@ -113,7 +113,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-qa]");if(!a)return;const k=a.dataset.qa;
   if(k==="next")qzNext();
   if(k==="back"&&QR.i>0){QR.i--;go("quiz");}
-  if(k==="end"){if(!Object.keys(QR.ans).length||confirm("End the quiz and see your results?"))endQuiz();}
+  if(k==="end"){if(!Object.keys(QR.ans).length)endQuiz();else ask("End the quiz and see your results?","End quiz",endQuiz,"Keep going");}
   if(k==="exit")exitQuiz();
   if(k==="retake")startQuiz(qzShuffle(QR.ids),QR.after);
   if(k==="retake-miss")startQuiz(qzShuffle(QR.ids.filter(id=>QR.ans[id]!==QZ_BY[id].k)),QR.after);

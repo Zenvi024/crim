@@ -340,7 +340,14 @@ V.review=(m,arg)=>{
 
 // ---------- DRILL ENGINE ----------
 let D=null;
-function drill(ids,title,back,pool){if(!ids.length){alert("No cards match that filter.");return;}D={q:ids.slice(),i:0,flipped:false,hist:[],title,back:back||tab,requeued:new Set(),pool:pool||ids.slice()};document.body.classList.add("focus");renderDrill();}
+// in-page confirm: the artifact sandbox blocks the browser's confirm() and alert()
+function ask(msg,yes,onYes,no){const bg=document.createElement("div");bg.className="ask-bg";
+ bg.innerHTML=`<div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="ask-m"><p id="ask-m">${esc(msg)}</p><div class="ask-r">${no===null?"":`<button type="button" class="cd-btn ghost" data-ask="0">${esc(no||"Cancel")}</button>`}<button type="button" class="cd-btn pri" data-ask="1">${esc(yes)}</button></div></div>`;
+ const prev=document.activeElement,close=ok=>{document.removeEventListener("keydown",key,true);bg.remove();if(prev&&prev.focus)prev.focus();if(ok&&onYes)onYes();};
+ const key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(false);}};
+ bg.addEventListener("click",e=>{const b=e.target.closest("[data-ask]");if(b)close(b.dataset.ask==="1");else if(e.target===bg)close(false);});
+ document.addEventListener("keydown",key,true);document.body.appendChild(bg);bg.querySelector('[data-ask="1"]').focus();}
+function drill(ids,title,back,pool){if(!ids.length){ask("No cards match that filter.","OK",null,null);return;}D={q:ids.slice(),i:0,flipped:false,hist:[],title,back:back||tab,requeued:new Set(),pool:pool||ids.slice()};document.body.classList.add("focus");renderDrill();}
 function exitDrill(){document.body.classList.remove("focus");const b=D&&D.back;D=null;go(b||"today");}
 function cardFront(c){
   if(c.deck==="codal"){let bi=0;const para=c.ar.p[c.pi].replace(/\[\[(.+?)\]\]/g,(m,x)=>{const r=bi===c.bi?'<span class="dr-blank">?</span>':x;bi++;return r;});return `<div class="dr-kind mono">Codal · Art. ${c.art} · ${esc(c.ar.t)}</div><div class="dr-front tb-codal" style="margin-top:12px">${para}</div>`;}

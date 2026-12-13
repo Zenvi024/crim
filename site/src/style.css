@@ -1095,3 +1095,10 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 @media (prefers-reduced-motion:reduce){.tp-ray,.tp-svg.thud .tp-chip{animation:none!important}}
 @media (max-width:640px){.tp-lbl{font-size:8px;letter-spacing:.12em}}
 .tp-yes{transition:opacity .2s,transform .75s}.tp-no,.tp-mit{transition:opacity .35s .2s,transform .75s}
+/* in-page confirm dialog */
+.ask-bg{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#000 38%,transparent);animation:askIn .15s ease-out}
+.ask{width:min(360px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:askUp .2s cubic-bezier(.3,1.3,.5,1)}
+.ask p{margin:0 0 14px;font-size:1rem;line-height:1.45}
+.ask-r{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@keyframes askIn{from{opacity:0}}@keyframes askUp{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.ask-bg,.ask{animation:none}}

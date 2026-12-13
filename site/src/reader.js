@@ -617,7 +617,7 @@ V.notes=m=>{
     const rn=e.target.closest("[data-ren]");if(rn){const box=$(".nt-names",m);box.hidden=!box.hidden;rn.setAttribute("aria-expanded",String(!box.hidden));if(!box.hidden)$("input",box).focus();return;}
     const a=e.target.closest("[data-nt]");if(a){const[k,id]=a.dataset.nt.split(":");const h=HL[id];if(!h)return;
       if(k==="open"){const o=zOf(h.sec);return o&&o.z?go("review",{ch:o.t.k,hl:id}):openSec(h.sec,id);}
-      if(k==="del"){if(confirm("Delete this highlight and its note?")){delete HL[id];saveHL();draw();}return;}
+      if(k==="del"){ask("Delete this highlight and its note?","Delete",()=>{Reflect.deleteProperty(HL,id);saveHL();draw();});return;}
       if(k==="edit"){const it=a.closest(".nt-item");if($("textarea",it))return;const ta=document.createElement("textarea");ta.className="cd-in";ta.rows=3;ta.value=h.note||"";ta.placeholder="Your note…";it.insertBefore(ta,$(".nt-f",it));ta.focus();ta.oninput=()=>{h.note=ta.value.trim();saveHL();};a.textContent="Done";a.dataset.nt="done:"+id;return;}
       if(k==="done"){draw();return;}}
     const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk,data=backup();

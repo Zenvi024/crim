@@ -1105,6 +1105,13 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 @media (prefers-reduced-motion:reduce){.tp-ray,.tp-svg.thud .tp-chip{animation:none!important}}
 @media (max-width:640px){.tp-lbl{font-size:8px;letter-spacing:.12em}}
 .tp-yes{transition:opacity .2s,transform .75s}.tp-no,.tp-mit{transition:opacity .35s .2s,transform .75s}
+/* in-page confirm dialog */
+.ask-bg{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#000 38%,transparent);animation:askIn .15s ease-out}
+.ask{width:min(360px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:askUp .2s cubic-bezier(.3,1.3,.5,1)}
+.ask p{margin:0 0 14px;font-size:1rem;line-height:1.45}
+.ask-r{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@keyframes askIn{from{opacity:0}}@keyframes askUp{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.ask-bg,.ask{animation:none}}
 </style>
 </head>
 <body>
@@ -8198,7 +8205,14 @@ V.review=(m,arg)=>{
 
 // ---------- DRILL ENGINE ----------
 let D=null;
-function drill(ids,title,back,pool){if(!ids.length){alert("No cards match that filter.");return;}D={q:ids.slice(),i:0,flipped:false,hist:[],title,back:back||tab,requeued:new Set(),pool:pool||ids.slice()};document.body.classList.add("focus");renderDrill();}
+// in-page confirm: the artifact sandbox blocks the browser's confirm() and alert()
+function ask(msg,yes,onYes,no){const bg=document.createElement("div");bg.className="ask-bg";
+ bg.innerHTML=`<div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="ask-m"><p id="ask-m">${esc(msg)}</p><div class="ask-r">${no===null?"":`<button type="button" class="cd-btn ghost" data-ask="0">${esc(no||"Cancel")}</button>`}<button type="button" class="cd-btn pri" data-ask="1">${esc(yes)}</button></div></div>`;
+ const prev=document.activeElement,close=ok=>{document.removeEventListener("keydown",key,true);bg.remove();if(prev&&prev.focus)prev.focus();if(ok&&onYes)onYes();};
+ const key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(false);}};
+ bg.addEventListener("click",e=>{const b=e.target.closest("[data-ask]");if(b)close(b.dataset.ask==="1");else if(e.target===bg)close(false);});
+ document.addEventListener("keydown",key,true);document.body.appendChild(bg);bg.querySelector('[data-ask="1"]').focus();}
+function drill(ids,title,back,pool){if(!ids.length){ask("No cards match that filter.","OK",null,null);return;}D={q:ids.slice(),i:0,flipped:false,hist:[],title,back:back||tab,requeued:new Set(),pool:pool||ids.slice()};document.body.classList.add("focus");renderDrill();}
 function exitDrill(){document.body.classList.remove("focus");const b=D&&D.back;D=null;go(b||"today");}
 function cardFront(c){
   if(c.deck==="codal"){let bi=0;const para=c.ar.p[c.pi].replace(/\[\[(.+?)\]\]/g,(m,x)=>{const r=bi===c.bi?'<span class="dr-blank">?</span>':x;bi++;return r;});return `<div class="dr-kind mono">Codal · Art. ${c.art} · ${esc(c.ar.t)}</div><div class="dr-front tb-codal" style="margin-top:12px">${para}</div>`;}
@@ -8961,7 +8975,7 @@ V.notes=m=>{
     const rn=e.target.closest("[data-ren]");if(rn){const box=$(".nt-names",m);box.hidden=!box.hidden;rn.setAttribute("aria-expanded",String(!box.hidden));if(!box.hidden)$("input",box).focus();return;}
     const a=e.target.closest("[data-nt]");if(a){const[k,id]=a.dataset.nt.split(":");const h=HL[id];if(!h)return;
       if(k==="open"){const o=zOf(h.sec);return o&&o.z?go("review",{ch:o.t.k,hl:id}):openSec(h.sec,id);}
-      if(k==="del"){if(confirm("Delete this highlight and its note?")){delete HL[id];saveHL();draw();}return;}
+      if(k==="del"){ask("Delete this highlight and its note?","Delete",()=>{Reflect.deleteProperty(HL,id);saveHL();draw();});return;}
       if(k==="edit"){const it=a.closest(".nt-item");if($("textarea",it))return;const ta=document.createElement("textarea");ta.className="cd-in";ta.rows=3;ta.value=h.note||"";ta.placeholder="Your note…";it.insertBefore(ta,$(".nt-f",it));ta.focus();ta.oninput=()=>{h.note=ta.value.trim();saveHL();};a.textContent="Done";a.dataset.nt="done:"+id;return;}
       if(k==="done"){draw();return;}}
     const b=e.target.closest("[data-bk]");if(!b)return;const k=b.dataset.bk,data=backup();
@@ -9399,7 +9413,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-qa]");if(!a)return;const k=a.dataset.qa;
   if(k==="next")qzNext();
   if(k==="back"&&QR.i>0){QR.i--;go("quiz");}
-  if(k==="end"){if(!Object.keys(QR.ans).length||confirm("End the quiz and see your results?"))endQuiz();}
+  if(k==="end"){if(!Object.keys(QR.ans).length)endQuiz();else ask("End the quiz and see your results?","End quiz",endQuiz,"Keep going");}
   if(k==="exit")exitQuiz();
   if(k==="retake")startQuiz(qzShuffle(QR.ids),QR.after);
   if(k==="retake-miss")startQuiz(qzShuffle(QR.ids.filter(id=>QR.ans[id]!==QZ_BY[id].k)),QR.after);
