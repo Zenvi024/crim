@@ -396,21 +396,8 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "){e.preventDefault();flip();}else if(/^[1-4]$/.test(e.key))doGrade(+e.key);else if(e.key==="ArrowLeft")undo();else if(e.key==="b"||e.key==="B")bury();else if(e.key==="Escape"){if($(".md-bg"))$$(".md-bg").forEach(x=>x.remove());else exitDrill();}
 });
 
-// ---------- CASES ----------
-V.cases=m=>{
-  const sel=store.get("caseSel",{view:"browse",dir:"mix",topics:[],q:""});const tps=["a2","a3","a4a","a4b","a6","a11","a12","a13","a14","a15","a16","cx","apen","cicl","death","prob","a89","a100"].filter(t=>TOPIC[t]&&CASES.some(c=>c.t===t));
-  const filtered=()=>CASES.filter(c=>(!sel.topics.length||sel.topics.includes(c.t))&&(!sel.q||strip(c.n+" "+c.h+" "+((window.PICS&&PICS[c.id]||[])[1]||"")+" "+c.f+" "+c.d+" "+c.r).toLowerCase().includes(sel.q.toLowerCase())));
-  function draw(){const L=filtered();
-    m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Cases <span class="cd-muted" style="font-size:1rem">${CASES.length}</span></h2><div>${[["browse","Browse"],["drill","Drill"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div></div>
-    <div style="margin-top:8px"><button class="cd-chip ${!sel.topics.length?"on":""}" data-tp="">All</button>${tps.map(t=>`<button class="cd-chip ${sel.topics.includes(t)?"on":""}" data-tp="${t}">${esc(TOPIC_NAME[t].split(" · ")[0])}</button>`).join("")}</div>
-    ${sel.view==="drill"?`<div style="margin-top:6px"><span class="cd-muted">Direction: </span>${Object.entries(DIRS).concat([["mix","Mixed"]]).map(([k,l])=>`<button class="cd-chip ${sel.dir===k?"on":""}" data-dir="${k}">${l}</button>`).join("")}</div><p class="cd-muted" style="font-size:.9rem">“Facts → ruling & why” is the crim mode: say who won, which element was met or failed, and the fact that decided it.</p><button class="cd-btn pri" id="go">▶ Start (${Math.min(20,L.length)} cases)</button>${(()=>{const nb=L.flatMap(c=>Object.keys(DIRS).map(d=>`k-${c.id}-${d}`)).filter(i=>buried[i]).length;return nb?` <span class="cd-muted">${nb} buried card${nb>1?"s":""} <button class="cd-btn sm" id="unb">Restore</button></span>`:"";})()}`:`<input class="cd-in" id="q" placeholder="Filter by name, hook, fact…" value="${esc(sel.q)}" style="margin-top:8px">`}</div>
-    ${sel.view==="browse"?`<div class="cs-list">${L.map(c=>`<div class="cd-card cs-item hc-${c.hc}" data-case="${c.id}"><span class="nm">${esc(c.n)}</span>${hook(c)}<div class="cd-muted" style="font-size:.85rem">${esc(c.c)} · ${esc(TOPIC_NAME[c.t])} · ${esc(c.g)}</div>${picHook(c.id,"sm")}<div style="margin-top:4px">${c.d}</div></div>`).join("")}</div>`:""}`;
-    m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){sel.view=v.dataset.view;store.set("caseSel",sel);draw();return;}const tp=e.target.closest("[data-tp]");if(tp){const t=tp.dataset.tp;sel.topics=!t?[]:(sel.topics.includes(t)?sel.topics.filter(x=>x!==t):sel.topics.concat(t));store.set("caseSel",sel);draw();return;}const dr=e.target.closest("[data-dir]");if(dr){sel.dir=dr.dataset.dir;store.set("caseSel",sel);draw();return;}
-      if(e.target.id==="unb"){filtered().forEach(c=>Object.keys(DIRS).forEach(d=>delete buried[`k-${c.id}-${d}`]));save();draw();return;}
-      if(e.target.id==="go"){const cs=filtered();let ids;if(sel.dir==="mix"){const ks=Object.keys(DIRS);ids=cs.map(c=>{const pref=ks.map(d=>`k-${c.id}-${d}`);const due=pref.filter(isDue);return due[0]||pref[Math.floor(Math.random()*ks.length)];});}else ids=cs.map(c=>`k-${c.id}-${sel.dir}`);drill(buildRound(ids,20),"Cases · "+(sel.dir==="mix"?"Mixed":DIRS[sel.dir]),"cases",ids);}};
-    const q=$("#q",m);if(q)q.oninput=()=>{sel.q=q.value;store.set("caseSel",sel);const pos=q.selectionStart;draw();const q2=$("#q",m);q2.focus();q2.setSelectionRange(pos,pos);};}
-  draw();
-};
+// ---------- CASES (src/cases.js) ----------
+/*CASES*/
 
 // ---------- SAMPLEX ----------
 let timer=null;

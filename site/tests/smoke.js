@@ -23,12 +23,12 @@ for(const [w,h] of [[400,860],[1280,900]]) for(const scheme of ['light','dark'])
   if(w===400&&scheme==='light')await p.screenshot({path:`${OUT}/codal-${w}.png`});
   await p.keyboard.press('1');await p.waitForSelector('#flip');await p.keyboard.press('ArrowLeft');await p.waitForSelector('.dr-grades');
   await p.keyboard.press('3');await p.keyboard.press('Escape');await p.waitForSelector('.cd-tabs');
-  // cases drill fr
-  await p.click('[data-tab=cases]');await p.click('[data-view=drill]');await p.click('[data-dir=fr]');await p.click('#go');await p.waitForSelector('.dr-card');
-  await p.click('#flip');await p.waitForSelector('.dr-ans');const txt=await p.textContent('.dr-ans');if(!/Why:/.test(txt))errs.push('fr back missing why');
-  if(w===1280&&scheme==='light')await p.screenshot({path:`${OUT}/case-fr-${w}.png`});
-  await p.click('[data-g="4"]');await p.click('#exit');
-  await p.click('[data-tab=cases]');await p.click('[data-view=browse]');await over('browse');
+  // cases: Facts -> ruling & why game, then the browse grid
+  await p.click('[data-tab=cases]');await p.click('[data-mode=fr]');await p.click('[data-go]');await p.waitForSelector('.cs-run textarea');
+  await p.fill('.cs-run textarea','Guilty');await p.click('[data-check]');await p.waitForSelector('.cs-ans');const txt=await p.textContent('.cs-ans');if(!/Why\./.test(txt))errs.push('fr check missing why');
+  if(w===1280&&scheme==='light')await p.screenshot({path:`${OUT}/case-fr-${w}.png`});await over('cases-fr');
+  await p.click('[data-g="3"]');await p.waitForTimeout(400);await p.keyboard.press('Escape');await p.click('.ask [data-ask="1"]');await p.click('[data-home]');
+  await p.waitForSelector('.cs-tile');await over('browse');
   // samplex
   await p.click('[data-tab=samplex]');await p.click('[data-rev]');await p.waitForSelector('.sx-a:not([hidden])');await over('samplex');
   await p.click('[data-view=mcq]');await p.click('.mc-ch');await p.waitForSelector('.mc-why:not([hidden])');
