@@ -969,39 +969,71 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 /* ── Temple of a voluntary act (Art. 12) ── */
 .tp{--tp-ink:var(--ink2);--tp-stone:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .tp-svg{display:block;width:100%;max-width:620px;margin:0 auto;overflow:visible}
-.tp-svg *{transition:transform .7s cubic-bezier(.5,-.3,.4,1.4),opacity .5s}
+.tp-pc,.tp-roof,.tp-half,.tp-col,.tp-crack,.tp-rt,.tp-ped{transition:transform .75s cubic-bezier(.55,-.25,.35,1.3),opacity .45s,fill .4s}
 .tp-ped,.tp-arch,.tp-step,.tp-c{fill:var(--tp-stone);stroke:var(--tp-ink);stroke-width:2;stroke-linejoin:round}
 .tp-rt{font:800 17px "Libre Franklin",sans-serif;letter-spacing:.14em;text-anchor:middle;fill:var(--ink)}
+.tp-no{opacity:0;fill:var(--red)}.tp-mit{opacity:0;fill:var(--gold);font-size:15px}
 .tp-at{font:italic 13px var(--serif,Georgia,serif);text-anchor:middle;fill:var(--mute)}
-.tp-no{opacity:0;fill:var(--red)}
 .tp-s{stroke:var(--tp-ink);stroke-width:2}.tp-f{stroke:var(--tp-ink);stroke-width:1.2;opacity:.35}
 .tp-blue .tp-s{fill:var(--blue-s)}.tp-gold .tp-s{fill:var(--gold-s)}.tp-red .tp-s{fill:var(--red-s)}
 .tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.tp-col,.tp-roof,.tp-half{transform-box:fill-box}
-.tp-col[data-col="0"]{transform-origin:0% 100%}.tp-col[data-col="1"]{transform-origin:50% 100%}.tp-col[data-col="2"]{transform-origin:100% 100%}
-.tp-col.down{opacity:.55}.tp-col.down .tp-crack{opacity:1}
-.tp-col.down[data-col="0"]{transform:rotate(-26deg)}.tp-col.down[data-col="1"]{transform:scaleY(.32)}.tp-col.down[data-col="2"]{transform:rotate(26deg)}
+.tp-pc,.tp-col,.tp-roof,.tp-half,.tp-dust circle{transform-box:fill-box;transform-origin:50% 50%}
+/* a knocked-out column breaks into its drums, which tumble outward (left and right) or straight down (middle) */
+.tp-col[data-col="0"]{--dir:-1}.tp-col[data-col="2"]{--dir:1}
+.tp-col.down .tp-cap{transform:translate(calc(var(--dir)*72px),118px) rotate(calc(var(--dir)*104deg))}
+.tp-col.down .tp-d1{transform:translate(calc(var(--dir)*52px),88px) rotate(calc(var(--dir)*84deg));transition-delay:.04s}
+.tp-col.down .tp-d2{transform:translate(calc(var(--dir)*38px),50px) rotate(calc(var(--dir)*38deg));transition-delay:.08s}
+.tp-col.down .tp-d3{transform:translate(calc(var(--dir)*12px),8px) rotate(calc(var(--dir)*10deg));transition-delay:.12s}
+.tp-col.down[data-col="1"] .tp-cap{transform:translate(-50px,118px) rotate(-16deg)}
+.tp-col.down[data-col="1"] .tp-d1{transform:translate(46px,90px) rotate(78deg)}
+.tp-col.down[data-col="1"] .tp-d2{transform:translate(-14px,52px) rotate(-9deg)}
+.tp-col.down[data-col="1"] .tp-d3{transform:translate(4px,8px) rotate(4deg)}
+.tp-col.down .tp-pc{opacity:.6}
+/* the roof falls toward the gap; over the middle it cracks in two */
 .tp[data-fall="0"] .tp-roof{transform-origin:100% 100%;transform:rotate(-12deg)}
 .tp[data-fall="2"] .tp-roof{transform-origin:0% 100%;transform:rotate(12deg)}
 .tp-l{transform-origin:0% 100%}.tp-r{transform-origin:100% 100%}
-.tp[data-fall="1"] .tp-l{transform:rotate(11deg)}.tp[data-fall="1"] .tp-r{transform:rotate(-11deg)}
+.tp[data-fall="1"] .tp-l{transform:rotate(20deg)}.tp[data-fall="1"] .tp-r{transform:rotate(-20deg)}
 .tp:not([data-fall=""]) .tp-yes{opacity:0}.tp:not([data-fall=""]) .tp-no{opacity:1}
 .tp:not([data-fall=""]) .tp-ped{fill:var(--red-s)}
+/* only some requisites: the column cracks and leans, the roof holds, and the label turns to "mitigated" */
+.tp[data-crack="0"] .tp-col[data-col="0"],.tp[data-crack="1"] .tp-col[data-col="1"],.tp[data-crack="2"] .tp-col[data-col="2"]{transform-origin:50% 100%;transform:rotate(calc(var(--dir,0)*3deg))}
+.tp[data-crack="0"] [data-col="0"] .tp-crack,.tp[data-crack="1"] [data-col="1"] .tp-crack,.tp[data-crack="2"] [data-col="2"] .tp-crack{opacity:1;stroke:var(--gold)}
+.tp:not([data-crack=""]) .tp-yes{opacity:0}.tp:not([data-crack=""]) .tp-mit{opacity:1}.tp:not([data-crack=""]) .tp-ped{fill:var(--gold-s)}
+/* impact: a short shake and a puff of dust where the roof lands */
+.tp-dust circle{fill:color-mix(in srgb,var(--ink) 18%,transparent);opacity:0}
+.tp-svg.thud .tp-world{animation:tpThud .38s ease-out}
+.tp-svg.thud .tp-dust circle{animation:tpDust .9s ease-out calc(var(--n)*30ms) both}
+.tp[data-fall=""] .tp-dust,.tp[data-fall="0"] .tp-dust:not([data-dust="0"]),.tp[data-fall="1"] .tp-dust:not([data-dust="1"]),.tp[data-fall="2"] .tp-dust:not([data-dust="2"]){display:none}
+@keyframes tpThud{20%{transform:translate(-3px,2px)}45%{transform:translate(3px,-1px)}70%{transform:translate(-1px,1px)}}
+@keyframes tpDust{0%{opacity:.75;transform:scale(.3)}100%{opacity:0;transform:scale(1.9) translateY(-6px)}}
+/* hover a circumstance: its pillar wobbles, so you can see which one it hits */
+@media (hover:hover){
+ .tp:has([data-ko^="0:"]:hover) .tp-col[data-col="0"]:not(.down),.tp:has([data-ko^="1:"]:hover) .tp-col[data-col="1"]:not(.down),.tp:has([data-ko^="2:"]:hover) .tp-col[data-col="2"]:not(.down){animation:tpWob .5s ease-in-out}
+ .tp:has([data-ko^="0:"]:hover) [data-col="0"] .tp-s,.tp:has([data-ko^="1:"]:hover) [data-col="1"] .tp-s,.tp:has([data-ko^="2:"]:hover) [data-col="2"] .tp-s{stroke-width:3}}
+.tp-col{transform-origin:50% 100%}
+@keyframes tpWob{25%{transform:rotate(-2.5deg)}60%{transform:rotate(2deg)}85%{transform:rotate(-.8deg)}}
 .tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:8px auto 0;text-align:center}
 .tp-n{font:700 1rem/1.2 Spectral,serif;color:var(--ink)}
 .tp-ko{font:600 .62rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:3px 0 6px}
-.tp-b{display:block;width:100%;margin:0 0 6px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:500 .8rem/1.3 "Libre Franklin",sans-serif;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+.tp-b{display:block;width:100%;margin:0 0 6px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:500 .8rem/1.3 "Libre Franklin",sans-serif;cursor:pointer;transition:transform .12s,background .15s,border-color .15s,box-shadow .15s}
 .tp-b b{font-family:"IBM Plex Mono",monospace;font-size:.72rem;margin-right:2px}
-.tp-b:hover{transform:translateY(-1px)}
+.tp-b:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.tp-b:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .tp-blue .tp-b:hover,.tp-blue .tp-b.on{background:var(--blue-s);border-color:var(--blue)}
 .tp-gold .tp-b:hover,.tp-gold .tp-b.on{background:var(--gold-s);border-color:var(--gold)}
 .tp-red .tp-b:hover,.tp-red .tp-b.on{background:var(--red-s);border-color:var(--red)}
 .tp-b.on{font-weight:700;color:var(--ink)}
+.tp-mode{display:flex;justify-content:center;gap:0;margin:10px auto 0;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.tp-mode[hidden]{display:none}
+.tp-mode button{border:0;background:none;border-radius:999px;padding:5px 14px;font:600 .78rem "Libre Franklin",sans-serif;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
+.tp-mode button[aria-pressed="true"][data-mode="full"]{background:var(--red-s);color:var(--red)}
+.tp-mode button[aria-pressed="true"][data-mode="part"]{background:var(--gold-s);color:var(--gold)}
 .tp-out{max-width:640px;margin:8px auto 0;font-size:.86rem}
+.tp[data-mode="part"] .tp-out{background:color-mix(in srgb,var(--gold-s) 50%,var(--card))}
 .tp-foot{text-align:center;margin-top:8px}.tp-foot [hidden]{display:none}
-.tp-col.down,.tp:not([data-fall=""]) .tp-roof{animation:none}
-@media (prefers-reduced-motion:reduce){.tp-svg *{transition:none}}
-@media (max-width:640px){.tp-grid{gap:5px}.tp-n{font-size:.85rem}.tp-b{font-size:.7rem;padding:5px 4px}.tp-b b{display:block;font-size:.64rem}}
+@media (prefers-reduced-motion:reduce){.tp-pc,.tp-roof,.tp-half,.tp-col,.tp-crack,.tp-rt,.tp-ped{transition:none}.tp-svg.thud .tp-world,.tp-svg.thud .tp-dust circle,.tp-col{animation:none!important}}
+@media (max-width:640px){.tp-grid{gap:5px}.tp-n{font-size:.85rem}.tp-b{font-size:.7rem;padding:5px 4px}.tp-b b{display:block;font-size:.64rem}.tp-mode button{padding:5px 10px;font-size:.72rem}}
 </style>
 </head>
 <body>
@@ -7111,37 +7143,56 @@ const scale=o=>`<div class="sb">${o.rows.map(r=>{const L=pct(r.a,o.max),W=Math.m
 const V={};
 
 // ---------- Chapter 14 · Art. 12 ----------
+// The temple of a voluntary act. Each exempting circumstance: [code, name, why it exempts, civil liability (Art. 101), if only some requisites are present]
+const TEMPLE=[["Freedom","blue",[
+   ["12(5)","Irresistible force","He was a mere instrument of a physical force he could not resist.","it stays, and the person who used the force answers first (Art. 101)","If the force was not truly irresistible, he is liable, but the incomplete exemption is mitigating (Art. 13(1))."],
+   ["12(6)","Uncontrollable fear","He acted under the threat of an equal or greater injury.","it stays, and the person who caused the fear answers first (Art. 101)","If the fear was not uncontrollable, or the threatened injury was lesser, he is liable, but it is mitigating (Art. 13(1))."]]],
+  ["Intelligence","gold",[
+   ["12(1)","Insanity, imbecility","He could not tell right from wrong.","it stays, and those with legal custody answer, or else his own property (Art. 101)","An illness that only diminished his will-power, without depriving him of consciousness of his acts, is mitigating (Art. 13(9))."],
+   ["12(2)–(3)","Minority (RA 9344)","He is 15 or under, or over 15 and under 18 but acted without discernment.","it stays (RA 9344, Sec. 6; Art. 101)","Over 15 and under 18 and acting with discernment, he is liable, but minority is a privileged mitigating circumstance (Art. 68), and the sentence is suspended under RA 9344."]]],
+  ["Intent <small>or</small> negligence","red",[
+   ["12(4)","Accident","A lawful act, done with due care, caused injury by mere accident: neither intent nor fault.","none, since Art. 101 leaves out ¶4","If not all the conditions of ¶4 are present, he is liable, but Art. 67 imposes a reduced penalty."],
+   ["12(7)","Lawful or insuperable cause","He failed to do what the law required because a lawful or insuperable cause prevented him.","none, since Art. 101 leaves out ¶7","If the cause was not truly lawful or insuperable, he is liable, but the incomplete exemption is mitigating (Art. 13(1))."]]]];
 V.pillars={html:()=>{
- // three columns hold up the roof; each exempting circumstance knocks one out (civil liability per Art. 101)
- const P=[["Freedom","blue",[["12(5)","Irresistible force","He was a mere instrument of a physical force he could not resist.","it stays, and the person who used the force answers first (Art. 101)"],["12(6)","Uncontrollable fear","He acted under the threat of an equal or greater injury.","it stays, and the person who caused the fear answers first (Art. 101)"]]],
-  ["Intelligence","gold",[["12(1)","Insanity, imbecility","He could not tell right from wrong.","it stays, and those with legal custody answer, or else his own property (Art. 101)"],["12(2)–(3)","Minority (RA 9344)","He is 15 or under, or over 15 and under 18 but acted without discernment.","it stays (RA 9344, Sec. 6; Art. 101)"]]],
-  ["Intent <small>or</small> negligence","red",[["12(4)","Accident","A lawful act, done with due care, caused injury by mere accident: neither intent nor fault.","none, since Art. 101 leaves out ¶4"],["12(7)","Lawful or insuperable cause","He failed to do what the law required because a lawful or insuperable cause prevented him.","none, since Art. 101 leaves out ¶7"]]]];
- const X=[100,300,500];
- const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/><rect class="tp-s" x="${x-24}" y="92" width="48" height="110"/>${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="96" x2="${x+d}" y2="198"/>`).join("")}<path class="tp-crack" d="M${x-24} 128l14 8-8 10 16 6-6 12 32 4"/><rect class="tp-c" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
- return fig("A voluntary act stands on three pillars, and criminal liability rests on all three. Each exempting circumstance knocks one out <b>completely</b>, so the liability falls; a <b>partial</b> knock-out leaves the roof up but is mitigating (Art. 13(1)).",
- `<div class="tp" data-fall="">
+ const X=[100,300,500],D=[[92,129],[129,166],[166,202]];
+ const drum=(x,[a,b],n)=>`<g class="tp-pc tp-d${n}"><rect class="tp-s" x="${x-24}" y="${a}" width="48" height="${b-a}"/>${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="${a+3}" x2="${x+d}" y2="${b-3}"/>`).join("")}</g>`;
+ const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/></g><path class="tp-crack" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
+ const roof='<polygon class="tp-ped" points="22,52 300,8 578,52"/><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><text class="tp-rt tp-mit" x="300" y="42">LIABLE, BUT MITIGATED</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><text class="tp-at" x="300" y="66">a voluntary act</text>';
+ const dust=x=>`<g class="tp-dust" data-dust="${X.indexOf(x)}">${[[-40,-6,7],[-22,-12,9],[0,-8,11],[22,-13,8],[42,-5,7],[-8,-20,6],[12,-22,6]].map(([dx,dy,r],n)=>`<circle cx="${x+dx}" cy="${208+dy}" r="${r}" style="--n:${n}"/>`).join("")}</g>`;
+ return fig("A voluntary act stands on three pillars, and criminal liability rests on all three. An exempting circumstance knocks one out <b>completely</b>, so the liability falls; if only <b>some</b> of its requisites are present, the pillar cracks but holds, and the circumstance only mitigates.",
+ `<div class="tp" data-fall="" data-mode="full">
   <svg class="tp-svg" viewBox="0 0 600 250" role="img" aria-label="A temple: the roof, criminal liability, rests on three columns: freedom, intelligence, and intent or negligence.">
    <defs><clipPath id="tp-cl"><rect x="0" y="0" width="300" height="90"/></clipPath><clipPath id="tp-cr"><rect x="300" y="0" width="300" height="90"/></clipPath></defs>
-   <g class="tp-roof"><g class="tp-half tp-l" clip-path="url(#tp-cl)"><polygon class="tp-ped" points="22,52 300,8 578,52"/><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><text class="tp-at" x="300" y="66">a voluntary act</text></g><g class="tp-half tp-r" clip-path="url(#tp-cr)"><polygon class="tp-ped" points="22,52 300,8 578,52"/><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><text class="tp-at" x="300" y="66">a voluntary act</text></g></g>
-   ${P.map((p,k)=>col(k,X[k],p[1])).join("")}
-   <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/>
+   <g class="tp-world">
+    <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/>
+    ${TEMPLE.map((p,k)=>col(k,X[k],p[1])).join("")}
+    <g class="tp-roof"><g class="tp-half tp-l" clip-path="url(#tp-cl)">${roof}</g><g class="tp-half tp-r" clip-path="url(#tp-cr)">${roof}</g></g>
+    ${X.map(dust).join("")}
+   </g>
   </svg>
-  <div class="tp-grid">${P.map(([n,tone,ks],k)=>`<div class="tp-p tp-${tone}"><div class="tp-n">${n}</div><div class="tp-ko">knocked out by</div>${ks.map(([c,l],j)=>`<button type="button" class="tp-b" data-ko="${k}:${j}"><b>${c}</b> ${l}</button>`).join("")}</div>`).join("")}</div>
+  <div class="tp-grid">${TEMPLE.map(([n,tone,ks],k)=>`<div class="tp-p tp-${tone}"><div class="tp-n">${n}</div><div class="tp-ko">knocked out by</div>${ks.map(([c,l],j)=>`<button type="button" class="tp-b" data-ko="${k}:${j}" aria-pressed="false"><b>${c}</b> ${l}</button>`).join("")}</div>`).join("")}</div>
+  <div class="tp-mode" role="group" aria-label="How many requisites are present" hidden><button type="button" data-mode="full" aria-pressed="true">All requisites present</button><button type="button" data-mode="part" aria-pressed="false">Only some</button></div>
   <div class="vz-out tp-out" aria-live="polite"></div>
-  <div class="tp-foot"><button type="button" class="cd-btn sm ghost" data-rebuild hidden>Rebuild the temple</button></div></div>`);},
- init:el=>{const P=[[["12(5)","Irresistible force","He was a mere instrument of a physical force he could not resist.","it stays, and the person who used the force answers first (Art. 101)"],["12(6)","Uncontrollable fear","He acted under the threat of an equal or greater injury.","it stays, and the person who caused the fear answers first (Art. 101)"]],
-  [["12(1)","Insanity, imbecility","He could not tell right from wrong.","it stays, and those with legal custody answer, or else his own property (Art. 101)"],["12(2)–(3)","Minority (RA 9344)","He is 15 or under, or over 15 and under 18 but acted without discernment.","it stays (RA 9344, Sec. 6; Art. 101)"]],
-  [["12(4)","Accident","A lawful act, done with due care, caused injury by mere accident: neither intent nor fault.","none, since Art. 101 leaves out ¶4"],["12(7)","Lawful or insuperable cause","He failed to do what the law required because a lawful or insuperable cause prevented him.","none, since Art. 101 leaves out ¶7"]]];
-  const N=["freedom","intelligence","intent or negligence"];
-  const tp=el.querySelector(".tp"),out=el.querySelector(".tp-out"),rb=el.querySelector("[data-rebuild]");
-  const idle=()=>{out.innerHTML="Tap a circumstance to knock out its pillar. Without any one of the three, the act is not voluntary.";};
-  const set=(k,j)=>{tp.dataset.fall=k===null?"":String(k);el.querySelectorAll(".tp-col").forEach(c=>c.classList.toggle("down",String(k)===c.dataset.col));
-   el.querySelectorAll("[data-ko]").forEach(b=>b.classList.toggle("on",b.dataset.ko===`${k}:${j}`));
-   rb.hidden=k===null;if(k===null)return idle();const [c,l,why,civ]=P[k][j];
-   out.innerHTML=`<b>${c} ${l}</b> knocks out <b>${N[k]}</b>. ${why} The crime is still there, but there is <b>no criminal liability</b>. Civil liability: <b>${civ}</b>.`;};
-  el.addEventListener("click",e=>{const b=e.target.closest("[data-ko]");if(b){const [k,j]=b.dataset.ko.split(":").map(Number);if(b.classList.contains("on"))set(null);else set(k,j);return;}
-   if(e.target.closest("[data-rebuild]"))set(null);});
-  idle();}};
+  <div class="tp-foot"><button type="button" class="cd-btn sm ghost" data-rebuild hidden>↺ Rebuild the temple</button></div></div>`);},
+ init:el=>{const N=["freedom","intelligence","intent or negligence"];
+  const tp=el.querySelector(".tp"),svg=el.querySelector(".tp-svg"),out=el.querySelector(".tp-out"),rb=el.querySelector("[data-rebuild]"),md=el.querySelector(".tp-mode");
+  let cur=null,mode="full",thudT=0;
+  const draw=()=>{const k=cur?cur[0]:null;
+   tp.dataset.fall=k===null||mode==="part"?"":String(k);tp.dataset.crack=k!==null&&mode==="part"?String(k):"";tp.dataset.mode=mode;
+   el.querySelectorAll(".tp-col").forEach(c=>c.classList.toggle("down",k!==null&&mode==="full"&&String(k)===c.dataset.col));
+   el.querySelectorAll("[data-ko]").forEach(b=>{const on=!!cur&&b.dataset.ko===cur.join(":");b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+   md.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+   md.hidden=rb.hidden=k===null;
+   if(k===null){out.innerHTML="Tap a circumstance to knock out its pillar. Without any one of the three, the act is not voluntary.";return;}
+   const [c,l,why,civ,part]=TEMPLE[k][2][cur[1]];
+   out.innerHTML=mode==="full"?`<b>${c} ${l}</b> knocks out <b>${N[k]}</b>. ${why} The crime is still there, but there is <b>no criminal liability</b>. Civil liability: <b>${civ}</b>.`
+    :`<b>Only some requisites of ${c} ${l}</b>: the ${N[k]} pillar cracks but holds, and the roof stays up. ${part}`;
+   clearTimeout(thudT);svg.classList.remove("thud");if(mode==="full"){thudT=setTimeout(()=>{void svg.getBBox();svg.classList.add("thud");},560);}};
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-ko]");
+   if(b){const kj=b.dataset.ko.split(":").map(Number);if(cur&&cur.join(":")===b.dataset.ko)cur=null;else{if(cur&&cur[0]!==kj[0])mode="full";cur=kj;}draw();return;}
+   const m=e.target.closest(".tp-mode [data-mode]");if(m){mode=m.dataset.mode;draw();return;}
+   if(e.target.closest("[data-rebuild]")){cur=null;mode="full";draw();}});
+  draw();}};
 
 // ---------- Chapter 15 · Art. 13 ----------
 V.mitpriv=()=>fig("Homicide (reclusion temporal) as the example. An ordinary mitigating circumstance moves the penalty <b>within</b> its periods; a privileged one drops it a <b>whole degree</b>.",
