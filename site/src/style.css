@@ -956,3 +956,39 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .rb-pop>b{display:block;color:var(--ink);font-size:.9rem}
 .rb-pop p{margin:4px 0 0}.rb-pop .cd-btn{margin-top:10px}
 @media (max-width:640px){.rb-pop{right:10px}}
+/* ── Temple of a voluntary act (Art. 12) ── */
+.tp{--tp-ink:var(--ink2);--tp-stone:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.tp-svg{display:block;width:100%;max-width:620px;margin:0 auto;overflow:visible}
+.tp-svg *{transition:transform .7s cubic-bezier(.5,-.3,.4,1.4),opacity .5s}
+.tp-ped,.tp-arch,.tp-step,.tp-c{fill:var(--tp-stone);stroke:var(--tp-ink);stroke-width:2;stroke-linejoin:round}
+.tp-rt{font:800 17px "Libre Franklin",sans-serif;letter-spacing:.14em;text-anchor:middle;fill:var(--ink)}
+.tp-at{font:italic 13px var(--serif,Georgia,serif);text-anchor:middle;fill:var(--mute)}
+.tp-no{opacity:0;fill:var(--red)}
+.tp-s{stroke:var(--tp-ink);stroke-width:2}.tp-f{stroke:var(--tp-ink);stroke-width:1.2;opacity:.35}
+.tp-blue .tp-s{fill:var(--blue-s)}.tp-gold .tp-s{fill:var(--gold-s)}.tp-red .tp-s{fill:var(--red-s)}
+.tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tp-col,.tp-roof,.tp-half{transform-box:fill-box}
+.tp-col[data-col="0"]{transform-origin:0% 100%}.tp-col[data-col="1"]{transform-origin:50% 100%}.tp-col[data-col="2"]{transform-origin:100% 100%}
+.tp-col.down{opacity:.55}.tp-col.down .tp-crack{opacity:1}
+.tp-col.down[data-col="0"]{transform:rotate(-26deg)}.tp-col.down[data-col="1"]{transform:scaleY(.32)}.tp-col.down[data-col="2"]{transform:rotate(26deg)}
+.tp[data-fall="0"] .tp-roof{transform-origin:100% 100%;transform:rotate(-12deg)}
+.tp[data-fall="2"] .tp-roof{transform-origin:0% 100%;transform:rotate(12deg)}
+.tp-l{transform-origin:0% 100%}.tp-r{transform-origin:100% 100%}
+.tp[data-fall="1"] .tp-l{transform:rotate(11deg)}.tp[data-fall="1"] .tp-r{transform:rotate(-11deg)}
+.tp:not([data-fall=""]) .tp-yes{opacity:0}.tp:not([data-fall=""]) .tp-no{opacity:1}
+.tp:not([data-fall=""]) .tp-ped{fill:var(--red-s)}
+.tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:8px auto 0;text-align:center}
+.tp-n{font:700 1rem/1.2 Spectral,serif;color:var(--ink)}
+.tp-ko{font:600 .62rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:3px 0 6px}
+.tp-b{display:block;width:100%;margin:0 0 6px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:500 .8rem/1.3 "Libre Franklin",sans-serif;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+.tp-b b{font-family:"IBM Plex Mono",monospace;font-size:.72rem;margin-right:2px}
+.tp-b:hover{transform:translateY(-1px)}
+.tp-blue .tp-b:hover,.tp-blue .tp-b.on{background:var(--blue-s);border-color:var(--blue)}
+.tp-gold .tp-b:hover,.tp-gold .tp-b.on{background:var(--gold-s);border-color:var(--gold)}
+.tp-red .tp-b:hover,.tp-red .tp-b.on{background:var(--red-s);border-color:var(--red)}
+.tp-b.on{font-weight:700;color:var(--ink)}
+.tp-out{max-width:640px;margin:8px auto 0;font-size:.86rem}
+.tp-foot{text-align:center;margin-top:8px}.tp-foot [hidden]{display:none}
+.tp-col.down,.tp:not([data-fall=""]) .tp-roof{animation:none}
+@media (prefers-reduced-motion:reduce){.tp-svg *{transition:none}}
+@media (max-width:640px){.tp-grid{gap:5px}.tp-n{font-size:.85rem}.tp-b{font-size:.7rem;padding:5px 4px}.tp-b b{display:block;font-size:.64rem}}
