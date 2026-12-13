@@ -2,15 +2,15 @@
 
 // ═══════════════════════ 0 · HOW TO ANSWER ═══════════════════════
 CH("method","0","Sir's exam: format and method","Start here · finals: 14 Dec · midterm notes kept below",
-"<b>Finals:</b> Monday, 14 December 2026, 2:00–5:00 p.m. <b>Cumulative</b> (Arts. 1–113), <b>10 problems + 2 objective</b> questions, same IRAC method, about <b>15 minutes per question</b>. The midterm briefing below still describes how Sir grades. What Sir said in class on 3 November: <b>5 questions in 2 hours</b>. Four are <b>problems</b> whose facts mix concepts from Arts. 1–11, and one is an <b>objective or enumeration</b> question. The articles <b>and the introductory readings</b> are covered. He wants <b>IRAC</b>, and above all he wants to know <b>why</b> you chose one element, requisite or stage and <b>why not</b> the one next to it.",
+"<b>Finals:</b> Monday, 14 December 2026, 2:00–5:00 p.m. <b>Cumulative</b> (Arts. 1–113), <b>10 questions</b> (<b>8 problems + 2 objective</b>), same IRAC method, about <b>18 minutes per question</b>. The midterm briefing below still describes how Sir grades. What Sir said in class on 3 November: <b>5 questions in 2 hours</b>. Four are <b>problems</b> whose facts mix concepts from Arts. 1–11, and one is an <b>objective or enumeration</b> question. The articles <b>and the introductory readings</b> are covered. He wants <b>IRAC</b>, and above all he wants to know <b>why</b> you chose one element, requisite or stage and <b>why not</b> the one next to it.",
 ["Know the format, the rules, the grading and what to bring","Write every answer in IRAC, with a “why, and why not” analysis","Tell apart the pairs of concepts that his problems are built to confuse","Run every fact pattern through the same checks so no issue is missed"],
 [
 S("m1","The exam at a glance",
  TB(["","Finals (14 Dec)"],[
   ["When","Monday, 14 December 2026, 2:00–5:00 p.m. (3 hours)"],
-  ["Format","<b>12 questions</b>: <b>10 problems</b> + <b>2 objective</b> questions"],
+  ["Format","<b>10 questions</b>: <b>8 problems</b> + <b>2 objective</b> questions"],
   ["Coverage","<b>Cumulative</b>: Arts. 1–113, the readings, all syllabus cases. Problems will mix midterm and finals doctrines"],
-  ["Time","About <b>15 minutes per question</b>; the mock in the Samplex tab has a 15-minute timer"],
+  ["Time","About <b>18 minutes per question</b> (3 hours ÷ 10). Final mock C in the Samplex tab has an 18-minute timer per item; it has 12 items, two more than the real exam, for extra practice"],
   ["Method","Same as the midterm: IRAC, “why this element and why not that one,” right-hand pages only"]]),
  TB(["","Midterm briefing (3 Nov)"],[
   ["When","Saturday, 7 November 2026, 2:00–4:00 p.m. (2 hours)"],

@@ -249,14 +249,14 @@ const PLAN=[
 {d:"2026-12-04",lbl:"Fri 4 Dec",x:"Chapters 21–25: children in conflict with the law, death penalty, probation, then <b>extinction (Arts. 89–99)</b> and <b>civil liability (Arts. 100–113)</b>. Learn the Bayotas rules.",ch:"a89"},
 {d:"2026-12-05",lbl:"Sat 5 Dec",x:"Cumulative review, part 1: Chapters 1–8 (readings, Arts. 1–6). Cases drill on the midterm cases.",ch:"a2"},
 {d:"2026-12-06",lbl:"Sun 6 Dec",x:"Cumulative review, part 2: Chapters 9–13 (Arts. 7–11). Redo Mock A under time.",ch:"a11"},
-{d:"2026-12-07",lbl:"Mon 7 Dec",x:"<b>Final mock C, problems 1–5</b>, 15 minutes each, IRAC, right-hand pages only. Check against the model answers.",go:"samplex"},
+{d:"2026-12-07",lbl:"Mon 7 Dec",x:"<b>Final mock C, problems 1–5</b>, 18 minutes each, IRAC, right-hand pages only. Check against the model answers.",go:"samplex"},
 {d:"2026-12-08",lbl:"Tue 8 Dec",x:"<b>Final mock C, problems 6–10 and both objective questions.</b> Add every missed point to the fix list.",go:"samplex"},
 {d:"2026-12-09",lbl:"Wed 9 Dec",x:"Codal cloze, word for word: Arts. 12–20, then Arts. 89–113. Elements deck: all finals lists.",go:"codal"},
 {d:"2026-12-10",lbl:"Thu 10 Dec",x:"Cases drill on the finals cases (Facts → ruling & why). Clear the fix list.",go:"cases"},
 {d:"2026-12-11",lbl:"Fri 11 Dec",x:"Redo Mock B; the confusable pairs in Chapter 0; Latin maxims (Appendix A), including the new finals terms.",ch:"method"},
-{d:"2026-12-12",lbl:"Sat 12 Dec",x:"<b>Full timed run</b>: 12 questions in 3 hours, mixing Mocks A, B and C. Then review only what you missed.",go:"samplex"},
+{d:"2026-12-12",lbl:"Sat 12 Dec",x:"<b>Full timed run</b>: 10 questions (8 problems + 2 objective) in 3 hours, mixing Mocks A, B and C. Then review only what you missed.",go:"samplex"},
 {d:"2026-12-13",lbl:"Sun 13 Dec",x:"Light day: fix list, elements lists, case hooks. Pack the exam kit. Sleep early.",go:"codal"},
-{d:"2026-12-14",lbl:"Mon 14 Dec",x:"Morning: fix list → requisites of Arts. 11–14 and 17–19 → the Bayotas rules. Bring the kit. <b>Exam 2:00–5:00 p.m.</b> About 15 minutes per question; do the objective questions first.",ch:"method"}];
+{d:"2026-12-14",lbl:"Mon 14 Dec",x:"Morning: fix list → requisites of Arts. 11–14 and 17–19 → the Bayotas rules. Bring the kit. <b>Exam 2:00–5:00 p.m.</b> About 18 minutes per question; do the objective questions first.",ch:"method"}];
 function countdown(){const ms=EXAM-now();if(ms<=0)return"Exam day";const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return `<b>${d}d ${h}h ${m}m</b> to the final`;}
 V.today=m=>{
   const all=Object.keys(CARDS),seen=all.filter(i=>srs[i]).length,due=all.filter(i=>isDue(i)&&!buried[i]).length,fx=Object.keys(fix).filter(i=>!buried[i]).length,nb=Object.keys(buried).length;
@@ -269,7 +269,7 @@ V.today=m=>{
   <h1>Your Crim 1 textbook, Arts. 1–113</h1><p class="hero-p">Every article explained from the codal and Reyes, with each syllabus case placed where its doctrine is taught, plus drills to make it stick. Monday, 14 December, 2:00–5:00 p.m. · ${countdown()}.</p>
   <div class="cd-row"><button class="cd-btn pri lg" data-open="${lastO?lastO.s.id:TOPICS[1].sec[0].id}">${lastO?`Continue reading: ${esc(lastO.t.n.split(" · ")[0])} → ${esc(lastO.s.t)}`:"Start reading: Chapter 1"}</button><button class="cd-btn lg" id="start">▶ Drill session</button></div>
   <div class="hero-prog"><div class="pg"><i style="width:${readSec/totalSec*100}%"></i></div><span>${readSec} of ${totalSec} sections read</span></div></div></section>
-  <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">12 questions (10 problems + 2 objective) · ~15 min each · IRAC · right-hand pages only</span></div>
+  <div class="cd-card kit"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Exam kit · Monday</div><b class="disp" style="font-size:1.1rem">Pack these, then tick them off</b></div><span class="cd-muted" style="font-size:.85rem">10 questions (8 problems + 2 objective) · ~18 min each · IRAC · right-hand pages only</span></div>
   <div class="kit-list">${KIT.map((k,i)=>`<label><input type="checkbox" data-kit="${i}" ${kit[i]?"checked":""}><span>${k}</span></label>`).join("")}</div></div>
   <div class="cd-card cr-card"><div class="cd-row" style="justify-content:space-between"><div><div class="mono">Cram sheets · printable</div><b class="disp" style="font-size:1.1rem">One PDF per chapter, for paper review</b></div><button class="cd-btn pri" data-cramk="all">All topics</button></div>
   <div style="margin-top:8px">${TOPICS.map(t=>`<button class="cd-chip" data-cramk="${t.k}">${t.num} · ${esc(t.n.split(" · ")[0])}</button>`).join("")}</div></div>
