@@ -1224,6 +1224,7 @@ body.no-cd .cd-clock{padding:2px;background:none;border-color:var(--line)}body.n
 .rq-gb button{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:14px;padding:12px 6px;font:700 .92rem "Libre Franklin",sans-serif;cursor:pointer;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
 .rq-gb button:hover{transform:translateY(-2px)}.rq-gb button:active{transform:scale(.96)}
 .rq-gi{font-weight:800;margin-right:3px}
+.rq-gb button{display:flex;flex-direction:column;align-items:center;gap:2px}.rq-gl{display:inline-flex;align-items:center;gap:2px}.rq-gb small{font:500 .72rem "Libre Franklin",sans-serif;opacity:.75}
 .rq-gb .rq-g1:hover,.rq-gb .rq-g1.sug{border-color:var(--red);background:var(--red-s);color:var(--red)}
 .rq-gb .rq-g2:hover,.rq-gb .rq-g2.sug{border-color:var(--gold);background:var(--gold-s);color:var(--gold)}
 .rq-gb .rq-g3:hover,.rq-gb .rq-g3.sug{border-color:var(--pri);background:var(--pri-s);color:var(--pri)}

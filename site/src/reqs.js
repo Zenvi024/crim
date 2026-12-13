@@ -217,7 +217,7 @@ function rqHome(m){
      const rank=c=>rqWeak(c)&&rqDue(c)?0:!rqP[c.id]?1:rqDue(c)?2:3;let q=sh(P.slice()).sort((a,b)=>rank(a)-rank(b));if(sel.n)q=q.slice(0,sel.n);
      rqStart(q.map(c=>c.id),sel.mode);}};
   m.onkeydown=null;draw();}
-function rqStart(ids,mode){const d=RQC[ids[0]];RS={q:ids,i:0,mode,res:{},log:[],again:new Set(),cur:null,done:false,streak:0,top:0,best0:store.get("rqBest",0),deck:d&&ids.every(i=>RQC[i]&&RQC[i].deck===d.deck)?d.deck:null};rqFocus(true);go("reqs");}
+function rqStart(ids,mode){const d=RQC[ids[0]];RS={q:ids,i:0,mode,res:{},log:[],again:{},cur:null,done:false,streak:0,top:0,best0:store.get("rqBest",0),deck:d&&ids.every(i=>RQC[i]&&RQC[i].deck===d.deck)?d.deck:null};rqFocus(true);go("reqs");}
 function rqRun(m){
   const id=RS.q[RS.i],c=RQC[id];if(!c){RS.i++;if(RS.i>=RS.q.length)RS.done=true;return V.reqs(m);}
   if(!RS.cur||RS.cur.id!==id)RS.cur={id,phase:"ask",ans:[],gap:Math.floor(Math.random()*c.items.length),fresh:true};
@@ -244,7 +244,7 @@ function rqRun(m){
      <ol class="rq-res">${sc.map(([k,v],n)=>`<li class="${v}" style="--i:${n}"><span class="rq-ic" aria-label="${v==="hit"?"found":v==="part"?"partly found":"not found"}">${v==="hit"?"✓":v==="part"?"≈":"○"}</span><span class="rq-rn">${k+1}</span><div>${rqItem(c.items[k])}</div></li>`).join("")}</ol>`;}
    const tys=[...new Map(ty.map(([w,st])=>[w,rqWord(c,st)])).entries()].filter(([w,r])=>w!==r);
    check=`<div class="rq-cmp"><div class="rq-yours"><div class="rq-lbl">You wrote</div>${yoursHTML}${tys.length?`<div class="rq-typo"><span aria-hidden="true">✎</span> <span>Spelling: ${tys.map(([w,r])=>`<b class="bad">${esc(w)}</b> → <b>${esc(r)}</b>`).join(", ")} <span class="cd-muted">(counted anyway)</span></span></div>`:""}</div><div class="rq-refw">${refHTML}</div></div>
-   <div class="rq-grade"><div class="rq-gb">${[[1,"Blanked","✗"],[2,"Missed some","≈"],[3,"Got it","✓"]].map(([g,l,i])=>`<button type="button" class="rq-g${g} ${S.sug===g?"sug":""}" data-g="${g}"><span class="rq-gi">${i}</span> ${l}<kbd>${g}</kbd></button>`).join("")}</div>
+   <div class="rq-grade"><div class="rq-gb">${[[1,"Blanked","✗","do it again"],[2,"Missed some","≈","do it again"],[3,"Got it","✓","next card"]].map(([g,l,i,sub])=>`<button type="button" class="rq-g${g} ${S.sug===g?"sug":""}" data-g="${g}"><span class="rq-gl"><span class="rq-gi">${i}</span> ${l}<kbd>${g}</kbd></span><small>${sub}</small></button>`).join("")}</div>
     <div class="rq-more"><span class="cd-muted">The highlighted button is a suggestion: you decide.</span>${c.sec?`<button type="button" class="rq-x" data-open>Read it in the Reviewer →</button>`:`<button type="button" class="rq-x" data-opench>Open the chapter →</button>`}</div></div>`;}
   const many=RS.q.length>40;
   const dots=many?`<div class="rq-prog"><span style="width:${RS.i/RS.q.length*100}%"></span></div>`:`<div class="rq-dots" aria-hidden="true">${RS.q.map((_,k)=>`<span class="${k<RS.i?["","miss","part","hit"][RS.log[k]]:k===RS.i?"cur":""}"></span>`).join("")}</div>`;
@@ -260,7 +260,8 @@ function rqRun(m){
   const doCheck=()=>{tas.forEach(t=>{S.ans[+t.dataset.a]=t.value;});S.phase="check";rqRun(m);};
   const grade=g=>{if(RS.busy)return;RS.busy=true;rqGrade(id,g);RS.res[id]=Math.min(RS.res[id]||3,g);RS.log[RS.i]=g;
    if(g===3){RS.streak++;RS.pop=true;RS.top=Math.max(RS.top,RS.streak);if(RS.streak>store.get("rqBest",0))store.set("rqBest",RS.streak);}else RS.streak=0;
-   if(g===1&&!RS.again.has(id)){RS.again.add(id);RS.q.push(id);}
+   // Blanked or Missed some: the card comes back a few cards later this round (up to twice), so you can redo it
+   if(g<3){const n=RS.again[id]||0;if(n<2){RS.again[id]=n+1;RS.q.splice(Math.min(RS.q.length,RS.i+4),0,id);toast("You'll see this card again in a few cards");}}
    const card=$(".rq-card",m),next=()=>{RS.busy=false;RS.i++;RS.cur=null;if(RS.i>=RS.q.length)RS.done=true;go("reqs");};
    if(card&&!matchMedia("(prefers-reduced-motion:reduce)").matches){card.classList.add("out","out"+g);setTimeout(next,240);}else next();};
   const end=()=>{const done=Object.keys(RS.res).length;if(!done){RS=null;rqFocus(false);go("reqs");return;}ask(`End this round? You've graded ${done} card${done===1?"":"s"}.`,"End round",()=>{RS.done=true;go("reqs");},"Keep going");};
