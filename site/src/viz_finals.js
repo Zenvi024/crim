@@ -24,15 +24,24 @@ const TEMPLE=[["Freedom","blue",[
    ["12(7)","Lawful or insuperable cause","He failed to do what the law required because a lawful or insuperable cause prevented him.","none, since Art. 101 leaves out ¶7","If the cause was not truly lawful or insuperable, he is liable, but the incomplete exemption is mitigating (Art. 13(1))."]]]];
 V.pillars={html:()=>{
  const X=[100,300,500],D=[[92,129],[129,166],[166,202]];
- const drum=(x,[a,b],n)=>`<g class="tp-pc tp-d${n}"><rect class="tp-s" x="${x-24}" y="${a}" width="48" height="${b-a}"/>${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="${a+3}" x2="${x+d}" y2="${b-3}"/>`).join("")}</g>`;
- const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/></g><path class="tp-crack" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
- const roof='<polygon class="tp-ped" points="22,52 300,8 578,52"/><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><text class="tp-rt tp-mit" x="300" y="42">LIABLE, BUT MITIGATED</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><text class="tp-at" x="300" y="66">a voluntary act</text>';
+ const drum=(x,[a,b],n,tone)=>`<g class="tp-pc tp-d${n}"><rect class="tp-s" x="${x-24}" y="${a}" width="48" height="${b-a}" fill="url(#tp-g-${tone})"/>${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="${a+3}" x2="${x+d}" y2="${b-3}"/>`).join("")}</g>`;
+ const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1,tone)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/></g><path class="tp-crack" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
+ const roof=`<polygon class="tp-ped" points="22,52 300,8 578,52"/><g clip-path="url(#tp-pclip)"><rect class="tp-shine" x="-140" y="0" width="90" height="60" fill="url(#tp-shg)"/></g><g class="tp-orn"><circle cx="300" cy="7" r="6"/><circle cx="24" cy="50" r="5"/><circle cx="576" cy="50" r="5"/></g><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><text class="tp-rt tp-mit" x="300" y="42">LIABLE, BUT MITIGATED</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><path class="tp-dent" d="${Array.from({length:37},(_,i)=>`M${36+i*14.6} 72h8v5h-8z`).join("")}"/><text class="tp-at" x="300" y="66">a voluntary act</text>`;
  const dust=x=>`<g class="tp-dust" data-dust="${X.indexOf(x)}">${[[-40,-6,7],[-22,-12,9],[0,-8,11],[22,-13,8],[42,-5,7],[-8,-20,6],[12,-22,6]].map(([dx,dy,r],n)=>`<circle cx="${x+dx}" cy="${208+dy}" r="${r}" style="--n:${n}"/>`).join("")}</g>`;
  return fig("A voluntary act stands on three pillars, and criminal liability rests on all three. An exempting circumstance knocks one out <b>completely</b>, so the liability falls; if only <b>some</b> of its requisites are present, the pillar cracks but holds, and the circumstance only mitigates.",
  `<div class="tp" data-fall="" data-mode="full">
   <svg class="tp-svg" viewBox="0 0 600 250" role="img" aria-label="A temple: the roof, criminal liability, rests on three columns: freedom, intelligence, and intent or negligence.">
-   <defs><clipPath id="tp-cl"><rect x="0" y="0" width="300" height="90"/></clipPath><clipPath id="tp-cr"><rect x="300" y="0" width="300" height="90"/></clipPath></defs>
+   <defs>${[["blue","--blue","--blue-s"],["gold","--gold","--gold-s"],["red","--red","--red-s"]].map(([t,a,b])=>`<linearGradient id="tp-g-${t}" x1="0" x2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(${a}) 38%,var(${b}))"/><stop offset=".3" style="stop-color:color-mix(in srgb,var(${b}) 75%,var(--card))"/><stop offset=".5" style="stop-color:var(${b})"/><stop offset="1" style="stop-color:color-mix(in srgb,var(${a}) 58%,var(${b}))"/></linearGradient>`).join("")}
+    <radialGradient id="tp-h-ok"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 26%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
+    <radialGradient id="tp-h-no"><stop offset="0" style="stop-color:color-mix(in srgb,var(--red) 30%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
+    <radialGradient id="tp-h-mit"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 40%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
+    <radialGradient id="tp-shadow"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 22%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
+    <linearGradient id="tp-shg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="tp-pclip"><polygon points="22,52 300,8 578,52"/></clipPath>
+    <clipPath id="tp-cl"><rect x="0" y="0" width="300" height="90"/></clipPath><clipPath id="tp-cr"><rect x="300" y="0" width="300" height="90"/></clipPath></defs>
    <g class="tp-world">
+    <g class="tp-halo"><ellipse class="tp-h tp-h-ok" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-ok)"/><ellipse class="tp-h tp-h-no" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-no)"/><ellipse class="tp-h tp-h-mit" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-mit)"/></g>
+    <ellipse class="tp-ground" cx="300" cy="240" rx="300" ry="14" fill="url(#tp-shadow)"/>
     <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/>
     ${TEMPLE.map((p,k)=>col(k,X[k],p[1])).join("")}
     <g class="tp-roof"><g class="tp-half tp-l" clip-path="url(#tp-cl)">${roof}</g><g class="tp-half tp-r" clip-path="url(#tp-cr)">${roof}</g></g>
@@ -60,7 +69,13 @@ V.pillars={html:()=>{
   el.addEventListener("click",e=>{const b=e.target.closest("[data-ko]");
    if(b){const kj=b.dataset.ko.split(":").map(Number);if(cur&&cur.join(":")===b.dataset.ko)cur=null;else{if(cur&&cur[0]!==kj[0])mode="full";cur=kj;}draw();return;}
    const m=e.target.closest(".tp-mode [data-mode]");if(m){mode=m.dataset.mode;draw();return;}
-   if(e.target.closest("[data-rebuild]")){cur=null;mode="full";draw();}});
+   if(e.target.closest("[data-rebuild]")){cur=null;mode="full";draw();build(true);}});
+  // the temple builds itself when it first scrolls into view: steps, then each column rises, then the roof drops in
+  const build=again=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;tp.classList.remove("built");tp.classList.add("pre");
+   if(again){setTimeout(()=>{tp.classList.remove("pre");tp.classList.add("built");},700);return;}
+   void tp.offsetWidth;requestAnimationFrame(()=>{tp.classList.remove("pre");tp.classList.add("built");});};
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){tp.classList.add("pre");
+   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();build();}},{threshold:.35});io.observe(svg);}
   draw();}};
 
 // ---------- Chapter 15 · Art. 13 ----------

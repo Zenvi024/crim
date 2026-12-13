@@ -965,7 +965,7 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp-no{opacity:0;fill:var(--red)}.tp-mit{opacity:0;fill:var(--gold);font-size:15px}
 .tp-at{font:italic 13px var(--serif,Georgia,serif);text-anchor:middle;fill:var(--mute)}
 .tp-s{stroke:var(--tp-ink);stroke-width:2}.tp-f{stroke:var(--tp-ink);stroke-width:1.2;opacity:.35}
-.tp-blue .tp-s{fill:var(--blue-s)}.tp-gold .tp-s{fill:var(--gold-s)}.tp-red .tp-s{fill:var(--red-s)}
+.tp-blue .tp-s{fill:url(#tp-g-blue)}.tp-gold .tp-s{fill:url(#tp-g-gold)}.tp-red .tp-s{fill:url(#tp-g-red)}
 .tp-crack{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .tp-pc,.tp-col,.tp-roof,.tp-half,.tp-dust circle{transform-box:fill-box;transform-origin:50% 50%}
 /* a knocked-out column breaks into its drums, which tumble outward (left and right) or straight down (middle) */
@@ -1024,3 +1024,28 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp-foot{text-align:center;margin-top:8px}.tp-foot [hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.tp-pc,.tp-roof,.tp-half,.tp-col,.tp-crack,.tp-rt,.tp-ped{transition:none}.tp-svg.thud .tp-world,.tp-svg.thud .tp-dust circle,.tp-col{animation:none!important}}
 @media (max-width:640px){.tp-grid{gap:5px}.tp-n{font-size:.85rem}.tp-b{font-size:.7rem;padding:5px 4px}.tp-b b{display:block;font-size:.64rem}.tp-mode button{padding:5px 10px;font-size:.72rem}}
+/* temple, depth and motion */
+.tp-orn circle{fill:var(--tp-stone);stroke:var(--tp-ink);stroke-width:2}
+.tp-dent{fill:color-mix(in srgb,var(--ink) 30%,transparent)}
+.tp-ground{opacity:.9}
+.tp-h{transition:opacity .6s ease}
+.tp-h-no,.tp-h-mit{opacity:0}
+.tp:not([data-fall=""]) .tp-h-ok,.tp:not([data-crack=""]) .tp-h-ok{opacity:0}
+.tp:not([data-fall=""]) .tp-h-no{opacity:1}.tp:not([data-crack=""]) .tp-h-mit{opacity:1}
+.tp-shine{opacity:0}
+.tp.built .tp-shine{animation:tpShine 1.6s ease-in-out 1.35s 1 both}
+@keyframes tpShine{0%{opacity:0;transform:translateX(0) skewX(-20deg)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(800px) skewX(-20deg)}}
+:root[data-theme="dark"] .tp-shine{fill-opacity:.35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .tp-shine{fill-opacity:.35}}
+/* build-in: hidden pieces, then staggered rise */
+.tp-step,.tp-ground,.tp-halo{transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.tp-step,.tp-ground{transform-box:fill-box;transform-origin:50% 100%}
+.tp.pre .tp-step,.tp.pre .tp-ground{opacity:0;transform:translateY(10px)}
+.tp.pre .tp-halo{opacity:0}
+.tp.pre .tp-col{transform:scaleY(0);opacity:0;transition:none}
+.tp.pre .tp-roof{transform:translateY(-70px);opacity:0;transition:none}
+.tp.built .tp-col{transition:transform .75s cubic-bezier(.3,1.35,.5,1),opacity .4s}
+.tp.built .tp-col[data-col="0"]{transition-delay:.18s}.tp.built .tp-col[data-col="1"]{transition-delay:.3s}.tp.built .tp-col[data-col="2"]{transition-delay:.42s}
+.tp.built .tp-roof{transition:transform .7s cubic-bezier(.35,1.6,.5,1) .8s,opacity .3s .8s}
+.tp.built .tp-halo{transition:opacity 1s ease .9s}
+.tp.built[data-fall]:not([data-fall=""]) .tp-roof,.tp.built:not([data-crack=""]) .tp-col{transition-delay:0s}
