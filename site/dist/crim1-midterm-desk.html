@@ -1132,7 +1132,8 @@ body.no-cd .cd-clock{padding:2px;background:none;border-color:var(--line)}body.n
 .rq-home{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .rq-main{margin:0}
 .rq-side{position:sticky;top:120px;margin:0;display:flex;flex-direction:column;align-items:stretch;padding:20px}
-.rq-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rq-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:1180px){.rq-modes{grid-template-columns:repeat(2,1fr)}}
 .rq-mode{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
 .rq-mode>span:last-child{display:flex;flex-direction:column;gap:3px}
 .rq-mi{font-size:1.35rem;line-height:1;flex:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
@@ -9959,7 +9960,7 @@ function rqGrade(id,g){const p=rqP[id]||{b:0,n:0};p.n++;p.g=g;p.b=g===3?Math.min
 const rqMast=cs=>cs.length?cs.reduce((a,c)=>a+((rqP[c.id]&&rqP[c.id].b)||0),0)/(cs.length*4):0;
 
 let RS=null;
-const RQ_MODES=[["all","Type all","See the name; type every requisite.","✍️"],["gap","Fill the gap","See all but one; type the missing one.","🧩"],["name","Name it","See the requisites; type what they belong to.","🏷️"]];
+const RQ_MODES=[["all","Type all","See the name; type every requisite.","✍️"],["gap","Fill the gap","See all but one; type the missing one.","🧩"],["name","Name it","See the requisites; type what they belong to.","🏷️"],["mix","Mixed","A different mode on each card, picked at random.","🎲"]];
 const RQ_DUI={just:["🛡️","blue"],exem:["🧠","gold"],miti:["🔽","pri"],aggr:["🔺","red"],part:["👥","blue"],fel:["⚙️","ink2"],pen:["⚖️","gold"],intro:["📖","mute"]};
 // Name it needs a list that belongs to something you can name (requisites or elements), not a comparison or a set of rules
 const rqNamable=c=>!/\bvs\.?\b|kinds|rules|how |two concepts|key differences|characteristics/i.test(c.n)&&(/requisite|element/i.test(c.n)||c.items.some(i=>i.s)||!!RQ_ALT[c.id]);
@@ -9999,11 +10000,13 @@ function rqHome(m){
      const rank=c=>rqWeak(c)&&rqDue(c)?0:!rqP[c.id]?1:rqDue(c)?2:3;let q=sh(P.slice()).sort((a,b)=>rank(a)-rank(b));if(sel.n)q=q.slice(0,sel.n);
      rqStart(q.map(c=>c.id),sel.mode);}};
   m.onkeydown=null;draw();}
+// Mixed: each card gets Type all, Fill the gap or Name it at random (Name it only where the name can be typed)
+const rqMixPick=c=>{const o=["all","all","gap","gap"].concat(rqNamable(c)?["name","name"]:[]);return o[Math.floor(Math.random()*o.length)];};
 function rqStart(ids,mode){const d=RQC[ids[0]];RS={q:ids,i:0,mode,res:{},log:[],again:{},cur:null,done:false,streak:0,top:0,best0:store.get("rqBest",0),deck:d&&ids.every(i=>RQC[i]&&RQC[i].deck===d.deck)?d.deck:null};rqFocus(true);go("reqs");}
 function rqRun(m){
   const id=RS.q[RS.i],c=RQC[id];if(!c){RS.i++;if(RS.i>=RS.q.length)RS.done=true;return V.reqs(m);}
-  if(!RS.cur||RS.cur.id!==id)RS.cur={id,phase:"ask",ans:[],gap:Math.floor(Math.random()*c.items.length),fresh:true};
-  const S=RS.cur,mode=RS.mode,N=c.items.length,dk=RQ_DECKS.find(d=>d[0]===(RS.deck||c.deck)),[dic]=RQ_DUI[c.deck]||["•"];
+  if(!RS.cur||RS.cur.id!==id)RS.cur={id,phase:"ask",ans:[],gap:Math.floor(Math.random()*c.items.length),fresh:true,m:RS.mode==="mix"?rqMixPick(c):RS.mode};
+  const S=RS.cur,mode=S.m||RS.mode,N=c.items.length,dk=RQ_DECKS.find(d=>d[0]===(RS.deck||c.deck)),[dic]=RQ_DUI[c.deck]||["•"];
   const ta=(k,ph,num)=>`<label class="rq-in">${num?`<span class="rq-num">${k+1}</span>`:""}<textarea rows="1" data-a="${k}" placeholder="${ph}" aria-label="${num?`Requisite ${k+1}`:"Your answer"}" autocomplete="off" autocapitalize="sentences" spellcheck="false">${esc(S.ans[k]||"")}</textarea></label>`;
   let body="",prompt="";
   if(mode==="name"){prompt=`<div class="rq-k">${dic} ${esc(c.ch)} · what are these the requisites of?</div><ol class="rq-ref rq-shown">${c.items.map(it=>`<li>${rqItem(it)}</li>`).join("")}</ol>`;
@@ -10030,7 +10033,7 @@ function rqRun(m){
     <div class="rq-more"><span class="cd-muted">The highlighted button is a suggestion: you decide.</span>${c.sec?`<button type="button" class="rq-x" data-open>Read it in the Reviewer →</button>`:`<button type="button" class="rq-x" data-opench>Open the chapter →</button>`}</div></div>`;}
   const many=RS.q.length>40;
   const dots=many?`<div class="rq-prog"><span style="width:${RS.i/RS.q.length*100}%"></span></div>`:`<div class="rq-dots" aria-hidden="true">${RS.q.map((_,k)=>`<span class="${k<RS.i?["","miss","part","hit"][RS.log[k]]:k===RS.i?"cur":""}"></span>`).join("")}</div>`;
-  m.innerHTML=`<div class="rq-run"><div class="rq-top"><span class="rq-meta">${dk?esc(dk[1]):"Mixed decks"} · ${RQ_MODES.find(x=>x[0]===mode)[1]}</span><span class="rq-streak ${RS.streak?"on":""} ${RS.pop?"pop":""}" title="Got-it streak">🔥 <b>${RS.streak}</b></span><span class="rq-of"><b>${RS.i+1}</b> / ${RS.q.length}</span><button type="button" class="cd-btn sm" data-end>End <kbd>Esc</kbd></button></div>
+  m.innerHTML=`<div class="rq-run"><div class="rq-top"><span class="rq-meta">${RS.mode==="mix"?`🎲 ${RQ_MODES.find(x=>x[0]===mode)[1]} · ${dk?esc(dk[1]):"Mixed decks"}`:`${dk?esc(dk[1]):"Mixed decks"} · ${RQ_MODES.find(x=>x[0]===mode)[1]}`}</span><span class="rq-streak ${RS.streak?"on":""} ${RS.pop?"pop":""}" title="Got-it streak">🔥 <b>${RS.streak}</b></span><span class="rq-of"><b>${RS.i+1}</b> / ${RS.q.length}</span><button type="button" class="cd-btn sm" data-end>End <kbd>Esc</kbd></button></div>
    ${dots}
    <div class="cd-card rq-card ${S.phase} ${S.fresh?"fresh":""}">${prompt}${body}
     ${S.phase==="ask"?`<div class="rq-act"><button type="button" class="cd-btn ghost" data-reveal>I don't know, show me</button><button type="button" class="cd-btn pri" data-check>Check <kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"}+Enter</kbd></button></div>`:check}</div></div>`;

@@ -1122,7 +1122,8 @@ body.no-cd .cd-clock{padding:2px;background:none;border-color:var(--line)}body.n
 .rq-home{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .rq-main{margin:0}
 .rq-side{position:sticky;top:120px;margin:0;display:flex;flex-direction:column;align-items:stretch;padding:20px}
-.rq-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rq-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:1180px){.rq-modes{grid-template-columns:repeat(2,1fr)}}
 .rq-mode{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
 .rq-mode>span:last-child{display:flex;flex-direction:column;gap:3px}
 .rq-mi{font-size:1.35rem;line-height:1;flex:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
