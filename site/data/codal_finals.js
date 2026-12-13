@@ -76,7 +76,7 @@ n:"For a child above 15 and below 18 who acted with discernment, minority is a <
 "3. By [[harboring, concealing, or assisting in the escape]] of the principal of the crime, provided the accessory acts with [[abuse of his public functions]] or whenever the author of the crime is guilty of [[treason, parricide, murder]], or an [[attempt to take the life of the Chief Executive]], or is known to be [[habitually guilty]] of some other crime."]},
 {a:"20",t:"Accessories who are exempt from criminal liability",p:[
 "The penalties prescribed for accessories shall not be imposed upon those who are such with respect to their [[spouses]], [[ascendants]], [[descendants]], legitimate, natural, and adopted [[brothers and sisters]], or relatives by [[affinity within the same degrees]], with the single exception of accessories falling within the provisions of [[paragraph 1]] of the next preceding article."]},
-{a:"48",t:"Penalty for complex crimes",pen:true,p:[
+{a:"48",t:"Penalty for complex crimes",p:[
 "When a [[single act]] constitutes [[two or more grave or less grave felonies]], or when an offense is a [[necessary means]] for committing the other, the penalty for the [[most serious crime]] shall be imposed, the same to be applied in its [[maximum period]]."],
 n:"Text as amended by Act No. 4000 (“two or more grave or less grave felonies”). Some online copies still show the original “two or more crimes.”"},
 {a:"89",t:"How criminal liability is totally extinguished",np:7,p:[
