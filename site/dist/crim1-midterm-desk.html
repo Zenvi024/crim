@@ -1079,6 +1079,32 @@ mark.hl.hl-o{background:color-mix(in srgb,var(--hl-o) var(--hl-pct,100%),transpa
 .tp-out.tp-new{animation:tpIn .35s ease-out}
 @keyframes tpIn{from{opacity:0;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.tp-crack{transition:none}.tp-out.tp-new,.tp-h-ok,.tp-col.down .tp-crack{animation:none!important}}
+/* temple, max polish */
+.tp-vol{fill:url(#tp-stone);stroke:var(--tp-ink);stroke-width:1.6}.tp-vol-i{fill:var(--tp-ink)}
+.tp-ao{pointer-events:none}
+.tp-scl path{fill:none;stroke:var(--tp-ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tp-scl .tp-pan{fill:color-mix(in srgb,var(--gold) 45%,var(--card))}
+.tp:not([data-fall=""]) .tp-scl .tp-pan{fill:color-mix(in srgb,var(--red) 35%,var(--card))}
+.tp-lbl{font:700 6.6px "IBM Plex Mono",monospace;letter-spacing:.24em;text-anchor:middle;transition:opacity .4s .5s}
+.tp-lbl.tp-blue{fill:var(--blue)}.tp-lbl.tp-gold{fill:var(--gold)}.tp-lbl.tp-red{fill:var(--red)}
+.tp[data-fall="0"] [data-lbl="0"],.tp[data-fall="1"] [data-lbl="1"],.tp[data-fall="2"] [data-lbl="2"]{opacity:.3;text-decoration:line-through}
+.tp-rays{transition:opacity .8s ease;filter:blur(1.5px)}
+.tp-ray{transform-box:fill-box;transform-origin:50% 50%;animation:tpSpin 90s linear infinite}
+@keyframes tpSpin{to{transform:rotate(360deg)}}
+.tp:not([data-fall=""]) .tp-rays,.tp.pre .tp-rays{opacity:0}
+.tp:not([data-crack=""]) .tp-rays{opacity:.6}
+.tp.built .tp-rays{transition:opacity 1.2s ease 1s}
+.tp.built[data-fall]:not([data-fall=""]) .tp-rays{transition-delay:.4s}
+.tp-chip{fill:url(#tp-stone);stroke:var(--tp-ink);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.tp-svg.thud .tp-chip{animation:tpChip .8s cubic-bezier(.2,.7,.4,1) calc(var(--n)*25ms) both}
+@keyframes tpChip{0%{opacity:1;transform:none}55%{opacity:1;transform:translate(calc(var(--cx)*.8),var(--cy)) rotate(var(--rt))}100%{opacity:0;transform:translate(var(--cx),calc(var(--cy)*.2 + 10px)) rotate(calc(var(--rt)*2))}}
+.tp-blue .tp-b.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.tp-gold .tp-b.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.tp-red .tp-b.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
+.tp-out:has(.tp-tag.no){box-shadow:inset 3px 0 0 var(--red)}.tp-out:has(.tp-tag.mit){box-shadow:inset 3px 0 0 var(--gold)}
+@media (prefers-reduced-motion:reduce){.tp-ray,.tp-svg.thud .tp-chip{animation:none!important}}
+@media (max-width:640px){.tp-lbl{font-size:8px;letter-spacing:.12em}}
+.tp-yes{transition:opacity .2s,transform .75s}.tp-no,.tp-mit{transition:opacity .35s .2s,transform .75s}
 </style>
 </head>
 <body>
@@ -7200,10 +7226,10 @@ const TEMPLE=[["Freedom","blue",[
    ["12(7)","Lawful or insuperable cause","He failed to do what the law required because a lawful or insuperable cause prevented him.","none, since Art. 101 leaves out ¶7","If the cause was not truly lawful or insuperable, he is liable, but the incomplete exemption is mitigating (Art. 13(1))."]]]];
 V.pillars={html:()=>{
  const X=[100,300,500],D=[[92,129],[129,166],[166,202]];
- const drum=(x,[a,b],n,tone)=>`<g class="tp-pc tp-d${n}"><rect class="tp-s" x="${x-24}" y="${a}" width="48" height="${b-a}" fill="url(#tp-g-${tone})"/>${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="${a+3}" x2="${x+d}" y2="${b-3}"/>`).join("")}</g>`;
- const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1,tone)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/></g><path class="tp-crack" pathLength="1" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
- const roof=`<polygon class="tp-ped" points="22,52 300,8 578,52"/><g clip-path="url(#tp-pclip)"><rect class="tp-shine" x="-140" y="0" width="90" height="60" fill="url(#tp-shg)"/></g><g class="tp-orn"><circle cx="300" cy="7" r="6"/><circle cx="24" cy="50" r="5"/><circle cx="576" cy="50" r="5"/></g><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><text class="tp-rt tp-mit" x="300" y="42">LIABLE, BUT MITIGATED</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><path class="tp-dent" d="${Array.from({length:37},(_,i)=>`M${36+i*14.6} 72h8v5h-8z`).join("")}"/><text class="tp-at" x="300" y="66">a voluntary act</text>`;
- const dust=x=>`<g class="tp-dust" data-dust="${X.indexOf(x)}">${[[-40,-6,7],[-22,-12,9],[0,-8,11],[22,-13,8],[42,-5,7],[-8,-20,6],[12,-22,6]].map(([dx,dy,r],n)=>`<circle cx="${x+dx}" cy="${208+dy}" r="${r}" style="--n:${n}"/>`).join("")}</g>`;
+ const drum=(x,[a,b],n,tone)=>`<g class="tp-pc tp-d${n}"><rect class="tp-s" x="${x-24}" y="${a}" width="48" height="${b-a}" fill="url(#tp-g-${tone})"/>${n===1?`<rect class="tp-ao" x="${x-23}" y="${a+1}" width="46" height="10" fill="url(#tp-ao)"/>`:""}${[-12,0,12].map(d=>`<line class="tp-f" x1="${x+d}" y1="${a+3}" x2="${x+d}" y2="${b-3}"/>`).join("")}</g>`;
+ const col=(k,x,tone)=>`<g class="tp-col tp-${tone}" data-col="${k}">${D.map((d,n)=>drum(x,d,n+1,tone)).reverse().join("")}<g class="tp-pc tp-cap"><rect class="tp-c" x="${x-36}" y="72" width="72" height="12" rx="2"/><path class="tp-c" d="M${x-30} 84h60l-6 8h-48z"/>${[-1,1].map(s=>`<circle class="tp-vol" cx="${x+s*35}" cy="81" r="5.5"/><circle class="tp-vol-i" cx="${x+s*35}" cy="81" r="1.8"/>`).join("")}</g><path class="tp-crack" pathLength="1" d="M${x-24} 120l15 9-9 11 17 7-7 13 32 5"/><rect class="tp-c tp-base" x="${x-32}" y="202" width="64" height="10" rx="2"/></g>`;
+ const roof=`<polygon class="tp-ped" points="22,52 300,8 578,52"/><g clip-path="url(#tp-pclip)"><rect class="tp-shine" x="-140" y="0" width="90" height="60" fill="url(#tp-shg)"/></g><g class="tp-orn"><circle cx="300" cy="7" r="6"/><circle cx="24" cy="50" r="5"/><circle cx="576" cy="50" r="5"/></g><g class="tp-scl"><path d="M300 13.5v10M291 16h18M291 16l-3.5 5M291 16l3.5 5M309 16l-3.5 5M309 16l3.5 5M296 23.5h8"/><path class="tp-pan" d="M286.5 21h9a4.5 2.6 0 0 1-9 0zM304.5 21h9a4.5 2.6 0 0 1-9 0z"/></g><text class="tp-rt tp-yes" x="300" y="42">CRIMINAL LIABILITY</text><text class="tp-rt tp-no" x="300" y="42">NO CRIMINAL LIABILITY</text><text class="tp-rt tp-mit" x="300" y="42">LIABLE, BUT MITIGATED</text><rect class="tp-arch" x="30" y="52" width="540" height="20" rx="2"/><path class="tp-dent" d="${Array.from({length:37},(_,i)=>`M${36+i*14.6} 72h8v5h-8z`).join("")}"/><text class="tp-at" x="300" y="66">a voluntary act</text>`;
+ const dust=x=>`<g class="tp-dust" data-dust="${X.indexOf(x)}">${[[-40,-6,7],[-22,-12,9],[0,-8,11],[22,-13,8],[42,-5,7],[-8,-20,6],[12,-22,6]].map(([dx,dy,r],n)=>`<circle cx="${x+dx}" cy="${208+dy}" r="${r}" style="--n:${n}"/>`).join("")}${[[-30,-34,-50],[-12,-46,30],[14,-40,-25],[34,-30,60],[2,-52,90]].map(([cx,cy,rt],n)=>`<rect class="tp-chip" x="${x-3}" y="205" width="6" height="4.5" rx="1" style="--cx:${cx}px;--cy:${cy}px;--rt:${rt}deg;--n:${n}"/>`).join("")}</g>`;
  return fig("A voluntary act stands on three pillars, and criminal liability rests on all three. An exempting circumstance knocks one out <b>completely</b>, so the liability falls; if only <b>some</b> of its requisites are present, the pillar cracks but holds, and the circumstance only mitigates.",
  `<div class="tp" data-fall="" data-mode="full">
   <svg class="tp-svg" viewBox="0 0 600 250" role="img" aria-label="A temple: the roof, criminal liability, rests on three columns: freedom, intelligence, and intent or negligence.">
@@ -7214,12 +7240,15 @@ V.pillars={html:()=>{
     <radialGradient id="tp-shadow"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 22%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
     <linearGradient id="tp-shg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="tp-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 3%,var(--card))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ink) 12%,var(--card))"/></linearGradient>
+    <linearGradient id="tp-ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 30%,transparent)"/><stop offset="1" style="stop-color:transparent"/></linearGradient>
+    <radialGradient id="tp-rg" cx="300" cy="125" r="330" gradientUnits="userSpaceOnUse"><stop offset=".12" style="stop-color:color-mix(in srgb,var(--gold) 16%,transparent)"/><stop offset=".62" style="stop-color:transparent"/></radialGradient>
+    <clipPath id="tp-vb"><rect x="-20" y="-20" width="640" height="262"/></clipPath>
     <clipPath id="tp-pclip"><polygon points="22,52 300,8 578,52"/></clipPath>
     <clipPath id="tp-cl"><rect x="0" y="0" width="300" height="90"/></clipPath><clipPath id="tp-cr"><rect x="300" y="0" width="300" height="90"/></clipPath></defs>
-   <g class="tp-world">
+   <g class="tp-world"><g class="tp-rays" clip-path="url(#tp-vb)"><path class="tp-ray" fill="url(#tp-rg)" d="${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,w=.06,r=330,p=t=>`${(300+r*Math.cos(t)).toFixed(1)} ${(125+r*Math.sin(t)).toFixed(1)}`;return `M300 125L${p(a-w)}L${p(a+w)}Z`;}).join("")}"/></g>
     <g class="tp-halo"><ellipse class="tp-h tp-h-ok" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-ok)"/><ellipse class="tp-h tp-h-no" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-no)"/><ellipse class="tp-h tp-h-mit" cx="300" cy="110" rx="300" ry="150" fill="url(#tp-h-mit)"/></g>
     <ellipse class="tp-ground" cx="300" cy="240" rx="300" ry="14" fill="url(#tp-shadow)"/>
-    <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/><text class="tp-eng" x="300" y="234.3">ART. 12 · EXEMPTING CIRCUMSTANCES</text>
+    <rect class="tp-step" x="40" y="212" width="520" height="12" rx="2"/><rect class="tp-step" x="22" y="224" width="556" height="14" rx="2"/><text class="tp-eng" x="300" y="234.3">ART. 12 · EXEMPTING CIRCUMSTANCES</text>${["FREEDOM","INTELLIGENCE","INTENT · NEGLIGENCE"].map((n,k)=>`<text class="tp-lbl tp-${TEMPLE[k][1]}" data-lbl="${k}" x="${X[k]}" y="220.6">${n}</text>`).join("")}
     ${TEMPLE.map((p,k)=>col(k,X[k],p[1])).join("")}
     <g class="tp-roof"><g class="tp-half tp-l" clip-path="url(#tp-cl)">${roof}</g><g class="tp-half tp-r" clip-path="url(#tp-cr)">${roof}</g></g>
     ${X.map(dust).join("")}
