@@ -293,7 +293,7 @@ V.today=m=>{
 
 // ---------- REVIEWER (textbook) ----------
 let spy=null;
-function secBlock(T,s,i){return `<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span>${esc(s.t)}${bmBtn(s.id)}</h3>${linkCases(s.b.map(block).join(""))}
+function secBlock(T,s,i){return `<section class="tb-sec" id="sec-${s.id}" data-sec="${s.id}"><h3 class="tb-sec-h"><span class="tb-sec-n">${T.num}.${i+1}</span><span class="tb-sec-t">${esc(s.t)}</span>${bmBtn(s.id)}</h3>${linkCases(s.b.map(block).join(""))}
    <div class="tb-sec-end"><button class="cd-btn sm ${read[s.id]?"done":""}" data-read="${s.id}">${read[s.id]?"✓ Read":"Mark section read"}</button></div></section>`;}
 // clicks shared by the Reviewer and the Bookmarks tab: mark read, check-yourself ratings
 function secClicks(e,m){
@@ -311,7 +311,7 @@ function chapterHTML(T,ti,p){
     ${T.goals&&T.goals.length?`<div class="tb-goals"><div class="mono">By the end of this chapter you can</div><ul>${T.goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}</div>
     <div class="tb-ch-tools"><div class="pg"><i style="width:${p.p*100}%"></i></div><span class="cd-muted">${p.r}/${p.n} read</span><button class="cd-btn sm ghost rc-btn" data-recallbtn aria-pressed="${recall}" title="Blur the key terms so you can test yourself as you read">${recallLabel()}</button><button class="cd-btn sm ghost" data-reblur ${recall?"":"hidden"}>Blur again</button><button class="cd-btn sm ghost" data-cram title="One printable page set for this chapter">Cram sheet</button><button class="cd-btn sm ghost" data-cmtog hidden></button><span class="cd-muted" data-rccount></span></div></header>
    ${T.sec.map(secHTML).join("")}
-   ${T.end.length?`<section class="tb-sec tb-review" id="review" data-hlz="${T.k}__rev"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span>Chapter review</h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
+   ${T.end.length?`<section class="tb-sec tb-review" id="review" data-hlz="${T.k}__rev"><h3 class="tb-sec-h"><span class="tb-sec-n">✓</span><span class="tb-sec-t">Chapter review</span></h3>${linkCases(T.end.map(block).join(""))}</section>`:""}
    <nav class="tb-pager">${ti>0?`<button class="cd-btn" data-ch="${TOPICS[ti-1].k}">← ${esc(TOPICS[ti-1].n)}</button>`:"<span></span>"}${ti<TOPICS.length-1?`<button class="cd-btn pri" data-ch="${TOPICS[ti+1].k}">${esc(TOPICS[ti+1].n)} →</button>`:""}</nav>
   </article>`;
 }
