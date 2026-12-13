@@ -34,7 +34,7 @@ V.quiz=m=>{
     const seen=QZ.filter(q=>qzHist[q.id]).length,missed=QZ.filter(q=>qzHist[q.id]&&qzHist[q.id].last===false).length;
     m.innerHTML=`<div class="cd-card qz-setup">
      <div class="mono">Multiple choice · ${QZ.length} items</div><h2 style="margin:4px 0 2px">Quiz yourself</h2>
-     <p class="cd-muted" style="margin:0 0 10px">Short facts, one question: what is the liability, and why not the concept next to it? This trains the issue-spotting Sir's problems need. For full IRAC practice, use the Samplex tab. You've seen ${seen} item${seen===1?"":"s"}; ${missed} ${missed===1?"is":"are"} on your missed list.</p>
+     <p class="cd-muted" style="margin:0 0 10px">Short facts, one question: what is the liability, and why not the concept next to it? This trains the issue-spotting Sir's problems need. For full IRAC practice, use the Quamto tab. You've seen ${seen} item${seen===1?"":"s"}; ${missed} ${missed===1?"is":"are"} on your missed list.</p>
      <div class="qz-row"><span class="qz-lbl">Coverage</span><div class="qz-chips">
       <button class="cd-chip" data-pre="fin">Finals (Arts. 12–113)</button><button class="cd-chip" data-pre="mid">Midterm (Arts. 1–11)</button><button class="cd-chip ${!sel.topics.length?"on":""}" data-pre="all">Everything</button></div></div>
      <div class="qz-row"><span class="qz-lbl">Topics</span><div class="qz-chips">${tps.map(t=>`<button class="cd-chip ${sel.topics.includes(t.k)?"on":""}" data-tp="${t.k}">${esc(t.n.split(" · ")[0])} <small>${cntT(t.k)}</small></button>`).join("")}</div></div>

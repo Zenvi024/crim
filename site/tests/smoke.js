@@ -30,7 +30,7 @@ for(const [w,h] of [[400,860],[1280,900]]) for(const scheme of ['light','dark'])
   await p.click('[data-ak="3"]');await p.waitForTimeout(400);await p.keyboard.press('Escape');await p.click('.ask [data-ask="1"]');await p.click('[data-home]');
   await p.waitForSelector('.cs-tile');await over('browse');
   // samplex
-  await p.click('[data-tab=samplex]');await p.click('[data-rev]');await p.waitForSelector('.sx-a:not([hidden])');await over('samplex');
+  await p.click('[data-tab=samplex]');await p.click('[data-qa]');await p.waitForSelector('.qm-a:not([hidden])');await over('quamto');await p.click('[data-view=essays]');await p.click('[data-rev]');await p.waitForSelector('.sx-a:not([hidden])');await over('samplex');
   await p.click('[data-view=mcq]');await p.click('.mc-ch');await p.waitForSelector('.mc-why:not([hidden])');
   // search
   await p.click('#search');await p.fill('#ffq','unlawful aggression');await p.waitForTimeout(400);await p.keyboard.press('Enter');await p.waitForSelector('mark.ffm.cur');

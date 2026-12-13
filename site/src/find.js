@@ -1,12 +1,12 @@
 // ---------- FIND: Ctrl+F across the whole site ----------
-// Every match is found in the page it lives on (reviewer chapters, codal, cases not in the reviewer, samplex problems).
+// Every match is found in the page it lives on (reviewer chapters, codal, cases not in the reviewer, QUAMTO questions and mock problems).
 // ↑/↓ steps through them in order, opening the right page and highlighting the match in place.
 // ✕ or Esc returns to the page and scroll position you started from; "Stay here" keeps you where you are.
 const FF={on:false,q:"",re:null,word:false,scope:"all",pages:null,M:[],cur:-1,origin:null,moved:false,live:{},nav:false,list:false,t:0};
 const FF_SEP="\u241E";
 const FF_BLOCK=/^(P|LI|TD|TH|DIV|SECTION|H[1-6]|SUMMARY|FIGCAPTION|DT|DD|BLOCKQUOTE|ARTICLE|HEADER|ASIDE|UL|OL|TABLE|TR|DETAILS|FIGURE|BUTTON|LABEL|NAV)$/;
 const FF_SKIP='script,style,svg,textarea,input,select,button.cd-btn,.cd-ic,.cd-chip,[aria-hidden="true"],.tb-ch-tools,.tb-ch-num,.tb-sec-end,.tb-pager,.tb-sec-n,.cy-meta,.cy-sub,.cy-rate,.cy-num,.cy-al,.cy-ic,.tb-case-tag,.lbl,.src-tag,.tb-exam>.mono,.tb-drill-t .cd-muted,.wi-h,.wi-r,.wi-v,.wi-nx,.wi-end,.gt-h .mono,.gt .cd-row,.tb-codal-h .mono,.tb-goals>.mono,.md>.cd-row,.sx-a>.mono,.hk,.tb-mt-nl';
-const FF_TYPES=["Reviewer","Cases","Codal","Samplex"];
+const FF_TYPES=["Reviewer","Cases","Codal","Quamto"];
 
 function ffScan(root){
   const nodes=[];let txt="",prev=null;
@@ -22,7 +22,8 @@ function ffPages(){
   TOPICS.forEach((T,ti)=>P.push({type:"Reviewer",g:`${T.num} · ${T.n}`,html:()=>chapterHTML(T,ti),root:()=>$(`main article.tb[data-ffch="${T.k}"]`),open:()=>go("review",{ch:T.k})}));
   CASES.filter(c=>!CASE_SEC[c.id]).forEach(c=>P.push({type:"Cases",g:c.n,html:()=>caseCard(c.id),root:()=>$(`.md[data-ffcase="${c.id}"]`),open:()=>{$$(".md-bg").forEach(x=>x.remove());openCase(c.id);}}));
   const bySet={};(window.ESSAYS||[]).forEach(e=>{const i=(bySet[e.set]=(bySet[e.set]||0)+1)-1;
-    P.push({type:"Samplex",g:`${e.set} · Q${i+1} · ${e.src}`,html:()=>sxCard(e,i),root:()=>$(`main.v-samplex #sx-${e.id}`),open:()=>{const s=store.get("sxSel",{});s.view="essays";store.set("sxSel",s);go("samplex",e.id);}});});
+    P.push({type:"Quamto",g:`${e.set} · Q${i+1} · ${e.src}`,html:()=>sxCard(e,i),root:()=>$(`main.v-samplex #sx-${e.id}`),open:()=>{const s=store.get("sxSel",{});s.view="essays";store.set("sxSel",s);go("samplex",e.id);}});});
+  qmList().forEach(q=>P.push({type:"Quamto",g:`QUAMTO · Bar ${q.y} · ${q.s}`,html:()=>qmCard(q,true),root:()=>$(`main.v-samplex #qm-${q.id}`),open:()=>go("samplex",q.id)}));
   P.forEach(p=>{const t=document.createElement("template");t.innerHTML=p.html();const sc=ffScan(t.content);p.nodes=sc.nodes;p.txt=sc.txt;p.cnt=0;});
   return FF.pages=P;
 }
@@ -133,7 +134,7 @@ function ffBar(){
   $$("[data-ff=prev],[data-ff=next]",ffBox).forEach(b=>b.disabled=!tot);
   if(FF.cur>=0&&FF.M[FF.cur]){const m=FF.M[FF.cur],p=FF.pages[m.p],c=ffMeta(m);
     w.innerHTML=`<span class="ff-t ff-t-${m.t}">${m.t==="Cases"?"Case":m.t}</span><span class="ff-crumb">${esc(p.g)}${c.sec?` <i>›</i> ${esc(c.sec)}`:""}</span>${c.kind?`<span class="ff-k">${esc(c.kind)}</span>`:""}`;w.hidden=false;}
-  else if(FF.re&&tot){w.innerHTML=`<span class="ff-hint">${FF.scope==="all"?"Across the reviewer, cases, codal and samplex":"In "+FF.scope} · press Enter or ↓ to go to the next one</span>`;w.hidden=false;}
+  else if(FF.re&&tot){w.innerHTML=`<span class="ff-hint">${FF.scope==="all"?"Across the reviewer, cases, codal and Quamto":"In "+FF.scope} · press Enter or ↓ to go to the next one</span>`;w.hidden=false;}
   else if(FF.re){w.innerHTML=`<span class="ff-hint">${FF.word?"Try turning off “Whole words only”, or a shorter term.":"Try a shorter term, or another spelling."}</span>`;w.hidden=false;}
   else{w.innerHTML=`<span class="ff-hint">Type at least two letters. Enter goes to the next match, Shift+Enter the one before.</span>`;w.hidden=false;}
   if(FF.list)ffList();

@@ -277,13 +277,13 @@ V.today=m=>{
   <h2 class="sec-h">Contents</h2>
   <div class="toc-grid">${TOPICS.map(t=>{const p=chProg(t);return `<button class="toc-card ${p.r===p.n&&p.n?"done":""}" data-ch="${t.k}"><span class="toc-num">${t.num}</span><span class="toc-body"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="pg sm"><i style="width:${p.p*100}%"></i></span><small>${p.r}/${p.n} sections${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)?` · ${t.sec.reduce((n,s)=>n+s.b.filter(b=>b.k==="case").length,0)} case cards`:""}</small></span></button>`;}).join("")}</div>
   <h2 class="sec-h">How to use this desk</h2>
-  <div class="how"><div><span>1</span><b>Read</b> a chapter in the Reviewer. The codal comes first, then the explanation, then the cases right where they apply. Mark each section read.</div><div><span>2</span><b>Drill</b> the same day: the Requisites tab for elements, the Quiz for confusable pairs, and the cases for facts → ruling.</div><div><span>3</span><b>Apply</b> in the Samplex: write first, then compare with the model answer. Misses go to your redo list.</div></div>
+  <div class="how"><div><span>1</span><b>Read</b> a chapter in the Reviewer. The codal comes first, then the explanation, then the cases right where they apply. Mark each section read.</div><div><span>2</span><b>Drill</b> the same day: the Requisites tab for elements, the Quiz for confusable pairs, and the cases for facts → ruling.</div><div><span>3</span><b>Apply</b> in the Quamto tab: write first, then compare with the model answer. Misses go to your redo list.</div></div>
   <div class="cd-grid" style="margin-top:16px">
    <div class="cd-card"><div class="mono">Due now</div><div class="cd-stat">${due}</div><div class="cd-muted">cards across decks</div></div>
    <div class="cd-card"><div class="mono">Fix list</div><div class="cd-stat">${fx}</div><div class="cd-muted">missed; get each right twice</div>${nb?`<div class="cd-muted" style="margin-top:6px;font-size:.85rem">${nb} buried · <button class="cd-btn sm" data-unbury="all">Restore</button></div>`:""}</div>
    <div class="cd-card"><div class="mono">Cards seen</div><div class="cd-stat">${seen}<small>/${all.length}</small></div><div class="cd-muted">latin ${deckStat("latin")} · codal ${deckStat("codal")} · elements ${deckStat("elements")} · cases ${deckStat("cases")}</div></div>
    <div class="cd-card"><div class="mono">Streak</div><div class="cd-stat">${stats.streak}</div><div class="cd-muted">best ${stats.best} · ${stats.rev} reviews</div></div></div>
-  ${sxMiss.length?`<div class="cd-card"><div class="mono">Samplex to redo</div>${sxMiss.map(id=>{const e=ESSAYS.find(x=>x.id===id);return e?`<button class="cd-chip" data-sx="${id}">${esc(e.set)} · ${esc(e.src.split("·")[0])}</button>`:"";}).join("")}</div>`:""}
+  ${sxMiss.length?`<div class="cd-card"><div class="mono">Mock problems to redo</div>${sxMiss.map(id=>{const e=ESSAYS.find(x=>x.id===id);return e?`<button class="cd-chip" data-sx="${id}">${esc(e.set)} · ${esc(e.src.split("·")[0])}</button>`:"";}).join("")}</div>`:""}
   <h2 class="sec-h">Study plan</h2><div class="cd-plan">${PLAN.map(p=>`<div class="cd-day ${p.d===todayKey?"today":""}"><b>${p.lbl}${p.d===todayKey?' <span class="today-tag">today</span>':""}</b><div>${p.x} <button class="cd-btn sm" ${p.ch?`data-ch="${p.ch}"`:`data-go="${p.go}"`}>Open</button></div></div>`).join("")}</div>
   <p class="cd-muted legend">Progress is saved in this browser only. Case hooks: <span class="hk hk-g">liable</span> <span class="hk hk-r">acquitted / justified</span> <span class="hk hk-y">modified</span> <span class="hk hk-b">principle</span></p>`;
   $("#start",m).onclick=()=>drill(buildRound(all,25),"Session","today",all);
@@ -399,7 +399,7 @@ document.addEventListener("keydown",e=>{
 // ---------- CASES (src/cases.js) ----------
 /*CASES*/
 
-// ---------- SAMPLEX ----------
+// ---------- QUAMTO TAB (formerly "Samplex"; its id stays "samplex") ----------
 let timer=null;
 function sxCard(e,i){return `<div class="cd-card" id="sx-${e.id}"><div class="cd-row" style="justify-content:space-between"><span class="mono">${esc(e.src)}</span><span>${sxdone[e.id]==="ok"?'<span class="hk hk-r">got it</span>':sxdone[e.id]==="miss"?'<span class="hk hk-g">redo</span>':""}</span></div>
       <div class="disp" style="font-size:1.05rem;margin:4px 0">Q${i+1}. ${e.t.map(t=>esc(TOPIC_NAME[t].split(" · ")[0])).join(" + ")}</div><div class="sx-q">${e.q}</div>
@@ -408,15 +408,73 @@ function sxCard(e,i){return `<div class="cd-card" id="sx-${e.id}"><div class="cd
       <div class="sx-a" data-ans="${e.id}" hidden><div class="mono">Issues: tick the ones you spotted</div><div class="sx-iss">${e.iss.map(x=>`<label><input type="checkbox"> ${x}</label>`).join("")}</div>
       <div class="mono" style="margin-top:10px">Model answer</div><div>${linkCases(e.a)}</div>${e.c?`<div class="tb-exam"><div class="mono">In one line</div>${e.c}</div>`:""}
       <div class="cd-row"><button class="cd-btn sm" data-mark="ok:${e.id}">✓ Got it</button><button class="cd-btn sm" data-mark="miss:${e.id}">✗ Missed issues → redo list</button></div></div></div>`;}
+
+// ---------- QUAMTO: bar questions asked more than once, with suggested answers ----------
+let qmDone=store.get("qmDone",{});
+const qmList=()=>(window.QUAMTO||[]).filter(q=>TOPIC[q.t]);
+function qmCard(q,open){const st=qmDone[q.id],yrs=q.y?q.y.split(", "):[];
+  return `<article class="cd-card qm ${st?"qm-"+st:""}" id="qm-${q.id}" data-qm="${q.id}">
+   <div class="qm-meta"><span class="qm-yr">Bar ${esc(yrs[0]||"")}${yrs.length>1?`<small> · asked ${yrs.length}×</small>`:""}</span><span class="qm-s">${esc(q.s)}</span>${st==="ok"?'<span class="qm-tag ok">✓ got it</span>':st==="miss"?'<span class="qm-tag miss">↻ review</span>':""}</div>
+   <div class="qm-q">${q.q}</div>
+   <div class="qm-act"><button type="button" class="cd-btn sm ${open?"":"pri"}" data-qa="${q.id}">${open?"Hide answer":"Show answer"}</button><button type="button" class="cd-btn sm ghost" data-qo="${q.id}">✎ ${notes[q.id]?"My outline":"Outline first"}</button></div>
+   <textarea class="cd-in qm-note" data-note="${q.id}" ${notes[q.id]?"":"hidden"} placeholder="Outline in IRAC before you look: issue, rule, analysis, conclusion. Saved on this device.">${esc(notes[q.id]||"")}</textarea>
+   <div class="qm-a" data-qans="${q.id}" ${open?"":"hidden"}><div class="qm-al">Suggested answer</div>${linkCases(q.a)}
+    ${(q.alt||[]).map((a,i)=>`<details class="qm-alt"><summary>Alternative answer${q.alt.length>1?" "+(i+1):""}</summary>${linkCases(a)}</details>`).join("")}
+    <div class="qm-foot"><span class="qm-src">${q.src?esc(q.src):""}${yrs.length>1?`${q.src?" · ":""}Bar ${esc(q.y)}`:""}</span>
+     <span class="qm-mk"><button type="button" class="cd-btn sm ${st==="ok"?"on":""}" data-qmk="ok:${q.id}">✓ Got it</button><button type="button" class="cd-btn sm ${st==="miss"?"on":""}" data-qmk="miss:${q.id}">↻ Review again</button></span></div></div>
+  </article>`;}
+function qmView(m,sel,openId,chips){
+  const L=qmList(),tq=t=>L.filter(q=>q.t===t).length;
+  if(openId){sel.qt="all";sel.qst="all";sel.qf="";}
+  const shown={};if(openId)shown[openId]=1;
+  const match=q=>{const f=(sel.qf||"").trim().toLowerCase();const st=qmDone[q.id];
+    return (sel.qt==="all"||q.t===sel.qt)&&(sel.qst==="all"||sel.qst==="new"&&!st||sel.qst===st)&&(!f||(q.y+" "+q.s+" "+strip(q.q+" "+q.a+" "+(q.alt||[]).join(" "))).toLowerCase().includes(f));};
+  const list=()=>{const F=L.filter(match);if(!F.length)return `<p class="cd-muted qm-empty">No questions match.</p>`;
+    return TOPICS.filter(T=>F.some(q=>q.t===T.k)).map(T=>{const qs=F.filter(q=>q.t===T.k);
+      return `<section class="qm-grp"><h3 class="qm-gh"><span class="qm-gn">${esc(String(T.num))}</span><span>${esc(T.n)}</span><small>${qs.length}</small></h3>${qs.map(q=>qmCard(q,sel.qshow||shown[q.id])).join("")}</section>`;}).join("");};
+  const prog=()=>{const ok=L.filter(q=>qmDone[q.id]==="ok").length,ms=L.filter(q=>qmDone[q.id]==="miss").length;
+    return `<div class="qm-bar"><span class="ok" style="width:${ok/L.length*100}%"></span><span class="miss" style="width:${ms/L.length*100}%"></span></div><div class="qm-pt"><b>${ok}</b> got it · <b>${ms}</b> to review · <b>${L.length-ok-ms}</b> not done</div>`;};
+  const cnt=k=>L.filter(q=>k==="all"||k==="new"&&!qmDone[q.id]||qmDone[q.id]===k).length;
+  m.innerHTML=`<div class="cd-card qm-head"><div class="qm-top"><div><div class="mono">Bar questions asked more than once · 1987–2025 · Book One</div><h2 class="qm-h">Quamto</h2></div>${chips}</div>
+    <p class="cd-muted qm-intro">${L.length} bar questions with suggested answers, sorted by chapter. Answer each one first (out loud or in the outline box), then open the answer and mark it.</p>
+    <div class="qm-prog">${prog()}</div>
+    <div class="qm-ctl"><select class="cd-in qm-chs" aria-label="Chapter"><option value="all">All chapters (${L.length})</option>${TOPICS.filter(T=>tq(T.k)).map(T=>`<option value="${T.k}" ${sel.qt===T.k?"selected":""}>${esc(T.num+" · "+T.n)} (${tq(T.k)})</option>`).join("")}</select>
+     <input class="cd-in qm-f" type="search" placeholder="Filter by word, year or case…" value="${esc(sel.qf||"")}" aria-label="Filter questions">
+     <button type="button" class="cd-btn sm" data-qrand>🎲 Random question</button></div>
+    <div class="qm-ctl2"><div class="qm-sts">${[["all","All"],["new","Not done"],["miss","To review"],["ok","Got it"]].map(([k,l])=>`<button type="button" class="cd-chip ${sel.qst===k?"on":""}" data-qst="${k}">${l} <small>${cnt(k)}</small></button>`).join("")}</div>
+     <label class="qz-sw"><input type="checkbox" data-qshow ${sel.qshow?"checked":""}> Show every answer</label></div></div>
+   <div class="qm-list">${list()}</div>`;
+  const redraw=()=>{$(".qm-list",m).innerHTML=list();bindNotes();};
+  const bindNotes=()=>$$("[data-note]",m).forEach(t=>t.oninput=()=>{notes[t.dataset.note]=t.value;store.set("notes",notes);});
+  bindNotes();
+  const f=$(".qm-f",m);f.oninput=()=>{sel.qf=f.value;store.set("sxSel",sel);redraw();};
+  $(".qm-chs",m).onchange=e=>{sel.qt=e.target.value;store.set("sxSel",sel);redraw();window.scrollTo({top:0});};
+  m.onclick=e=>{const t=e.target;
+    const v=t.closest("[data-view]");if(v){sel.view=v.dataset.view;store.set("sxSel",sel);V.samplex(m);return;}
+    const qs=t.closest("[data-qst]");if(qs){sel.qst=qs.dataset.qst;store.set("sxSel",sel);$$("[data-qst]",m).forEach(b=>b.classList.toggle("on",b===qs));redraw();return;}
+    if(t.closest("[data-qshow]")){sel.qshow=t.closest("[data-qshow]").checked;store.set("sxSel",sel);redraw();return;}
+    const a=t.closest("[data-qa]");if(a){const box=$(`[data-qans="${a.dataset.qa}"]`,m),open=box.hidden;box.hidden=!open;a.textContent=open?"Hide answer":"Show answer";a.classList.toggle("pri",!open);if(open)shown[a.dataset.qa]=1;else delete shown[a.dataset.qa];return;}
+    const o=t.closest("[data-qo]");if(o){const ta=$(`[data-note="${o.dataset.qo}"]`,m);ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus();return;}
+    const mk=t.closest("[data-qmk]");if(mk){const[k,id]=mk.dataset.qmk.split(":");if(qmDone[id]===k)delete qmDone[id];else qmDone[id]=k;store.set("qmDone",qmDone);
+      const card=$("#qm-"+id,m),q=L.find(x=>x.id===id);if(card&&q){card.outerHTML=qmCard(q,true);bindNotes();}$(".qm-prog",m).innerHTML=prog();$$("[data-qst]",m).forEach(b=>{b.querySelector("small").textContent=cnt(b.dataset.qst);});
+      if(k==="ok"&&qmDone[id]){toast("Marked as got it");}return;}
+    if(t.closest("[data-qrand]")){const F=L.filter(match),pool=F.filter(q=>qmDone[q.id]!=="ok");const P=pool.length?pool:F;if(!P.length)return;const q=P[Math.floor(Math.random()*P.length)];
+      const el=$("#qm-"+q.id,m);if(el){el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});el.classList.remove("qm-flash");void el.offsetWidth;el.classList.add("qm-flash");}}};
+  if(openId){const el=$("#qm-"+openId,m);if(el)el.scrollIntoView({block:"start"});}
+}
 V.samplex=(m,openId)=>{
-  const sel=store.get("sxSel",{view:"essays",set:"Mock exam A"});if(openId){const e=ESSAYS.find(x=>x.id===openId);if(e){sel.view="essays";sel.set=e.set;}}
+  const sel=store.get("sxSel",{view:"quamto",set:"Mock exam A"});if(!sel.qm1){sel.qm1=1;sel.view="quamto";store.set("sxSel",sel);}
+  sel.qt=sel.qt&&(sel.qt==="all"||TOPIC[sel.qt])?sel.qt:"all";sel.qst=sel.qst||"all";
+  if(openId&&/^qm\d/.test(openId))sel.view="quamto";else if(openId){const e=ESSAYS.find(x=>x.id===openId);if(e){sel.view="essays";sel.set=e.set;}}
+  const chips=`<div class="qm-views">${[["quamto","QUAMTO"],["essays","Mock problems"],["mcq","MCQ"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div>`;
+  if(sel.view==="quamto")return qmView(m,sel,openId&&/^qm\d/.test(openId)?openId:null,chips);
   const sets=[...new Set(ESSAYS.map(e=>e.set))];
   function draw(){let body="";
     if(sel.view==="essays"){body=ESSAYS.filter(e=>e.set===sel.set).map(sxCard).join("");}
     else body=MCQ.map((q,i)=>`<div class="cd-card" data-mcq="${q.id}"><div class="mono">${esc(q.src)}</div><div style="margin:6px 0"><b>${i+1}.</b> ${q.q}</div>${q.ch.map((c,j)=>`<button class="mc-ch" data-ch="${j}">(${"ABCD"[j]}) ${c}</button>`).join("")}<div class="mc-why" hidden><p><b>Answer: (${"ABCD"[q.k]})</b> ${q.why}</p>${q.note?`<p class="cd-muted">Note: ${q.note}</p>`:""}</div></div>`).join("");
-    m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Samplex</h2><div>${[["essays","Problems"],["mcq","MCQ"]].map(([k,l])=>`<button class="cd-chip ${sel.view===k?"on":""}" data-view="${k}">${l}</button>`).join("")}</div></div>
+    m.innerHTML=`<div class="cd-card"><div class="cd-row" style="justify-content:space-between"><h2 style="margin:0">Quamto</h2>${chips}</div>
     ${sel.view==="essays"?`<div style="margin-top:8px">${sets.map(s=>`<button class="cd-chip ${sel.set===s?"on":""}" data-set="${esc(s)}">${esc(s)} (${ESSAYS.filter(e=>e.set===s).length})</button>`).join("")}</div><p class="cd-muted" style="font-size:.9rem;margin:6px 0 0">Each mock follows Sir\'s format: <b>4 problems + 1 objective/enumeration question</b>, 2 hours, about 24 minutes each. Write in IRAC on the right-hand pages only, then compare. Model answers show the “why, and why not” analysis he looks for.</p>`:`<p class="cd-muted" style="margin:6px 0 0">San Beda midterm MCQs (keys checked against Reyes) + mock items.</p>`}</div>${body}`;
-    m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){sel.view=v.dataset.view;store.set("sxSel",sel);draw();return;}const s=e.target.closest("[data-set]");if(s){sel.set=s.dataset.set;store.set("sxSel",sel);draw();return;}
+    m.onclick=e=>{const v=e.target.closest("[data-view]");if(v){sel.view=v.dataset.view;store.set("sxSel",sel);V.samplex(m);return;}const s=e.target.closest("[data-set]");if(s){sel.set=s.dataset.set;store.set("sxSel",sel);draw();return;}
       const r=e.target.closest("[data-rev]");if(r){const a=$(`[data-ans="${r.dataset.rev}"]`,m);a.hidden=!a.hidden;return;}
       const mk=e.target.closest("[data-mark]");if(mk){const[k,id]=mk.dataset.mark.split(":");sxdone[id]=k;save();draw();const el=$("#sx-"+id,m);if(el)el.scrollIntoView({block:"start"});return;}
       const tm=e.target.closest("[data-timer]");if(tm){if(timer)clearInterval(timer);const ee=ESSAYS.find(x=>x.id===tm.dataset.timer);let left=((ee&&ee.min)||24)*60;timer=setInterval(()=>{left--;if(!tm.isConnected){clearInterval(timer);return;}tm.textContent=`⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;if(left<=0){clearInterval(timer);tm.textContent="⏱ Time!";tm.style.color="var(--red)";}},1000);return;}
