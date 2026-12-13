@@ -1124,63 +1124,134 @@ body.no-cd .cd-clock{padding:2px;background:none;border-color:var(--line)}body.n
 @media (max-width:760px){.cd-clock{flex:1 1 100%;justify-content:space-between}body.no-cd .cd-clock{flex:none}}
 @media (max-width:560px){.cd-wide{display:none}}
 /* ═══ Requisites tab ═══ */
-.v-reqs{max-width:760px;margin:0 auto}
-.rq-home h2{font-family:Spectral,serif}
-.rq-lbl{display:flex;align-items:center;gap:10px;font:600 .66rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:14px 0 6px}
+.rq-lbl{display:flex;align-items:center;gap:10px;font:600 .66rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 8px}
 .rq-x{border:0;background:none;color:var(--pri);font:600 .78rem "Libre Franklin",sans-serif;cursor:pointer;padding:2px 4px;text-transform:none;letter-spacing:0}.rq-x:hover{text-decoration:underline}
-.rq-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.rq-mode{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s,transform .12s}
-.rq-mode b{font:700 .95rem "Libre Franklin",sans-serif;color:var(--ink)}.rq-mode span{font-size:.78rem;line-height:1.35;color:var(--mute)}
-.rq-mode:hover{transform:translateY(-1px)}.rq-mode.on{border-color:var(--pri);background:var(--pri-s)}.rq-mode.on b{color:var(--pri)}
-.rq-decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.rq-deck{display:flex;flex-direction:column;gap:4px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px 10px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s}
-.rq-deck.on{border-color:var(--pri);background:var(--pri-s)}
-.rq-dn{font:700 .9rem "Libre Franklin",sans-serif;color:var(--ink)}.rq-da{font-size:.74rem;color:var(--mute)}.rq-da i{color:var(--red);font-style:normal;font-weight:600}
-.rq-bar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;margin-top:3px}.rq-bar span{display:block;height:100%;background:var(--pri);border-radius:9px;transition:width .4s}
-.rq-opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.rq-opts .rq-lbl{margin:0 4px 0 0}.rq-opts .qz-sw{margin:0 0 0 8px}
-.rq-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.85rem;color:var(--mute);margin:4px 0 6px}
-.rq-prog{height:4px;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;margin-bottom:12px}.rq-prog span{display:block;height:100%;background:var(--pri);transition:width .3s}
-.rq-card{padding:20px 22px;animation:rqIn .25s ease-out}
-@keyframes rqIn{from{opacity:0;transform:translateY(6px)}}
-.rq-k{font:600 .68rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--pri)}
-.rq-q{font:700 1.35rem/1.25 Spectral,serif;margin:6px 0 4px;color:var(--ink)}
-.rq-cnt{font-size:.82rem;color:var(--mute);margin-bottom:14px}
-.rq-ins{display:flex;flex-direction:column;gap:8px}
+.rq-h{font-family:Spectral,serif;margin:4px 0 4px;font-size:1.7rem}
+.rq-intro{margin:0;max-width:62ch}
+/* home: wide, lined up with the header */
+.rq-home{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.rq-main{margin:0}
+.rq-side{position:sticky;top:120px;margin:0;display:flex;flex-direction:column;align-items:stretch;padding:20px}
+.rq-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rq-mode{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.rq-mode>span:last-child{display:flex;flex-direction:column;gap:3px}
+.rq-mi{font-size:1.35rem;line-height:1;flex:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.rq-mode b{font:700 .95rem "Libre Franklin",sans-serif;color:var(--ink)}.rq-mode span span{font-size:.78rem;line-height:1.35;color:var(--mute)}
+.rq-mode:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}.rq-mode:hover .rq-mi{transform:scale(1.15) rotate(-6deg)}
+.rq-mode.on{border-color:var(--pri);background:var(--pri-s);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 14%,transparent)}.rq-mode.on b{color:var(--pri)}
+.rq-decks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rq-deck{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 13px 12px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.rq-deck:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.rq-deck.on{border-color:color-mix(in srgb,var(--dk) 70%,var(--line));background:color-mix(in srgb,var(--dk) 9%,var(--card))}
+.rq-dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.rq-di{font-size:1.2rem;line-height:1}
+.rq-tick{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;border:1.5px solid var(--line);color:transparent;transition:background .2s,border-color .2s,color .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.rq-deck.on .rq-tick{background:var(--dk);border-color:var(--dk);color:var(--card);transform:scale(1.08)}
+.rq-dn{font:700 .9rem/1.25 "Libre Franklin",sans-serif;color:var(--ink)}.rq-da{font-size:.74rem;color:var(--mute)}.rq-da i{color:var(--red);font-style:normal;font-weight:600}
+.rq-drow{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.rq-bar{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.rq-bar span{display:block;height:100%;background:var(--dk,var(--pri));border-radius:9px;transition:width .5s}
+.rq-pc{font:600 .7rem "IBM Plex Mono",monospace;color:var(--mute);min-width:3ch;text-align:right}
+.rq-ringbox{position:relative;width:max-content;margin:0 auto 6px}
+.rq-ring-bg{fill:none;stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:10}
+.rq-ring-fg{fill:none;stroke:var(--pri);stroke-width:10;stroke-linecap:round;stroke-dashoffset:var(--o);animation:rqRing 1s cubic-bezier(.3,.9,.3,1) .1s both}
+@keyframes rqRing{from{stroke-dashoffset:var(--c)}}
+.rq-ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rq-ringt b{font:800 1.5rem/1 "Libre Franklin",sans-serif;color:var(--ink)}.rq-ringt b small{font-size:.9rem;color:var(--mute);font-weight:700}.rq-ringt span{font-size:.72rem;color:var(--mute);margin-top:3px}
+.rq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:6px 0 2px}
+.rq-stats div{display:flex;flex-direction:column;padding:8px 4px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.rq-stats b{font:800 1.05rem "Libre Franklin",sans-serif;color:var(--ink)}.rq-stats span{font-size:.68rem;color:var(--mute)}.rq-stats .wk b{color:var(--red)}
+.rq-ns{display:flex;gap:6px;flex-wrap:wrap}
+.rq-wk{margin:12px 0 0;font-size:.86rem}
+.rq-start{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 14px;font-size:1.05rem;border-radius:14px;transition:transform .15s,box-shadow .15s}
+.rq-start small{font-size:.74rem;font-weight:500;opacity:.85}
+.rq-start:not([disabled]):hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--pri) 30%,transparent)}
+.rq-start:not([disabled]):active{transform:translateY(0) scale(.98)}
+/* a round: focus mode, one centred column */
+.rq-run{max-width:780px;margin:0 auto}
+.rq-top{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--mute);margin:6px 0 10px}
+.rq-meta{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq-of{font-variant-numeric:tabular-nums}.rq-of b{color:var(--ink)}
+.rq-top kbd{font:600 .62rem "IBM Plex Mono",monospace;opacity:.6;margin-left:5px}
+.rq-streak{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-variant-numeric:tabular-nums;filter:grayscale(1);opacity:.6;transition:filter .3s,opacity .3s,background .3s}
+.rq-streak.on{filter:none;opacity:1;background:color-mix(in srgb,#f97316 14%,transparent);color:#c2410c}
+:root[data-theme="dark"] .rq-streak.on{color:#fb923c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .rq-streak.on{color:#fb923c}}
+.rq-streak.pop{animation:rqPop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes rqPop{40%{transform:scale(1.35) rotate(-6deg)}}
+.rq-dots{display:flex;gap:5px;margin-bottom:14px}
+.rq-dots span{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);transition:background .3s}
+.rq-dots .hit{background:var(--pri)}.rq-dots .part{background:var(--gold)}.rq-dots .miss{background:var(--red)}
+.rq-dots .cur{background:color-mix(in srgb,var(--pri) 35%,transparent);animation:rqCur 1.4s ease-in-out infinite}
+@keyframes rqCur{50%{background:color-mix(in srgb,var(--pri) 65%,transparent)}}
+.rq-prog{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;margin-bottom:14px}.rq-prog span{display:block;height:100%;background:var(--pri);transition:width .3s}
+.rq-card{margin:0;padding:24px 26px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.rq-card.fresh{animation:rqIn .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes rqIn{from{opacity:0;transform:translateX(34px) rotate(.6deg)}}
+.rq-card.out{transition:transform .24s ease-in,opacity .24s ease-in;opacity:0}
+.rq-card.out3{transform:translateX(-46px) rotate(-1.2deg)}.rq-card.out2{transform:translateY(-18px)}.rq-card.out1{transform:translateX(-30px)}
+.rq-k{font:600 .7rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--pri)}
+.rq-q{font:700 1.45rem/1.25 Spectral,serif;margin:6px 0 4px;color:var(--ink)}
+.rq-cnt{font-size:.84rem;color:var(--mute);margin-bottom:16px}
+.rq-ins{display:flex;flex-direction:column;gap:9px}
 .rq-in{display:flex;align-items:flex-start;gap:10px}
-.rq-num{flex:none;width:26px;height:26px;margin-top:7px;border-radius:50%;display:grid;place-items:center;font:700 .8rem "IBM Plex Mono",monospace;background:var(--pri-s);color:var(--pri)}
-.rq-in textarea{flex:1;min-width:0;resize:none;overflow:hidden;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;font:400 1rem/1.4 "Libre Franklin",sans-serif;background:var(--bg);color:var(--ink);transition:border-color .15s,box-shadow .15s}
-.rq-in textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
-.rq-name{margin-top:14px}
-.rq-act{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rq-num{flex:none;width:28px;height:28px;margin-top:7px;border-radius:50%;display:grid;place-items:center;font:700 .8rem "IBM Plex Mono",monospace;background:var(--pri-s);color:var(--pri);transition:background .2s,color .2s}
+.rq-in:focus-within .rq-num{background:var(--pri);color:var(--card)}
+.rq-in textarea{flex:1;min-width:0;resize:none;overflow:hidden;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font:400 1rem/1.4 "Libre Franklin",sans-serif;background:var(--bg);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.rq-in textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 16%,transparent)}
+.rq-name{margin-top:16px}
+.rq-act{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:18px}
 .rq-act kbd,.rq-gb kbd{font:600 .66rem "IBM Plex Mono",monospace;opacity:.7;margin-left:6px;border:1px solid currentColor;border-radius:4px;padding:0 4px}
-.rq-ref{margin:4px 0 0;padding-left:1.6em}.rq-ref li{margin:6px 0;line-height:1.45}.rq-ref b{color:var(--ink)}
-.rq-g{display:block;font-size:.86rem;color:var(--mute)}
-.rq-shown{margin-top:10px}
-.rq-hole{list-style-position:outside}.rq-hole .rq-in{margin:2px 0}.rq-hole.done{color:var(--mute)}
-.rq-yours{margin-top:8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.rq-yours .rq-lbl{margin:0 0 4px}.rq-yours ol{margin:0;padding-left:1.4em}.rq-yours p{margin:0}
-.rq-yours mark{background:color-mix(in srgb,var(--pri) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.rq-ref{margin:4px 0 0;padding-left:1.6em}.rq-ref li{margin:7px 0;line-height:1.45}
+.rq-p{font-weight:600;color:var(--ink)}
+.rq-g{display:block;font-size:.86rem;color:var(--mute);font-weight:400}
+.rq-shown{margin-top:12px}
+.rq-hole.done .rq-p{color:var(--mute)}
+/* after checking: what you wrote beside the answer */
+.rq-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start;margin-top:4px}
+.rq-yours{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);animation:rqFade .3s ease-out both}
+.rq-yours .rq-lbl,.rq-refw>.rq-lbl:first-child{margin-top:0}
+.rq-ya{margin:0;padding-left:1.3em}.rq-ya li{margin:4px 0}p.rq-ya{padding:0}
+.rq-yours mark{background:color-mix(in srgb,var(--pri) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.rq-yours mark.ty{background:color-mix(in srgb,var(--gold) 22%,transparent);text-decoration:underline wavy var(--gold);text-underline-offset:3px}
+.rq-typo{display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.84rem;color:var(--ink2)}.rq-typo b.bad{text-decoration:line-through;text-decoration-color:var(--gold);color:var(--mute);font-weight:600}
 .rq-hint{text-transform:none;letter-spacing:0;font-family:"Libre Franklin",sans-serif;font-weight:500}
-.rq-res{list-style:none;padding:0}.rq-res li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;margin:6px 0;border:1px solid var(--line)}
-.rq-ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:1px}
+.rq-res{list-style:none;padding:0;margin:0}
+.rq-res li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;margin:0 0 7px;border:1.5px solid var(--line);animation:rqRow .38s cubic-bezier(.2,.8,.3,1) calc(var(--i)*110ms + 80ms) both}
+@keyframes rqRow{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes rqFade{from{opacity:0}}
+.rq-rn{flex:none;font:700 .72rem "IBM Plex Mono",monospace;color:var(--mute);margin-top:4px;min-width:1.4ch}
+.rq-ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:1px}
 .rq-res .hit{border-color:color-mix(in srgb,var(--pri) 45%,var(--line));background:color-mix(in srgb,var(--pri-s) 70%,transparent)}.rq-res .hit .rq-ic,.rq-ic.hit{background:var(--pri);color:var(--card)}
+.rq-res .hit .rq-ic{animation:rqTick .45s cubic-bezier(.3,1.8,.5,1) calc(var(--i)*110ms + 200ms) both}
+@keyframes rqTick{from{transform:scale(0)}}
 .rq-res .part{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));background:color-mix(in srgb,var(--gold-s) 60%,transparent)}.rq-res .part .rq-ic,.rq-ic.part{background:var(--gold);color:var(--card)}
 .rq-res .miss .rq-ic,.rq-ic.miss{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--mute)}
-.rq-verdict{margin:12px 0 4px;padding:10px 12px;border-radius:10px;font-size:1rem}.rq-verdict.hit{background:var(--pri-s);color:var(--pri)}.rq-verdict.part{background:var(--gold-s);color:var(--gold)}.rq-verdict.miss{background:var(--red-s);color:var(--red)}.rq-verdict b{color:var(--ink)}
-.rq-grade{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
-.rq-gb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.rq-gb button{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:12px;padding:10px 6px;font:600 .9rem "Libre Franklin",sans-serif;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
-.rq-gb button:hover{transform:translateY(-1px)}.rq-gb button>span{font-weight:800;margin-right:3px}
+.rq-verdict{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;animation:rqRow .38s cubic-bezier(.2,.8,.3,1) .1s both}.rq-verdict small{display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}.rq-verdict b{color:var(--ink)}
+.rq-verdict.hit{background:var(--pri-s);color:var(--pri)}.rq-verdict.part{background:var(--gold-s);color:var(--gold)}.rq-verdict.miss{background:var(--red-s);color:var(--red)}
+.rq-verdict.miss .rq-ic{background:var(--red);color:var(--card)}
+.rq-grade{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;animation:rqFade .3s ease-out .25s both}
+.rq-gb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rq-gb button{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:14px;padding:12px 6px;font:700 .92rem "Libre Franklin",sans-serif;cursor:pointer;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+.rq-gb button:hover{transform:translateY(-2px)}.rq-gb button:active{transform:scale(.96)}
+.rq-gi{font-weight:800;margin-right:3px}
 .rq-gb .rq-g1:hover,.rq-gb .rq-g1.sug{border-color:var(--red);background:var(--red-s);color:var(--red)}
 .rq-gb .rq-g2:hover,.rq-gb .rq-g2.sug{border-color:var(--gold);background:var(--gold-s);color:var(--gold)}
 .rq-gb .rq-g3:hover,.rq-gb .rq-g3.sug{border-color:var(--pri);background:var(--pri-s);color:var(--pri)}
-.rq-gb button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-.rq-more{text-align:right;margin-top:8px}
-.rq-sum{display:flex;flex-wrap:wrap;gap:8px}.rq-sum span{padding:6px 12px;border-radius:999px;font-size:.88rem}.rq-sum b{font-size:1.05rem}
-.rq-sum .hit{background:var(--pri-s);color:var(--pri)}.rq-sum .part{background:var(--gold-s);color:var(--gold)}.rq-sum .miss{background:var(--red-s);color:var(--red)}
-.rq-rev{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.rq-rev summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}.rq-rev summary small{margin-left:auto;color:var(--mute);font-weight:500}
-@media (max-width:640px){.rq-modes{grid-template-columns:1fr}.rq-mode{flex-direction:row;align-items:baseline;gap:8px}.rq-card{padding:16px 14px}.rq-q{font-size:1.15rem}.rq-gb button{font-size:.8rem;padding:10px 4px}.rq-gb kbd,.rq-act kbd{display:none}.rq-in{gap:7px}}
-@media (prefers-reduced-motion:reduce){.rq-card{animation:none}}
+.rq-gb .sug{box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.rq-gb button:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.rq-more{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:.78rem}
+/* results */
+.rq-done{padding:26px;border-radius:18px}
+.rq-dhead{display:flex;align-items:center;gap:22px;margin-top:8px}
+.rq-dhead .rq-ringbox{margin:0}
+.rq-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rq-sum span{padding:6px 12px;border-radius:999px;font-size:.88rem;animation:rqRow .4s ease-out both}.rq-sum b{font-size:1.05rem}
+.rq-sum span:nth-child(2){animation-delay:.08s}.rq-sum span:nth-child(3){animation-delay:.16s}.rq-sum span:nth-child(4){animation-delay:.24s}
+.rq-sum .hit{background:var(--pri-s);color:var(--pri)}.rq-sum .part{background:var(--gold-s);color:var(--gold)}.rq-sum .miss{background:var(--red-s);color:var(--red)}.rq-sum .st{background:color-mix(in srgb,#f97316 13%,transparent);color:#c2410c}.rq-sum .st i{font-style:normal;font-weight:700}
+.rq-rev{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:7px 0}.rq-rev summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600}.rq-rev summary small{margin-left:auto;color:var(--mute);font-weight:500;white-space:nowrap}
+@media (max-width:1000px){.rq-decks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.rq-home{grid-template-columns:1fr}.rq-side{position:static}.rq-cmp{grid-template-columns:1fr}}
+@media (max-width:640px){.rq-modes{grid-template-columns:1fr}.rq-mode{padding:10px 12px}.rq-card{padding:18px 14px}.rq-q{font-size:1.2rem}.rq-gb{gap:6px}.rq-gb button{font-size:.8rem;padding:11px 4px}.rq-gb kbd,.rq-act kbd,.rq-top kbd{display:none}.rq-in{gap:7px}.rq-dhead{flex-direction:column;align-items:flex-start;gap:12px}.rq-done{padding:18px}.rq-side{padding:16px}}
+@media (prefers-reduced-motion:reduce){.rq-card,.rq-res li,.rq-res .hit .rq-ic,.rq-grade,.rq-yours,.rq-verdict,.rq-sum span,.rq-ring-fg,.rq-streak.pop,.rq-dots .cur{animation:none!important}.rq-card.out{transition:none}}
 </style>
 </head>
 <body>
@@ -9130,7 +9201,7 @@ function citeKeys(m,ctx){
     return pcKey(code,r.a)+(r.sub?"#"+r.sub:"")+(r.range?"@"+r.range.join("-"):"");
   });
 }
-const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.qz-meta,.qz-setup,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
+const CITE_SKIP="h1,h2,h3:not(.tb-sec-h),h4,h5,button,a,input,textarea,select,svg,script,style,code,summary,label,header,.cref,#cpop,.hl-ui,.tb-codal-h,.tb-toc,.dr-shell,.wi,.qz-meta,.qz-setup,.rq-k,.rq-top,.rq-yours,.rq-home,.cd-chip,.cd-top,.sr-hit,[data-case],[data-open],[data-goto]";
 function linkCites(root){
   if(!root||root.nodeType!==1||!root.isConnected||root.closest(CITE_SKIP))return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>/\b(?:[Aa]rt(?:s?\.|icles?)|pars?\.|paragraphs?)|¶/.test(t.data)&&!(t.parentElement&&t.parentElement.closest(CITE_SKIP))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
@@ -9741,12 +9812,81 @@ const RQ_KEYS={
  "e-evprem":[["!time|when|deter|decid|resol"],["!cling|clung|overt|act|manif"],["!lapse|suffi|time|refle|consc|reflec"]],
  "e-recid":[["!trial"],["!final|convi|previ","judgm|convi"],["!title|same|code"],["!convi","new|second|offen"]],
  "e-reit":[["!trial"],["!serve|sente","equal|great|light|previ"],["!convi","new|offen"]],
+ "e-total":[["!death|died|dies"],["!servi|serve|serv","sente"],["!amnes"],["!absol","!pardo"],["!presc","!crime|offen|felon"],["!presc","!penal|sente"],["!marri|marry"]],
+ "e-rel":[["!spous|wife|husba"],["!ascen|paren|grand"],["!desce|child|grand"],["!broth|siste|sibli"],["!affin|in law|laws"],["!consa|blood|cousi|fourt|4th"]],
+ "r-reduct":[["!deter"],["!incap"],["!refor|rehab"]],
+ "e-principals":[["!direc|parti"],["!induc"],["!indis|coope"]],
+ "e-partial":[["!condi","pardo"],["!commu"],["!good|allow|gcta"]],
+ "e-stages":[["!inter|idea|mind|thoug"],["!prepa"],["!execu"]],
+ "e-ua":[["!physi|assau|attac|threa|force"],["!actua|immin"],["!unlaw"],["!still|exist|conti|ongoi|prese|persi"],["!defen|victi|perso|attac|accus|him"]],
  "rq-a14-2-0":[["!exerc|engag|perfo|funct"],["!not the|not victi|not again|not offen|someo|anoth"],["!know|aware"],["!prese|not preve|did not prev|despi"]],
  "rq-a14-5-0":[["!trust|confi|relia"],["!abuse|betra|explo|took advan"],["!facil|made easi|enabl|helpe"]],
  "rq-a14-7-0":[["!armed|men|perso|partic|took part|join"],["!avail|relie|aid|help|took advan"]],
  "rq-a14-13-0":[["!delib|inten","incre|augme|more|addit"],["!unnec|not neces|needl"]]
 };
 const RQ_ALT={"e-necess":["state of necessity","greater evil","avoidance of greater evil"],"e-passion":["passion","obfuscation"],"e-treachery":["alevosia","treachery"],"e-reit":["reiteracion","habituality"],"e-insup":["insuperable cause","lawful cause"],"e-irforce":["irresistible force"],"e-fear":["uncontrollable fear"],"e-sd":["self defense","self-defense"],"e-defrel":["defense of relatives","defense of a relative"],"e-defstr":["defense of a stranger","defense of strangers"],"e-duty":["fulfillment of duty","lawful exercise of a right","performance of duty"],"e-obey":["obedience to an order","obedience to a superior","superior order"],"e-surrender":["voluntary surrender","surrender"],"e-plea":["plea of guilty","guilty plea","voluntary plea","confession of guilt"],"e-provoc":["sufficient provocation","provocation or threat"],"e-vindic":["vindication","immediate vindication"],"e-recid":["recidivism"],"e-evprem":["evident premeditation","premeditation"],"e-accident":["accident"],"e-illness":["illness"]};
+// only lists you can actually type from memory: requisites, elements and short enumerations. Comparisons ("vs."),
+// "when" situations, rules and explanations stay in the Reviewer. (A card left out keeps its saved progress.)
+const RQ_KEEP=new Set(("e-char e-genexc e-const r-justif r-reduct rq-i7-0 e-felony e-dolo e-culpa e-mof e-4a e-imp e-stages e-att e-frus e-overt e-consp e-prop "+
+ "e-sd e-ua e-rel e-defrel e-defstr e-necess e-duty e-obey rq-a11-5-0 e-accident e-irforce e-fear e-insup "+
+ "e-provoc e-vindic e-passion e-surrender e-plea e-illness e-treachery e-evprem e-recid e-reit e-alt rq-a14-2-0 rq-a14-5-0 rq-a14-7-0 rq-a14-13-0 rq-a15-3-0 "+
+ "e-principals e-pdp e-induce e-indisp e-accomplice e-accessory rq-a16-7-0 e-compound e-cxproper e-total e-partial e-civinc rq-a100-3-1").split(" "));
+// short key phrases: what you type. The full requisite stays underneath as the explanation.
+const RQ_SHORT={
+ "e-char":["Generality","Territoriality","Prospectivity"],
+ "e-genexc":["Treaties","Laws of preferential application","Principles of public international law"],
+ "e-const":["No ex post facto law","No bill of attainder","Equal protection and due process","No cruel punishment or excessive fines"],
+ "rq-i7-0":["Revised Penal Code","Special penal laws","Penal presidential decrees"],
+ "e-felony":["Act or omission","Punishable by the RPC","By dolo or culpa"],
+ "e-mof":["Lawful had the facts been as believed","Lawful intention","Mistake without fault"],
+ "e-4a":["Intentional felony committed","Direct, natural and logical consequence"],
+ "e-imp":["Against persons or property","Evil intent","Inherent impossibility or ineffectual means","Not another RPC violation"],
+ "e-stages":["Internal acts","Preparatory acts","Acts of execution"],
+ "e-att":["Commences by overt acts","Not all acts of execution","Not stopped by his own desistance","Stopped by another cause or accident"],
+ "e-frus":["All acts of execution performed","Would produce the felony","Felony not produced","Causes independent of his will"],
+ "e-overt":["External acts","Direct connection with the intended crime"],
+ "e-consp":["Two or more persons agree","To commit a felony","They decide to commit it"],
+ "e-prop":["Decided to commit a felony","Proposes it to another"],
+ "e-dolo":["Freedom","Intelligence","Intent"],
+ "e-culpa":["Freedom","Intelligence","Imprudence or negligence"],
+ "r-reduct":["Deterrence","Incapacitation","Reform"],
+ "e-fear":["Uncontrollable fear","Real and imminent","Injury feared is equal or greater"],
+ "e-alt":["Relationship","Intoxication","Degree of instruction and education"],
+ "e-principals":["Direct participation","Inducement","Indispensable cooperation"],
+ "e-civinc":["Restitution","Reparation of the damage","Indemnification for consequential damages"],
+ "e-sd":["Unlawful aggression","Reasonable necessity of the means","Lack of sufficient provocation"],
+ "e-ua":["Physical assault or real threat","Actual or imminent","Unlawful","Still existing","Against the defender"],
+ "e-rel":["Spouse","Ascendants","Descendants","Brothers and sisters","In-laws in the same degrees","Blood relatives to the 4th degree"],
+ "e-defrel":["Unlawful aggression","Reasonable necessity of the means","No part in the relative's provocation"],
+ "e-defstr":["Unlawful aggression","Reasonable necessity of the means","No revenge or evil motive"],
+ "e-necess":["Evil actually exists","Injury feared is greater","No other practical, less harmful means"],
+ "e-duty":["Duty or lawful exercise of a right","Injury is the necessary consequence"],
+ "e-obey":["Order by a superior","Lawful purpose","Lawful means"],
+ "e-insup":["Act required by law","Failure to perform it","Lawful or insuperable cause"],
+ "e-vindic":["Grave offense to him or his relatives","Committed in vindication"],
+ "e-passion":["Unlawful act sufficient to cause it","Not far removed in time"],
+ "e-plea":["Spontaneous","In open court","Before the prosecution's evidence"],
+ "e-illness":["Diminishes will-power","Does not take away consciousness"],
+ "e-treachery":["Victim could not defend himself","Means consciously adopted"],
+ "e-evprem":["Time he decided","Act showing he clung to it","Enough time to reflect"],
+ "e-recid":["On trial","Previously convicted by final judgment","Same title of the Code","Convicted of the new offense"],
+ "e-reit":["On trial","Served sentence for an equal or greater penalty","Convicted of the new offense"],
+ "rq-a14-2-0":["Authority exercising his functions","He is not the victim","Offender knows he is an authority","His presence did not stop the offender"],
+ "rq-a14-7-0":["Armed men took part","Accused relied on their aid"],
+ "rq-a14-13-0":["Wrong deliberately increased","The other wrong was unnecessary"],
+ "rq-a15-3-0":["Enough to blur reason","Not habitual or subsequent to the plan"],
+ "e-pdp":["Took part in the criminal resolution","Personally took part in executing it"],
+ "e-induce":["Direct inducement, with intent","Determining cause of the crime"],
+ "e-indisp":["Took part in the criminal resolution","Cooperation without which no crime"],
+ "e-accomplice":["Community of design","Previous or simultaneous acts","Relation between their acts"],
+ "e-accessory":["Profiting or helping to profit","Concealing or destroying the body of the crime","Harboring or helping the principal escape"],
+ "rq-a16-7-0":["Knowledge of the crime","Not a principal or accomplice","Takes part afterwards (Art. 19)"],
+ "e-compound":["Single act","Two or more grave or less grave felonies"],
+ "e-cxproper":["At least two offenses","One is a necessary means to the other","Same statute"],
+ "e-total":["Death of the convict","Service of sentence","Amnesty","Absolute pardon","Prescription of the crime","Prescription of the penalty","Marriage of the offended woman"],
+ "e-partial":["Conditional pardon","Commutation of sentence","Good conduct allowances"],
+ "rq-a100-3-1":["Employer engaged in an industry","Felony in the discharge of duties","Employee convicted","Employee insolvent"]
+};
 const RQ_GENERIC=/^(requisites|rule and exception|how to classify|two necessities|principles|objectives|paragraph \d requires|the two clauses, reconciled)$/i;
 
 let RQC=null,RQ_ALL=[];
@@ -9765,23 +9905,48 @@ function rqCards(){ // rebuilt each time the tab renders, so the penalties toggl
     const st=strip(s.t).replace(/^¶\s*\d+\s*/,"").replace(/^Requisite \d+ · /,""),bt=strip(b.t);
     const c={id,t:t.k,n:RQ_GENERIC.test(bt)?`${st}: ${bt.charAt(0).toLowerCase()+bt.slice(1)}`:bt,items:items.map(i=>i.x?i:{s:"",x:i.s}),sec:s.id};
     cards[id]=c;(byCh[t.k]=byCh[t.k]||[]).push(c);});}));
+  Object.values(cards).forEach(c=>{const sh=RQ_SHORT[c.id];if(sh&&sh.length===c.items.length){c.short=true;c.items=c.items.map((it,k)=>{
+      let x=it.x;if(it.s&&rqNorm(it.s)!==rqNorm(sh[k])&&!rqNorm(x).startsWith(rqNorm(it.s)))x=`${it.s}. ${x}`;return {s:sh[k],x};});}});
   Object.values(cards).forEach(c=>{c.ch=chName[c.t]||"";c.deck=(RQ_DECKS.find(d=>d[3].includes(c.t))||[])[0];c.keys=rqKeys(c);});
-  RQC=cards;RQ_ALL=Object.values(cards).filter(c=>c.deck&&c.items.length>=2);return RQ_ALL;}
+  RQC=cards;RQ_ALL=Object.values(cards).filter(c=>c.deck&&c.items.length>=2&&RQ_KEEP.has(c.id));return RQ_ALL;}
 function rqKeys(c){
   if(RQ_KEYS[c.id]&&RQ_KEYS[c.id].length===c.items.length)return RQ_KEYS[c.id].map(gs=>gs.map(g=>({req:g[0]==="!",alts:g.replace(/^!/,"").split("|").map(a=>a.trim().split(/\s+/).map(rqStem))})));
   const ok=w=>w.length>2&&!RQ_STOP.has(w)&&!/^\d+$/.test(w);
-  const toks=c.items.map(i=>{const a=rqToks(i.s).filter(ok);return [...new Set(a.length>=2||(a.length&&!c.id.startsWith("e-"))?a:a.concat(rqToks(i.x).filter(ok)))];});
+  const toks=c.items.map(i=>{const a=rqToks(i.s).filter(ok);return [...new Set(a.length>=2||(a.length&&(c.short||!c.id.startsWith("e-")))?a:a.concat(rqToks(i.x).filter(ok)))];});
   const df={};toks.forEach(ts=>ts.forEach(w=>{df[w]=(df[w]||0)+1;}));
   return toks.map(ts=>ts.map((w,i)=>[w,df[w]*10+i]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(([w])=>({req:false,alts:[[w]]})));}
-function rqHas(toks,alt){outer:for(let i=0;i+alt.length<=toks.length;i++){for(let j=0;j<alt.length;j++)if(toks[i+j]!==alt[j])continue outer;return true;}return false;}
-// how well an answer covers one requisite: "hit" | "part" | "miss", plus the stems that matched (for highlighting)
-function rqScore(toks,groups){const hit=new Set();let n=0,reqOK=true;
-  groups.forEach(g=>{const a=g.alts.find(a=>rqHas(toks,a));if(a){n++;a.forEach(w=>hit.add(w));}else if(g.req)reqOK=false;});
-  const need=Math.max(1,Math.ceil(groups.length*.5));return {v:reqOK&&n>=need?"hit":n?"part":"miss",hit};}
+// answers are matched word by word: the same stem, or a one-letter slip (a typo or a common misspelling) on a longer
+// word, which still counts but is flagged so you can fix the spelling
+function rqDL(a,b){if(Math.abs(a.length-b.length)>1)return 2;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=0;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];}
+const rqFuzzy=(w,k)=>k.length>=5&&w.length>=5&&[k.length-1,k.length,k.length+1].some(L=>rqDL(w.slice(0,L),k)<=1);
+function rqAns(text){const w=rqNorm(text).split(" ").filter(Boolean);return {w,st:w.map(rqStem)};}
+function rqHas(A,alt){outer:for(let i=0;i+alt.length<=A.st.length;i++){const ty=[];
+  for(let j=0;j<alt.length;j++){if(A.st[i+j]===alt[j]||alt[j].length===4&&A.w[i+j].startsWith(alt[j]))continue;if(rqFuzzy(A.w[i+j],alt[j])){ty.push([A.w[i+j],alt[j]]);continue;}continue outer;}return {ty};}return null;}
+// how well an answer covers one requisite: "hit" | "part" | "miss", the stems that matched, and any typos it forgave
+function rqScore(A,groups){const hit=new Set(),ty=[];let n=0,reqOK=true;
+  groups.forEach(g=>{let r=null,a=null;for(const x of g.alts){r=rqHas(A,x);if(r){a=x;break;}}if(r){n++;a.forEach(w=>hit.add(w));ty.push(...r.ty);}else if(g.req)reqOK=false;});
+  const need=Math.max(1,Math.ceil(groups.length*.5));return {v:reqOK&&n>=need?"hit":n?"part":"miss",hit,ty};}
+// Type all: score every answer line against every requisite, then let each line count for one requisite only
+// (so "felony not produced" cannot tick two boxes). A requisite with no line of its own can still show "partly".
+function rqMatch(ans,c,idx,hit,ty){const lines=ans.flatMap(a=>String(a||"").split(/\n+/)).map(a=>a.trim()).filter(Boolean),L=lines.map(rqAns);
+  const M=idx.map(k=>L.map(A=>rqScore(A,c.keys[k]))),own=idx.map(()=>-1),by=L.map(()=>-1);
+  const aug=(i,seen)=>{for(let j=0;j<L.length;j++){if(M[i][j].v!=="hit"||seen[j])continue;seen[j]=1;if(by[j]<0||aug(by[j],seen)){by[j]=i;own[i]=j;return true;}}return false;};
+  idx.forEach((_,i)=>aug(i,[]));
+  return idx.map((k,i)=>{let r;if(own[i]>=0)r=M[i][own[i]];else{r=M[i].find(x=>x.v!=="miss");if(r)r={...r,v:"part"};}
+    if(r){r.hit.forEach(w=>hit.add(w));ty.push(...r.ty);}return [k,r?r.v:"miss"];});}
 function rqNameKeys(c){const nm=c.n.replace(/\(.*?\)/g," ").replace(/^(requisites|elements) of\s+/i,"").replace(/:?\s*(requisites|the rules|what it requires).*$/i,"").replace(/\bas (mitigating|an exempting circumstance)\b/i,"");
   const ws=[...new Set(rqToks(nm).filter(w=>w.length>2&&!RQ_STOP.has(w)))];return {ws,alts:(RQ_ALT[c.id]||[]).map(a=>rqToks(a))};}
-function rqNameScore(ans,c){const t=rqToks(ans),k=rqNameKeys(c);if(k.alts.some(a=>a.length&&rqHas(t,a)))return "hit";const n=k.ws.filter(w=>t.includes(w)).length;return n>=Math.max(1,k.ws.length<=2?k.ws.length:Math.ceil(k.ws.length*.6))?"hit":n?"part":"miss";}
-const rqMark=(s,hit)=>esc(s).replace(/[A-Za-zÀ-ÿñÑ0-9’']+/g,w=>hit.has(rqStem(w.toLowerCase().replace(/[’']/g,"")))?`<mark>${w}</mark>`:w);
+function rqNameScore(ans,c){const A=rqAns(ans),k=rqNameKeys(c),ty=[];
+  for(const a of k.alts){const r=a.length&&rqHas(A,a);if(r)return {v:"hit",ty:r.ty,hit:new Set(a)};}
+  const hit=new Set();let n=0;k.ws.forEach(w=>{const r=rqHas(A,[w]);if(r){n++;hit.add(w);ty.push(...r.ty);}});
+  return {v:n>=Math.max(1,k.ws.length<=2?k.ws.length:Math.ceil(k.ws.length*.6))?"hit":n?"part":"miss",ty,hit};}
+// the correctly spelled word for a stem, taken from the card itself (for "agression → aggression")
+function rqWord(c,stem){const t=(c.n+" "+c.items.map(i=>i.s+" "+i.x).join(" "));const m=rqNorm(t).split(" ").find(w=>rqStem(w)===stem);return m||stem;}
+const rqMark=(s,hit,typos)=>esc(s).replace(/[A-Za-zÀ-ÿñÑ0-9’']+/g,w=>{const l=rqNorm(w);return typos.has(l)?`<mark class="ty">${w}</mark>`:hit.has(rqStem(l))?`<mark>${w}</mark>`:w;});
+// one requisite as shown: the short name (bold) and, when it says more, the full wording under it
+function rqItem(it){const s=it.s,x=it.x,same=s&&x&&(rqNorm(s)===rqNorm(x)||rqNorm(x).startsWith(rqNorm(s))&&x.length-s.length<14);
+  return `<span class="rq-p">${esc(same?x:(s||x))}</span>${s&&x&&!same?`<span class="rq-g">${esc(x)}</span>`:""}`;}
 
 // ---- progress: a small spaced-repetition box per card (0–4), with the last grade ----
 let rqP=store.get("rqP",{});
@@ -9793,24 +9958,37 @@ function rqGrade(id,g){const p=rqP[id]||{b:0,n:0};p.n++;p.g=g;p.b=g===3?Math.min
 const rqMast=cs=>cs.length?cs.reduce((a,c)=>a+((rqP[c.id]&&rqP[c.id].b)||0),0)/(cs.length*4):0;
 
 let RS=null;
-const RQ_MODES=[["all","Type all","See the name; type every requisite."],["gap","Fill the gap","See all but one; type the missing one."],["name","Name it","See the requisites; type what they belong to."]];
-V.reqs=m=>{rqCards();if(RS&&!RS.done)return rqRun(m);if(RS&&RS.done)return rqResults(m);rqHome(m);};
+const RQ_MODES=[["all","Type all","See the name; type every requisite.","✍️"],["gap","Fill the gap","See all but one; type the missing one.","🧩"],["name","Name it","See the requisites; type what they belong to.","🏷️"]];
+const RQ_DUI={just:["🛡️","blue"],exem:["🧠","gold"],miti:["🔽","pri"],aggr:["🔺","red"],part:["👥","blue"],fel:["⚙️","ink2"],pen:["⚖️","gold"],intro:["📖","mute"]};
+// Name it needs a list that belongs to something you can name (requisites or elements), not a comparison or a set of rules
+const rqNamable=c=>!/\bvs\.?\b|kinds|rules|how |two concepts|key differences|characteristics/i.test(c.n)&&(/requisite|element/i.test(c.n)||c.items.some(i=>i.s)||!!RQ_ALT[c.id]);
+const rqFocus=on=>{document.body.classList.toggle("focus",on);document.body.classList.toggle("inreqs",on);};
+const rqRing=(f,sz)=>{const r=sz/2-6,C=2*Math.PI*r;return `<svg class="rq-ring" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rq-ring-bg"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rq-ring-fg" style="--c:${C.toFixed(1)};--o:${(C*(1-f)).toFixed(1)}" stroke-dasharray="${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`;};
+V.reqs=m=>{rqCards();if(RS&&!RS.done)return rqRun(m);if(document.body.classList.contains("inreqs"))rqFocus(false);if(RS&&RS.done)return rqResults(m);rqHome(m);};
 function rqHome(m){
   const sel=Object.assign({mode:"all",decks:["miti"],n:10,weak:false},store.get("rqSel",{}));const save=()=>store.set("rqSel",sel);
   const inDeck=d=>RQ_ALL.filter(c=>c.deck===d),allOn=()=>RQ_DECKS.every(d=>!inDeck(d[0]).length||sel.decks.includes(d[0]));
   const pool=()=>RQ_ALL.filter(c=>sel.decks.includes(c.deck)&&(!sel.weak||rqWeak(c))&&(sel.mode!=="name"||rqNamable(c)));
-  const draw=()=>{const P=pool(),seen=RQ_ALL.filter(c=>rqP[c.id]).length,weak=RQ_ALL.filter(rqWeak).length;
-   m.innerHTML=`<div class="cd-card rq-home">
-    <div class="mono">Type-in recall · ${RQ_ALL.length} cards</div><h2 style="margin:4px 0 2px">Requisites</h2>
-    <p class="cd-muted" style="margin:0 0 12px">Type the requisites from memory, then check. Key words light up as a hint, but you grade yourself: misses come back sooner and go on your weak list. You've tried ${seen} card${seen===1?"":"s"}; ${weak} ${weak===1?"is":"are"} weak.</p>
-    <div class="rq-modes" role="radiogroup" aria-label="Mode">${RQ_MODES.map(([k,l,d])=>`<button type="button" class="rq-mode ${sel.mode===k?"on":""}" data-mode="${k}" role="radio" aria-checked="${sel.mode===k}"><b>${l}</b><span>${d}</span></button>`).join("")}</div>
-    <div class="rq-lbl">Decks <button type="button" class="rq-x" data-dk="*">${allOn()?"Clear":"Select all"}</button></div>
-    <div class="rq-decks">${RQ_DECKS.map(([k,l,a])=>{const cs=inDeck(k);if(!cs.length)return"";const ms=rqMast(cs),w=cs.filter(rqWeak).length;
-      return `<button type="button" class="rq-deck ${sel.decks.includes(k)?"on":""}" data-dk="${k}" aria-pressed="${sel.decks.includes(k)}"><span class="rq-dn">${l}</span><span class="rq-da">${a} · ${cs.length} cards${w?` · <i>${w} weak</i>`:""}</span><span class="rq-bar"><span style="width:${Math.round(ms*100)}%"></span></span></button>`;}).join("")}</div>
-    <div class="rq-opts"><span class="rq-lbl">Cards</span>${[10,15,25,0].map(n=>`<button type="button" class="cd-chip ${sel.n===n?"on":""}" data-n="${n}">${n||"All"}</button>`).join("")}
-     <label class="qz-sw"><input type="checkbox" data-weak ${sel.weak?"checked":""} ${weak?"":"disabled"}> Only my weak ones${weak?` (${RQ_ALL.filter(c=>rqWeak(c)&&sel.decks.includes(c.deck)).length})`:""}</label></div>
-    <div class="cd-row" style="margin-top:14px"><button class="cd-btn pri" data-go ${P.length?"":"disabled"}>▶ Start (${sel.n?Math.min(sel.n,P.length):P.length})</button><span class="cd-muted">${sel.decks.length?`${P.length} card${P.length===1?"":"s"} in this selection`:"Pick at least one deck"}${sel.mode==="name"?" · Name it works best on one or two decks":""}</span></div>
-   </div>`;};
+  const draw=()=>{const P=pool(),seen=RQ_ALL.filter(c=>rqP[c.id]).length,weak=RQ_ALL.filter(rqWeak).length,ms=rqMast(RQ_ALL),best=store.get("rqBest",0);
+   const selWeak=RQ_ALL.filter(c=>rqWeak(c)&&sel.decks.includes(c.deck)).length,N=sel.n?Math.min(sel.n,P.length):P.length;
+   m.innerHTML=`<div class="rq-home">
+    <section class="cd-card rq-main">
+     <div class="mono">Type-in recall · ${RQ_ALL.length} cards</div><h2 class="rq-h">Requisites</h2>
+     <p class="cd-muted rq-intro">Type the requisites from memory, then check. Key words light up and small typos are forgiven (and flagged), but you grade yourself: misses come back sooner and go on your weak list.</p>
+     <div class="rq-lbl">Mode</div>
+     <div class="rq-modes" role="radiogroup" aria-label="Mode">${RQ_MODES.map(([k,l,d,i])=>`<button type="button" class="rq-mode ${sel.mode===k?"on":""}" data-mode="${k}" role="radio" aria-checked="${sel.mode===k}"><span class="rq-mi" aria-hidden="true">${i}</span><span><b>${l}</b><span>${d}</span></span></button>`).join("")}</div>
+     <div class="rq-lbl">Decks <button type="button" class="rq-x" data-dk="*">${allOn()?"Clear":"Select all"}</button></div>
+     <div class="rq-decks">${RQ_DECKS.map(([k,l,a])=>{const cs=inDeck(k);if(!cs.length)return"";const f=rqMast(cs),w=cs.filter(rqWeak).length,on=sel.decks.includes(k),[ic,tone]=RQ_DUI[k]||["•","pri"];
+      return `<button type="button" class="rq-deck ${on?"on":""}" data-dk="${k}" aria-pressed="${on}" style="--dk:var(--${tone})"><span class="rq-dtop"><span class="rq-di" aria-hidden="true">${ic}</span><span class="rq-tick" aria-hidden="true">✓</span></span><span class="rq-dn">${l}</span><span class="rq-da">${a} · ${cs.length} cards${w?` · <i>${w} weak</i>`:""}</span><span class="rq-drow"><span class="rq-bar"><span style="width:${Math.round(f*100)}%"></span></span><span class="rq-pc">${Math.round(f*100)}%</span></span></button>`;}).join("")}</div>
+    </section>
+    <aside class="cd-card rq-side">
+     <div class="rq-ringbox">${rqRing(ms,108)}<div class="rq-ringt"><b>${Math.round(ms*100)}%</b><span>mastered</span></div></div>
+     <div class="rq-stats"><div><b>${seen}</b><span>of ${RQ_ALL.length} tried</span></div><div class="${weak?"wk":""}"><b>${weak}</b><span>weak</span></div><div><b>🔥 ${best}</b><span>best streak</span></div></div>
+     <div class="rq-lbl">Cards per round</div>
+     <div class="rq-ns">${[10,15,25,0].map(n=>`<button type="button" class="cd-chip ${sel.n===n?"on":""}" data-n="${n}">${n||"All"}</button>`).join("")}</div>
+     <label class="qz-sw rq-wk"><input type="checkbox" data-weak ${sel.weak?"checked":""} ${weak?"":"disabled"}> Only my weak ones${weak?` <span class="cd-muted">(${selWeak} in these decks)</span>`:""}</label>
+     <button class="cd-btn pri rq-start" data-go ${P.length?"":"disabled"}><span>▶ Start</span><small>${P.length?`${N} card${N===1?"":"s"} · ${RQ_MODES.find(x=>x[0]===sel.mode)[1]}`:sel.decks.length?"No cards match":"Pick at least one deck"}</small></button>
+    </aside></div>`;};
   m.onclick=e=>{if(tab!=="reqs")return;const t=e.target;
    const md=t.closest("[data-mode]");if(md){sel.mode=md.dataset.mode;save();draw();return;}
    const dk=t.closest("[data-dk]");if(dk){const k=dk.dataset.dk;sel.decks=k==="*"?(allOn()?[]:RQ_DECKS.map(d=>d[0])):sel.decks.includes(k)?sel.decks.filter(x=>x!==k):sel.decks.concat(k);save();draw();return;}
@@ -9820,46 +9998,55 @@ function rqHome(m){
      const rank=c=>rqWeak(c)&&rqDue(c)?0:!rqP[c.id]?1:rqDue(c)?2:3;let q=sh(P.slice()).sort((a,b)=>rank(a)-rank(b));if(sel.n)q=q.slice(0,sel.n);
      rqStart(q.map(c=>c.id),sel.mode);}};
   m.onkeydown=null;draw();}
-// Name it needs a list that belongs to something you can name (requisites or elements), not a comparison or a set of rules
-const rqNamable=c=>!/\bvs\.?\b|kinds|rules|how |two concepts|key differences|characteristics/i.test(c.n)&&(/requisite|element/i.test(c.n)||c.items.some(i=>i.s)||!!RQ_ALT[c.id]);
-function rqStart(ids,mode){RS={q:ids,i:0,mode,res:{},again:new Set(),cur:null,done:false};go("reqs");}
+function rqStart(ids,mode){const d=RQC[ids[0]];RS={q:ids,i:0,mode,res:{},log:[],again:new Set(),cur:null,done:false,streak:0,top:0,best0:store.get("rqBest",0),deck:d&&ids.every(i=>RQC[i]&&RQC[i].deck===d.deck)?d.deck:null};rqFocus(true);go("reqs");}
 function rqRun(m){
   const id=RS.q[RS.i],c=RQC[id];if(!c){RS.i++;if(RS.i>=RS.q.length)RS.done=true;return V.reqs(m);}
-  if(!RS.cur||RS.cur.id!==id)RS.cur={id,phase:"ask",ans:[],gap:Math.floor(Math.random()*c.items.length)};
-  const S=RS.cur,mode=RS.mode,N=c.items.length,lbl=RQ_DECKS.find(d=>d[0]===c.deck);
-  const itemHTML=(it,k)=>`<li>${it.s?`<b>${esc(it.s)}</b>${it.x?`<span class="rq-g">${esc(it.x)}</span>`:""}`:esc(it.x)}</li>`;
-  const ta=(k,ph)=>`<label class="rq-in"><span class="rq-num">${k+1}</span><textarea rows="1" data-a="${k}" placeholder="${ph}" autocomplete="off" autocapitalize="sentences" spellcheck="false">${esc(S.ans[k]||"")}</textarea></label>`;
+  if(!RS.cur||RS.cur.id!==id)RS.cur={id,phase:"ask",ans:[],gap:Math.floor(Math.random()*c.items.length),fresh:true};
+  const S=RS.cur,mode=RS.mode,N=c.items.length,dk=RQ_DECKS.find(d=>d[0]===(RS.deck||c.deck)),[dic]=RQ_DUI[c.deck]||["•"];
+  const ta=(k,ph,num)=>`<label class="rq-in">${num?`<span class="rq-num">${k+1}</span>`:""}<textarea rows="1" data-a="${k}" placeholder="${ph}" aria-label="${num?`Requisite ${k+1}`:"Your answer"}" autocomplete="off" autocapitalize="sentences" spellcheck="false">${esc(S.ans[k]||"")}</textarea></label>`;
   let body="",prompt="";
-  if(mode==="name"){prompt=`<div class="rq-k">${esc(c.ch)} · what are these the requisites of?</div><ol class="rq-ref rq-shown">${c.items.map(itemHTML).join("")}</ol>`;
-   body=S.phase==="ask"?`<label class="rq-in rq-name"><textarea rows="1" data-a="0" placeholder="Type the name, e.g. voluntary surrender" autocomplete="off" spellcheck="false">${esc(S.ans[0]||"")}</textarea></label>`:"";}
-  else{prompt=`<div class="rq-k">${esc(c.ch)}${c.sec?"":" · Reyes"}</div><h3 class="rq-q">${esc(c.n)}</h3><div class="rq-cnt">${N} ${/element/i.test(c.n)?"elements":/requisite/i.test(c.n)||c.id.startsWith("rq-")?"requisites":"points"}${mode==="gap"?" · one is missing":" · any order"}</div>`;
-   if(mode==="gap")body=`<ol class="rq-ref rq-shown">${c.items.map((it,k)=>k===S.gap?(S.phase==="ask"?`<li class="rq-hole">${ta(0,"Type the missing one…").replace(/<span class="rq-num">1<\/span>/,"")}</li>`:`<li class="rq-hole done">…</li>`):itemHTML(it,k)).join("")}</ol>`;
-   else if(S.phase==="ask")body=`<div class="rq-ins">${c.items.map((_,k)=>ta(k,k===0?"First requisite…":"")).join("")}</div>`;}
+  if(mode==="name"){prompt=`<div class="rq-k">${dic} ${esc(c.ch)} · what are these the requisites of?</div><ol class="rq-ref rq-shown">${c.items.map(it=>`<li>${rqItem(it)}</li>`).join("")}</ol>`;
+   body=S.phase==="ask"?`<div class="rq-name">${ta(0,"Type the name, e.g. voluntary surrender",false)}</div>`:"";}
+  else{prompt=`<div class="rq-k">${dic} ${esc(c.ch)}${c.sec?"":" · Reyes"}</div><h3 class="rq-q">${esc(c.n)}</h3><div class="rq-cnt">${N} ${/element/i.test(c.n)?"elements":/requisite/i.test(c.n)||c.id.startsWith("rq-")?"requisites":"points"}${mode==="gap"?" · one is missing":" · any order"}</div>`;
+   if(mode==="gap")body=`<ol class="rq-ref rq-shown">${c.items.map((it,k)=>k===S.gap?(S.phase==="ask"?`<li class="rq-hole">${ta(0,"Type the missing one…",false)}</li>`:`<li class="rq-hole done"><span class="rq-p">?</span></li>`):`<li>${rqItem(it)}</li>`).join("")}</ol>`;
+   else if(S.phase==="ask")body=`<div class="rq-ins">${c.items.map((_,k)=>ta(k,k===0?"First requisite…":"",true)).join("")}</div>`;}
   let check="";
-  if(S.phase==="check"){
-   if(mode==="name"){const v=rqNameScore(S.ans[0]||"",c);S.sug=v==="hit"?3:v==="part"?2:1;
-    check=`<div class="rq-yours"><span class="rq-lbl">Your answer</span><p>${esc(S.ans[0]||"—")}</p></div><div class="rq-verdict ${v}">${v==="hit"?"✓ Looks right":v==="part"?"≈ Close":"✗ Not it"}: <b>${esc(c.n)}</b></div>`;}
-   else{const ansText=mode==="gap"?(S.ans[0]||""):S.ans.join(" \n "),toks=rqToks(ansText),hit=new Set();
+  if(S.phase==="check"){let yoursHTML="",refHTML="",ty=[];
+   if(mode==="name"){const r=rqNameScore(S.ans[0]||"",c);ty=r.ty;S.sug=r.v==="hit"?3:r.v==="part"?2:1;
+    yoursHTML=`<p class="rq-ya">${S.ans[0]?rqMark(S.ans[0],r.hit,new Set(r.ty.map(x=>x[0]))):"<span class=\"cd-muted\">(blank)</span>"}</p>`;
+    refHTML=`<div class="rq-verdict ${r.v}"><span class="rq-ic ${r.v}">${r.v==="hit"?"✓":r.v==="part"?"≈":"✗"}</span><div><small>${r.v==="hit"?"Looks right":r.v==="part"?"Close":"Not it"}</small><b>${esc(c.n)}</b></div></div>`;}
+   else{const ansText=mode==="gap"?(S.ans[0]||""):S.ans.join(" \n "),A=rqAns(ansText),hit=new Set();
     const idx=mode==="gap"?[S.gap]:c.items.map((_,k)=>k);
-    const sc=idx.map(k=>{const r=rqScore(toks,c.keys[k]);r.hit.forEach(w=>hit.add(w));return [k,r.v];});
+    const sc=mode==="gap"?idx.map(k=>{const r=rqScore(A,c.keys[k]);r.hit.forEach(w=>hit.add(w));ty.push(...r.ty);return [k,r.v];}):rqMatch(S.ans,c,idx,hit,ty);
     const nh=sc.filter(x=>x[1]==="hit").length,np=sc.filter(x=>x[1]==="part").length;S.sug=nh===sc.length?3:nh+np>0?2:1;
-    const yours=mode==="gap"?[S.ans[0]||""]:S.ans.filter(a=>a&&a.trim());
-    check=`<div class="rq-yours"><span class="rq-lbl">Your answer${yours.length>1?"s":""}</span>${yours.length?`<ol>${yours.map(a=>`<li>${rqMark(a,hit)}</li>`).join("")}</ol>`:"<p>—</p>"}</div>
-    <div class="rq-lbl">${mode==="gap"?"The missing one":"The requisites"} <span class="rq-hint">✓ key words found · ≈ partly · ○ not found</span></div>
-    <ol class="rq-ref rq-res">${sc.map(([k,v])=>`<li class="${v}" value="${k+1}"><span class="rq-ic" aria-label="${v==="hit"?"found":v==="part"?"partly found":"not found"}">${v==="hit"?"✓":v==="part"?"≈":"○"}</span><div>${c.items[k].s?`<b>${esc(c.items[k].s)}</b>${c.items[k].x?`<span class="rq-g">${esc(c.items[k].x)}</span>`:""}`:esc(c.items[k].x)}</div></li>`).join("")}</ol>`;}
-   check+=`<div class="rq-grade"><span class="rq-lbl">How did you do?</span><div class="rq-gb">${[[1,"Blanked","✗"],[2,"Missed some","≈"],[3,"Got it","✓"]].map(([g,l,i])=>`<button type="button" class="rq-g${g} ${S.sug===g?"sug":""}" data-g="${g}"><span>${i}</span> ${l}<kbd>${g}</kbd></button>`).join("")}</div>
-    <div class="rq-more">${c.sec?`<button type="button" class="rq-x" data-open>Read it in the Reviewer →</button>`:`<button type="button" class="rq-x" data-opench>Open the chapter →</button>`}</div></div>`;}
-  m.innerHTML=`<div class="rq-top"><span>${lbl?esc(lbl[1]):""} · ${RQ_MODES.find(x=>x[0]===mode)[1]} · <b>${RS.i+1}</b> of ${RS.q.length}</span><button type="button" class="cd-btn sm" data-end>End</button></div>
-   <div class="rq-prog"><span style="width:${RS.i/RS.q.length*100}%"></span></div>
-   <div class="cd-card rq-card ${S.phase}">${prompt}${body}
-    ${S.phase==="ask"?`<div class="rq-act"><button type="button" class="cd-btn ghost" data-reveal>I don't know, show me</button><button type="button" class="cd-btn pri" data-check>Check <kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"}+Enter</kbd></button></div>`:check}</div>`;
+    const tyW=new Set(ty.map(x=>x[0])),yours=mode==="gap"?[S.ans[0]||""]:S.ans.filter(a=>a&&a.trim());
+    yoursHTML=yours.length&&yours.some(a=>a.trim())?`<ol class="rq-ya">${yours.map(a=>`<li>${rqMark(a,hit,tyW)}</li>`).join("")}</ol>`:`<p class="rq-ya cd-muted">(blank)</p>`;
+    refHTML=`<div class="rq-lbl">${mode==="gap"?"The missing one":"The requisites"} <span class="rq-hint">✓ found · ≈ partly · ○ not found</span></div>
+     <ol class="rq-res">${sc.map(([k,v],n)=>`<li class="${v}" style="--i:${n}"><span class="rq-ic" aria-label="${v==="hit"?"found":v==="part"?"partly found":"not found"}">${v==="hit"?"✓":v==="part"?"≈":"○"}</span><span class="rq-rn">${k+1}</span><div>${rqItem(c.items[k])}</div></li>`).join("")}</ol>`;}
+   const tys=[...new Map(ty.map(([w,st])=>[w,rqWord(c,st)])).entries()].filter(([w,r])=>w!==r);
+   check=`<div class="rq-cmp"><div class="rq-yours"><div class="rq-lbl">You wrote</div>${yoursHTML}${tys.length?`<div class="rq-typo"><span aria-hidden="true">✎</span> <span>Spelling: ${tys.map(([w,r])=>`<b class="bad">${esc(w)}</b> → <b>${esc(r)}</b>`).join(", ")} <span class="cd-muted">(counted anyway)</span></span></div>`:""}</div><div class="rq-refw">${refHTML}</div></div>
+   <div class="rq-grade"><div class="rq-gb">${[[1,"Blanked","✗"],[2,"Missed some","≈"],[3,"Got it","✓"]].map(([g,l,i])=>`<button type="button" class="rq-g${g} ${S.sug===g?"sug":""}" data-g="${g}"><span class="rq-gi">${i}</span> ${l}<kbd>${g}</kbd></button>`).join("")}</div>
+    <div class="rq-more"><span class="cd-muted">The highlighted button is a suggestion: you decide.</span>${c.sec?`<button type="button" class="rq-x" data-open>Read it in the Reviewer →</button>`:`<button type="button" class="rq-x" data-opench>Open the chapter →</button>`}</div></div>`;}
+  const many=RS.q.length>40;
+  const dots=many?`<div class="rq-prog"><span style="width:${RS.i/RS.q.length*100}%"></span></div>`:`<div class="rq-dots" aria-hidden="true">${RS.q.map((_,k)=>`<span class="${k<RS.i?["","miss","part","hit"][RS.log[k]]:k===RS.i?"cur":""}"></span>`).join("")}</div>`;
+  m.innerHTML=`<div class="rq-run"><div class="rq-top"><span class="rq-meta">${dk?esc(dk[1]):"Mixed decks"} · ${RQ_MODES.find(x=>x[0]===mode)[1]}</span><span class="rq-streak ${RS.streak?"on":""} ${RS.pop?"pop":""}" title="Got-it streak">🔥 <b>${RS.streak}</b></span><span class="rq-of"><b>${RS.i+1}</b> / ${RS.q.length}</span><button type="button" class="cd-btn sm" data-end>End <kbd>Esc</kbd></button></div>
+   ${dots}
+   <div class="cd-card rq-card ${S.phase} ${S.fresh?"fresh":""}">${prompt}${body}
+    ${S.phase==="ask"?`<div class="rq-act"><button type="button" class="cd-btn ghost" data-reveal>I don't know, show me</button><button type="button" class="cd-btn pri" data-check>Check <kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"}+Enter</kbd></button></div>`:check}</div></div>`;
+  RS.pop=false;S.fresh=false;
   const tas=$$("textarea",m),fit=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px";};
   tas.forEach(t=>{fit(t);t.addEventListener("input",()=>{S.ans[+t.dataset.a]=t.value;fit(t);});});
   if(S.phase==="ask"){const f=tas.find(t=>!t.value)||tas[0];if(f&&!coarse())f.focus({preventScroll:true});}
   else{const g=$(".rq-gb .sug",m);if(g&&!coarse())g.focus({preventScroll:true});}
   const doCheck=()=>{tas.forEach(t=>{S.ans[+t.dataset.a]=t.value;});S.phase="check";rqRun(m);};
-  const grade=g=>{rqGrade(id,g);RS.res[id]=Math.min(RS.res[id]||3,g);if(g===1&&!RS.again.has(id)){RS.again.add(id);RS.q.push(id);}RS.i++;RS.cur=null;if(RS.i>=RS.q.length)RS.done=true;go("reqs");};
-  RS.key=e=>{if(tab!=="reqs"||!RS||RS.done)return;
+  const grade=g=>{if(RS.busy)return;RS.busy=true;rqGrade(id,g);RS.res[id]=Math.min(RS.res[id]||3,g);RS.log[RS.i]=g;
+   if(g===3){RS.streak++;RS.pop=true;RS.top=Math.max(RS.top,RS.streak);if(RS.streak>store.get("rqBest",0))store.set("rqBest",RS.streak);}else RS.streak=0;
+   if(g===1&&!RS.again.has(id)){RS.again.add(id);RS.q.push(id);}
+   const card=$(".rq-card",m),next=()=>{RS.busy=false;RS.i++;RS.cur=null;if(RS.i>=RS.q.length)RS.done=true;go("reqs");};
+   if(card&&!matchMedia("(prefers-reduced-motion:reduce)").matches){card.classList.add("out","out"+g);setTimeout(next,240);}else next();};
+  const end=()=>{const done=Object.keys(RS.res).length;if(!done){RS=null;rqFocus(false);go("reqs");return;}ask(`End this round? You've graded ${done} card${done===1?"":"s"}.`,"End round",()=>{RS.done=true;go("reqs");},"Keep going");};
+  RS.key=e=>{if(tab!=="reqs"||!RS||RS.done||document.querySelector(".ask-bg"))return;
+   if(e.key==="Escape"){e.preventDefault();end();return;}
    if(e.target.matches&&e.target.matches("textarea[data-a]")){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();doCheck();return;}
      if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const k=+e.target.dataset.a,nx=$(`textarea[data-a="${k+1}"]`,m);if(nx)nx.focus();else doCheck();}return;}
    if(S.phase==="check"&&/^[123]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();grade(+e.key);}};
@@ -9868,18 +10055,21 @@ function rqRun(m){
    if(t.closest("[data-check]")){doCheck();return;}
    if(t.closest("[data-reveal]")){tas.forEach(x=>{S.ans[+x.dataset.a]=x.value;});S.phase="check";rqRun(m);return;}
    const g=t.closest("[data-g]");if(g){grade(+g.dataset.g);return;}
-   if(t.closest("[data-open]")){openSec(c.sec);return;}
-   if(t.closest("[data-opench]")){go("review",{ch:c.t});return;}
-   if(t.closest("[data-end]")){const done=Object.keys(RS.res).length;if(!done){RS=null;go("reqs");return;}ask(`End this round? You've graded ${done} card${done===1?"":"s"}.`,"End round",()=>{RS.done=true;go("reqs");},"Keep going");}};}
+   if(t.closest("[data-open]")){RS.done=true;rqFocus(false);openSec(c.sec);return;}
+   if(t.closest("[data-opench]")){RS.done=true;rqFocus(false);go("review",{ch:c.t});return;}
+   if(t.closest("[data-end]")){end();}};}
 document.addEventListener("keydown",e=>{if(RS&&RS.key)RS.key(e);});
 function rqResults(m){
   const ids=Object.keys(RS.res),got=ids.filter(i=>RS.res[i]===3),some=ids.filter(i=>RS.res[i]===2),bl=ids.filter(i=>RS.res[i]===1),miss=some.concat(bl);
-  m.innerHTML=`<div class="cd-card rq-done"><div class="mono">Round done · ${RQ_MODES.find(x=>x[0]===RS.mode)[1]}</div><h2 style="margin:4px 0 10px">${ids.length?`${got.length} of ${ids.length} got`:"No cards graded"}</h2>
-   <div class="rq-sum"><span class="hit"><b>${got.length}</b> got it</span><span class="part"><b>${some.length}</b> missed some</span><span class="miss"><b>${bl.length}</b> blanked</span></div>
-   ${miss.length?`<div class="rq-lbl" style="margin-top:14px">Review these</div>${miss.map(i=>{const c=RQC[i];return c?`<details class="rq-rev"><summary><span class="rq-ic ${RS.res[i]===1?"miss":"part"}">${RS.res[i]===1?"✗":"≈"}</span>${esc(c.n)}<small>${esc(c.ch)}</small></summary><ol class="rq-ref">${c.items.map(it=>`<li>${it.s?`<b>${esc(it.s)}</b>${it.x?`<span class="rq-g">${esc(it.x)}</span>`:""}`:esc(it.x)}</li>`).join("")}</ol></details>`:"";}).join("")}`:""}
-   <div class="cd-row" style="margin-top:16px">${miss.length?`<button class="cd-btn pri" data-again>Again with the ${miss.length} missed</button>`:""}<button class="cd-btn ${miss.length?"":"pri"}" data-home>New round</button></div></div>`;
+  const f=ids.length?got.length/ids.length:0,nb=RS.top>RS.best0&&RS.top>1;
+  const head=!ids.length?"No cards graded":f===1?"Flawless round!":f>=.8?"Great round!":f>=.5?"Good work, keep going":"Tough set: run the misses again";
+  m.innerHTML=`<div class="rq-run"><div class="cd-card rq-done"><div class="mono">Round done · ${RQ_MODES.find(x=>x[0]===RS.mode)[1]}</div>
+   <div class="rq-dhead"><div class="rq-ringbox big">${rqRing(f,132)}<div class="rq-ringt"><b>${got.length}<small>/${ids.length}</small></b><span>got it</span></div></div>
+    <div><h2 class="rq-h">${head}</h2><div class="rq-sum"><span class="hit"><b>${got.length}</b> got it</span><span class="part"><b>${some.length}</b> missed some</span><span class="miss"><b>${bl.length}</b> blanked</span><span class="st">🔥 <b>${RS.top}</b> best streak${nb?' · <i>new record!</i>':""}</span></div></div></div>
+   ${miss.length?`<div class="rq-lbl" style="margin-top:18px">Review these</div>${miss.map(i=>{const c=RQC[i];return c?`<details class="rq-rev"><summary><span class="rq-ic ${RS.res[i]===1?"miss":"part"}">${RS.res[i]===1?"✗":"≈"}</span><span>${esc(c.n)}</span><small>${esc(c.ch)}</small></summary><ol class="rq-ref">${c.items.map(it=>`<li>${rqItem(it)}</li>`).join("")}</ol></details>`:"";}).join("")}`:""}
+   <div class="cd-row" style="margin-top:18px">${miss.length?`<button class="cd-btn pri" data-again>↻ Again with the ${miss.length} missed</button>`:""}<button class="cd-btn ${miss.length?"":"pri"}" data-home>New round</button></div></div></div>`;
   m.onkeydown=null;m.onclick=e=>{if(tab!=="reqs")return;if(e.target.closest("[data-again]")){rqStart(miss,RS.mode);return;}if(e.target.closest("[data-home]")){RS=null;go("reqs");}};}
-window.__rq=()=>({all:RQ_ALL,score:rqScore,toks:rqToks,name:rqNameScore});
+window.__rq=()=>({all:RQ_ALL,score:rqScore,ans:rqAns,name:rqNameScore});
 
 
 // ---------- boot ----------
